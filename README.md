@@ -41,7 +41,7 @@ SkyBench can start these for you with `--setup`. The commands come from each pro
 | [Opensky](https://github.com/saadkamal/opensky) | `opensky` | No, type into the app |
 
 ```bash
-python3 skybench.py run --setup --agent freefall --agent-version 0.3.0 --model ollama:qwen3-vl:4b --where offline --billing local
+python3 skybench.py run --setup --agent localdive --agent-version 0.2.5 --model my-model --where offline --billing local
 ```
 
 Setup files never switch off an agent's safety questions. If it asks one, answer it and count that as help.
@@ -49,10 +49,10 @@ Setup files never switch off an agent's safety questions. If it asks one, answer
 Before a run, check for common problems. This starts nothing:
 
 ```bash
-python3 skybench.py ready --agent freefall --model ollama:qwen3-vl:4b
+python3 skybench.py ready --agent localdive --model my-model
 ```
 
-New to this? Follow the [Freefall walkthrough](agents/freefall.md).
+New to this? Follow the [Freefall walkthrough](agents/freefall.md). It has its own launcher.
 
 ### Add the cost
 

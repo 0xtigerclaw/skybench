@@ -1,24 +1,26 @@
 # Freefall trial on a Mac
 
-One agent, one free local model, two runs. Commands were checked against Freefall 0.3.0 but **have not been tried yet**.
+One agent, one low-cost cloud model. Commands were checked against Freefall 0.3.0. The model has passed a one-click test, but **no full run has been done yet**.
 
-You need an Apple silicon Mac with macOS 14 or later, 16 GB of memory and about 10 GB of free disk.
+You need an Apple silicon Mac with macOS 14 or later, and a [Nebius Token Factory](https://nebius.com/services/token-factory) account with some credit.
 
 ## 1. Clear the screen
 
-Freefall sees the whole screen. Close everything private: email, chat, notes and your normal browser. The test runs in Safari, so your usual browser can stay closed. This also frees memory for the model.
+Freefall sees the whole screen. Close everything private: email, chat, notes and your normal browser. The test runs in Safari, so your usual browser can stay closed.
 
 If other people's data is on this Mac, use a separate Mac account instead.
 
-## 2. Install Ollama
+## 2. Save your Nebius key
 
-Ollama runs the model on your Mac:
+Create an API key in Token Factory. Then, in the Terminal app, from the SkyBench folder:
 
 ```bash
-brew install ollama
+agents/save-key.sh nebius
 ```
 
-Homebrew may also change which Python `python3` points to. Check with `python3 --version`.
+It hides the key as you paste it and keeps it in the Mac's password store.
+
+Pictures of your screen go to Nebius during a run, and Nebius keeps them by default. To stop that, turn on **Zero Data Retention** on your Token Factory profile page.
 
 ## 3. Install Freefall
 
@@ -34,25 +36,11 @@ It goes in its own folder, so it cannot disturb other software:
 
 That long code is the exact 0.3.0 release, so everyone tests the same thing.
 
-## 4. Download the model
-
-3.3 GB, once only:
-
-```bash
-/opt/homebrew/bin/ollama serve
-```
-
-In a second Terminal tab, then close both when it is done:
-
-```bash
-/opt/homebrew/bin/ollama pull qwen3-vl:4b
-```
-
-## 5. Allow screen control
+## 4. Allow screen control
 
 In **System Settings > Privacy & Security**, turn on **Terminal** under Screen & System Audio Recording, Accessibility and Input Monitoring. If it is not listed, press **+** and pick Terminal from Applications > Utilities. Then quit and reopen Terminal.
 
-## 6. Run it
+## 5. Run it
 
 Use the Terminal app itself, not a terminal inside another app, because the permissions belong to Terminal. From the SkyBench folder:
 
@@ -63,12 +51,16 @@ Use the Terminal app itself, not a terminal inside another app, because the perm
 | `agents/freefall.sh practice` | The Jump Desk. **Controls the mouse and keyboard** |
 | `agents/freefall.sh 2` | An official run, then `4` and `5`. **Controls the mouse and keyboard** |
 
-The launcher starts the local model with enough working memory (16,384 tokens. Ollama's usual 4,096 could make the agent lose its task without warning) and loads it before the clock starts. It also hides any API keys saved on the Mac, so nothing can go to a paid model.
+The launcher uses DeepSeek V4.1 Flash (the 1017 version) with thinking off. It raises Freefall's own time limit from 2 minutes to 10, to match the form. It hides every other API key on the Mac, so Freefall can only use this model.
 
 Press **Esc twice** to stop Freefall. Otherwise hands off, because touching the mouse or keyboard pauses it. Keep the pointer on the screen where Safari opens: Freefall watches that screen.
 
-## 7. Afterwards
+## 6. Afterwards
 
 Results are in `results/local/`. Turn Terminal's screen permissions off again if you do not need them.
 
-A small local model may well fail this. That is a real result. The trial works if Freefall starts, acts on the page, and SkyBench saves a graded file.
+Add the cost of each run with `skybench.py cost`. In December 2026 this model cost $0.30 per million tokens in and $1.20 out.
+
+The trial works if Freefall starts, acts on the page, and SkyBench saves a graded file. A failed form is still a real result.
+
+A free model on the Mac, `qwen3-vl:4b`, was tried first. It thought for over a minute without answering, even on a one-click task.
