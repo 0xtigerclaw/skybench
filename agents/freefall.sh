@@ -7,13 +7,13 @@
 #   agents/freefall.sh 2         an official run (seed 2, 4 or 5). Controls the mouse and keyboard
 # Add --now after practice, 2, 4 or 5 to start by itself after 5 seconds, with no Return key.
 # Test runs have Freefall's safety questions off: it can send, delete or pay without asking. Close everything else.
-# Pick the model with BRAIN= in front: haiku (the default, and Freefall's own first choice), sonnet, opus,
+# Pick the model with BRAIN= in front: opus (the default), haiku (Freefall's own first choice), sonnet,
 # luna, luna-plan (your ChatGPT plan, no key), glm, kimi or deepseek. The rest use one key: anthropic, openai or nebius. Save it with agents/save-key.sh NAME
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/freefall-env/bin:/opt/homebrew/bin:$PATH"
 BILLING=api; KEY=nebius; KEYVAR=OPENAI_COMPATIBLE_API_KEY; THINK=""
-case "${BRAIN:-haiku}" in
+case "${BRAIN:-opus}" in
   # These four keep Freefall's own picture size and the model's own thinking level.
   haiku) MODEL=anthropic:claude-haiku-5-5; EDGE=1280; KEY=anthropic; KEYVAR=ANTHROPIC_API_KEY ;;
   sonnet) MODEL=anthropic:claude-sonnet-5-6; EDGE=1280; KEY=anthropic; KEYVAR=ANTHROPIC_API_KEY ;;
