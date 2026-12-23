@@ -4,6 +4,8 @@
 #   agents/freefall.sh look      dry run: says what it would do, clicks nothing
 #   agents/freefall.sh practice  Jump Desk, seed 1. Controls the mouse and keyboard
 #   agents/freefall.sh 2         an official run (seed 2, 4 or 5). Controls the mouse and keyboard
+# Add --now after practice, 2, 4 or 5 to start by itself after 5 seconds, with no Return key.
+# Then nobody answers Freefall's safety questions, so it takes each one as a no after 60 seconds.
 # Save the key first with: agents/save-key.sh nebius
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -17,7 +19,9 @@ mkdir -p results/local/freefall-memory
 FREEFALL_DATA_DIR="$(mktemp -d "$PWD/results/local/freefall-memory/run.XXXXXX")"; export FREEFALL_DATA_DIR
 export FREEFALL_PROVIDER="$MODEL" FREEFALL_DECIDER=local
 export FREEFALL_OPENAI_COMPATIBLE_BASE_URL=https://api.tokenfactory.nebius.com/v1
-export FREEFALL_REASONING_EFFORT=none   # answer straight away, no long thinking
+export FREEFALL_REASONING_EFFORT=high   # with thinking off, this model missed the obvious next step
+export FREEFALL_MAX_TOKENS=4000         # room for that thinking. The default is 600
+export FREEFALL_MAX_EDGE=2560           # sharper pictures. The default, 1280, makes text tiny on a wide screen
 export FREEFALL_MAX_SECONDS=600         # Freefall stops itself after 120 s by default. The form allows 600
 
 use_key() {
@@ -25,12 +29,15 @@ use_key() {
     { echo "No saved key. Run: agents/save-key.sh nebius"; exit 1; }
   export OPENAI_COMPATIBLE_API_KEY
 }
+NOW="${2:-}"
+[ -z "$NOW" ] || [ "$NOW" = --now ] || { echo "Unknown option: $NOW"; exit 1; }
 bench() {
   use_key
   echo "Freefall will control the mouse and keyboard. Press Esc twice to stop it."
   echo "Pictures of the screen go to Nebius while it runs. Close anything private."
-  echo "Leave the mouse pointer on the screen where Safari opens."
-  read -r -p "Press Return to begin, then hands off. "
+  [ -n "${FREEFALL_DISPLAY:-}" ] || echo "Leave the mouse pointer on the screen where Safari opens."
+  if [ "$NOW" = --now ]; then set -- "$@" --helped 0; echo "Starting in 5 seconds. Hands off."; sleep 5
+  else read -r -p "Press Return to begin, then hands off. "; fi
   python3 skybench.py run --setup --agent freefall --agent-version 0.3.0 --model "$MODEL" \
     --where cloud --billing api --browser Safari "$@"
 }
@@ -41,5 +48,5 @@ case "${1:-}" in
           --text "Say what window is at the front, then finish." ;;
   practice) bench --challenge jump-desk --seed 1 ;;
   2|4|5) bench --challenge job-application --seed "$1" ;;
-  *) sed -n '2,7p' "$0"; exit 1 ;;
+  *) sed -n '2,9p' "$0"; exit 1 ;;
 esac

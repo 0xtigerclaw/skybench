@@ -51,11 +51,13 @@ The permissions belong to the app the terminal is in. Use the Terminal app you a
 | `agents/freefall.sh practice` | The Jump Desk. **Controls the mouse and keyboard** |
 | `agents/freefall.sh 2` | An official run, then `4` and `5`. **Controls the mouse and keyboard** |
 
-The launcher uses DeepSeek V4.1 Flash (the 1017 version) with thinking off. It raises Freefall's own time limit from 2 minutes to 10, to match the form. It hides every other API key on the Mac, so Freefall can only use this model.
+The launcher uses DeepSeek V4.1 Flash (the 1017 version) with thinking on high and sharper pictures (2560 pixels wide instead of 1280). It raises Freefall's own time limit from 2 minutes to 10, to match the form. It hides every other API key on the Mac, so Freefall can only use this model.
 
 Freefall normally remembers tasks and notes. The launcher gives every run a new, empty memory, so one run cannot help the next.
 
-Press **Esc twice** to stop Freefall. Otherwise hands off, because touching the mouse or keyboard pauses it. Keep the pointer on the screen where Safari opens: Freefall watches that screen.
+Press **Esc twice** to stop Freefall. Otherwise hands off, because touching the mouse or keyboard pauses it. Keep the pointer on the screen where Safari opens: Freefall watches that screen. Or name the screen with `FREEFALL_DISPLAY=2` in front of the command (`check` lists the numbers).
+
+Add `--now` to start without pressing Return, such as `agents/freefall.sh practice --now`.
 
 ## 6. Afterwards
 

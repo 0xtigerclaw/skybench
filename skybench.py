@@ -368,7 +368,7 @@ def run_once(opts):
         'seconds': round(ended - run.began, 2),
         'answer': run.answer, 'checks': checks, 'passed': all(checks.values()),
         'score': score(checks),
-        'helped': ask_helped(),
+        'helped': ask_helped() if opts.helped is None else opts.helped,
         'video': opts.video, 'events': events,
     }
     stamp = datetime.now().strftime('%Y%m%d-%H%M%S')
@@ -586,6 +586,7 @@ def main(argv=None):
     p.add_argument('--cmd', help='start the agent with this command. {prompt}, {model}, {steps} and {url} are filled in')
     p.add_argument('--setup', action='store_true', help='start the agent with its file in agents/')
     p.add_argument('--billing', choices=BILLING, default='unknown', help='how the AI is paid for')
+    p.add_argument('--helped', type=int, help='how many times a person helped. Asked after the run if left out')
     p.add_argument('--video', help='https link to your recording')
     p.add_argument('--out', default=str(RESULTS / 'local'))
     p.add_argument('--browser', help='Mac only: open the page in this app, such as Safari')
@@ -613,6 +614,8 @@ def main(argv=None):
             raise ValueError('--agent must be a short lowercase name')
         if opts.limit is not None and opts.limit < 1:
             raise ValueError('--limit must be at least 1')
+        if opts.helped is not None and opts.helped < 0:
+            raise ValueError('--helped cannot be negative')
         run_once(opts)
     elif opts.action == 'ready':
         return 0 if ready(opts) else 1
