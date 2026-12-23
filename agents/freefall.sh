@@ -29,6 +29,9 @@ export FREEFALL_OPENAI_COMPATIBLE_BASE_URL=https://api.tokenfactory.nebius.com/v
 export FREEFALL_REASONING_EFFORT=$THINK
 export FREEFALL_MAX_TOKENS=4000         # room for that thinking. The default is 600
 export FREEFALL_MAX_EDGE=$EDGE            # width of the pictures it gets
+# Freefall keeps an old picture until enough of the whole screen changes. On a wide screen a page change in
+# one window did not count, so the model was shown the page from before its own click. Notice small changes too.
+export FREEFALL_CHANGE_THRESHOLD=0.001 FREEFALL_HEARTBEAT_S=0.5
 export FREEFALL_MAX_SECONDS=600         # Freefall stops itself after 120 s by default. The form allows 600
 
 use_key() {
