@@ -8,22 +8,24 @@
 # Add --now after practice, 2, 4 or 5 to start by itself after 5 seconds, with no Return key.
 # Then nobody answers Freefall's safety questions, so it takes each one as a no after 60 seconds.
 # Pick the model with BRAIN= in front: haiku (the default, and Freefall's own first choice), sonnet, opus,
-# luna, glm, kimi or deepseek. Each uses one key: anthropic, openai or nebius. Save it with agents/save-key.sh NAME
+# luna, luna-plan (your ChatGPT plan, no key), glm, kimi or deepseek. The rest use one key: anthropic, openai or nebius. Save it with agents/save-key.sh NAME
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/freefall-env/bin:/opt/homebrew/bin:$PATH"
-KEY=nebius; KEYVAR=OPENAI_COMPATIBLE_API_KEY; THINK=""
+BILLING=api; KEY=nebius; KEYVAR=OPENAI_COMPATIBLE_API_KEY; THINK=""
 case "${BRAIN:-haiku}" in
   # These four keep Freefall's own picture size and the model's own thinking level.
   haiku) MODEL=anthropic:claude-haiku-5-5; EDGE=1280; KEY=anthropic; KEYVAR=ANTHROPIC_API_KEY ;;
   sonnet) MODEL=anthropic:claude-sonnet-5-6; EDGE=1280; KEY=anthropic; KEYVAR=ANTHROPIC_API_KEY ;;
   opus) MODEL=anthropic:claude-opus-5-6; EDGE=1280; KEY=anthropic; KEYVAR=ANTHROPIC_API_KEY ;;
+  # Luna on your ChatGPT plan, through the Codex CLI you are signed in to. Freefall supports this itself. No key.
+  luna-plan) MODEL=chatgpt:gpt-6-luna; EDGE=1280; KEY=""; BILLING=subscription ;;
   luna) MODEL=openai:gpt-6-luna; EDGE=1280; KEY=openai; KEYVAR=OPENAI_API_KEY ;;
   glm) MODEL=openai-compatible:zai-org/GLM-5.4; EDGE=1920; THINK=low ;;   # at 2560 it kept clicking left of small buttons
   kimi) MODEL=openai-compatible:moonshotai/Kimi-K3.1-Pro; EDGE=2560; THINK=low ;;
   # Bigger pictures made DeepSeek miss its clicks, so it keeps Freefall's own size.
   deepseek) MODEL=openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017; EDGE=1280; THINK=high ;;
-  *) echo "BRAIN must be haiku, sonnet, opus, luna, glm, kimi or deepseek"; exit 1 ;;
+  *) echo "BRAIN must be haiku, sonnet, opus, luna, luna-plan, glm, kimi or deepseek"; exit 1 ;;
 esac
 # Hide every saved API key and token, so Freefall can only use the model named here.
 while IFS= read -r name; do unset "$name"; done < <(env | grep -oE '^[A-Za-z0-9_]*(API_KEY|TOKEN|SECRET)[A-Za-z0-9_]*' || true)
@@ -42,6 +44,7 @@ export FREEFALL_CHANGE_THRESHOLD=0.001 FREEFALL_HEARTBEAT_S=0.5
 export FREEFALL_MAX_SECONDS=600         # Freefall stops itself after 120 s by default. The form allows 600
 
 use_key() {
+  [ -n "$KEY" ] || return 0
   local key
   key="$(security find-generic-password -s "skybench-$KEY" -w 2>/dev/null)" ||
     { echo "No saved key. Run: agents/save-key.sh $KEY"; exit 1; }
@@ -57,12 +60,12 @@ bench() {
   others_closed
   use_key
   echo "Freefall will control the mouse and keyboard. Press Esc twice to stop it."
-  echo "Pictures of the screen go to $KEY while it runs. Close anything private."
+  echo "Pictures of the screen go to ${KEY:-OpenAI, through your ChatGPT plan,} while it runs. Close anything private."
   [ -n "${FREEFALL_DISPLAY:-}" ] || echo "Leave the mouse pointer on the screen where Safari opens."
   if [ "$NOW" = --now ]; then set -- "$@" --helped 0; echo "Starting in 5 seconds. Hands off."; sleep 5
   else read -r -p "Press Return to begin, then hands off. "; fi
   python3 skybench.py run --setup --agent freefall --agent-version 0.3.0 --model "$MODEL" \
-    --where cloud --billing api --browser Safari "$@"
+    --where cloud --billing "$BILLING" --browser Safari "$@"
 }
 case "${1:-}" in
   check) use_key; freefall doctor ;;
