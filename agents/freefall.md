@@ -34,74 +34,41 @@ It goes in its own folder, so it cannot disturb other software:
 
 That long code is the exact 0.3.0 release, so everyone tests the same thing.
 
-## 4. Start the model
+## 4. Download the model
 
-In Terminal, and leave it running:
+3.3 GB, once only:
 
 ```bash
-OLLAMA_CONTEXT_LENGTH=16384 /opt/homebrew/bin/ollama serve
+/opt/homebrew/bin/ollama serve
 ```
 
-The number matters. On most Macs Ollama otherwise remembers only about 4,000 tokens, and the agent could lose track of its task without any warning.
-
-## 5. Download the model
-
-In a second Terminal tab (3.3 GB, once only):
+In a second Terminal tab, then close both when it is done:
 
 ```bash
 /opt/homebrew/bin/ollama pull qwen3-vl:4b
 ```
 
-## 6. Allow screen control
+## 5. Allow screen control
 
-In **System Settings > Privacy & Security**, turn on **Terminal** under Screen Recording, Accessibility and Input Monitoring. Then quit and reopen Terminal, and start the model again as in step 4.
+In **System Settings > Privacy & Security**, turn on **Terminal** under Screen & System Audio Recording, Accessibility and Input Monitoring. If it is not listed, press **+** and pick Terminal from Applications > Utilities. Then quit and reopen Terminal.
 
-In the second tab, go to the SkyBench folder and run:
+## 6. Run it
 
-```bash
-export PATH="$HOME/freefall-env/bin:/opt/homebrew/bin:$PATH"
-```
+Use the Terminal app itself, not a terminal inside another app, because the permissions belong to Terminal. From the SkyBench folder:
 
-Check everything:
+| Command | What it does |
+|---|---|
+| `agents/freefall.sh check` | Shows permissions and setup. Touches nothing |
+| `agents/freefall.sh look` | Freefall looks at the screen and says what it would do. Clicks nothing |
+| `agents/freefall.sh practice` | The Jump Desk. **Controls the mouse and keyboard** |
+| `agents/freefall.sh 2` | An official run, then `4` and `5`. **Controls the mouse and keyboard** |
 
-```bash
-freefall doctor
-```
+The launcher starts the local model with enough working memory (16,384 tokens. Ollama's usual 4,096 could make the agent lose its task without warning) and loads it before the clock starts. It also hides any API keys saved on the Mac, so nothing can go to a paid model.
 
-```bash
-python3 skybench.py ready --agent freefall --model ollama:qwen3-vl:4b
-```
+Press **Esc twice** to stop Freefall. Otherwise hands off, because touching the mouse or keyboard pauses it. Keep the pointer on the screen where Safari opens: Freefall watches that screen.
 
-## 7. Look without touching
+## 7. Afterwards
 
-A dry run shows what Freefall would do and clicks nothing:
-
-```bash
-freefall run --dry-run --provider ollama:qwen3-vl:4b --decider local --text "Find the File menu"
-```
-
-## 8. Practice run, then the real one
-
-Open Safari once first and close any other tabs.
-
-**From here Freefall controls the mouse and keyboard.** Press **Esc twice** to stop it. Hands off otherwise, because touching the mouse or keyboard pauses it.
-
-Practice:
-
-```bash
-python3 skybench.py run --setup --challenge jump-desk --agent freefall --agent-version 0.3.0 --model ollama:qwen3-vl:4b --where offline --billing local --browser Safari
-```
-
-The job application:
-
-```bash
-python3 skybench.py run --setup --seed 1 --agent freefall --agent-version 0.3.0 --model ollama:qwen3-vl:4b --where offline --billing local --browser Safari
-```
-
-To record, start a screen recording with **Shift + Command + 5** before the run.
-
-## 9. Afterwards
-
-Results are in `results/local/`. Press **Ctrl + C** in the first tab to stop the model, and turn Terminal's screen permissions off again if you do not need them.
+Results are in `results/local/`. Turn Terminal's screen permissions off again if you do not need them.
 
 A small local model may well fail this. That is a real result. The trial works if Freefall starts, acts on the page, and SkyBench saves a graded file.
