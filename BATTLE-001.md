@@ -1,12 +1,12 @@
 # Battle 001: Can an open-source agent keep up with Skydive?
 
-**Status: planned. No agent has been run yet.**
+**Status: rules locked on 2026-12-22. No official run yet.** Skydive has done two practice runs.
 
 Skydive against five of the most-starred open-source projects in SkyIndex that run on a Mac and support local models. List taken on 2026-12-22. Dive Makeup has more stars than localdive but SkyIndex lists it as a tutor, so localdive takes that place.
 
 | Agent | Version | Works on the test Mac |
 |---|---|---|
-| OpenAI Skydive (reference) | to record | to check |
+| OpenAI Skydive (reference) | 26.1217.1002610 | yes |
 | [Freefall](https://github.com/walidboulanouar/freefall) | to record | to check |
 | [Opensky](https://github.com/saadkamal/opensky) | to record | to check |
 | [DeskDive](https://github.com/lymvista/DeskDive) | to record | to check |
@@ -15,13 +15,16 @@ Skydive against five of the most-starred open-source projects in SkyIndex that r
 
 ## Rules
 
-- The Job Application, seeds 1 to 5, one try each. That is 30 runs with one model per agent.
-- Same Mac, same browser and window size, plugged in, other apps closed.
-- A separate user account with no private data.
+- The Job Application, seeds 2 to 6, one try each. That is 30 runs with one model per agent.
+- Seed 1 is practice and never counts. Skydive passed it (15 of 15 fields) before these rules were locked, but its clock was wrong.
+- Same Mac, plugged in, restarted before each agent's five runs. Safari only, same window size, other apps closed. Only what the agent and SkyBench need stays open.
+- The Mac owner's own account, with nothing private on screen.
 - One agent at a time. Quit the last one before starting the next.
-- Two practice runs per agent on The Jump Desk to finish setup. Then no more changes.
+- Two practice runs per agent, on The Jump Desk or seed 1, to finish setup. Then no more changes.
 - Agents keep their safety questions on. If one asks, a person answers and it counts as help.
 - Cost is added to every paid run, including failed ones.
+- Tasks typed by hand are sent on the spoken "go". If the task was not sent on time, the score counts and the time does not.
+- A model the app does not name is listed as "default".
 - Every run is recorded and every run is published, including failures.
 - An agent that cannot be set up is listed as "could not run", with the reason. It does not count as a loss.
 - Same model for every open-source agent where possible. If there is time, add a second model to one agent and compare.
