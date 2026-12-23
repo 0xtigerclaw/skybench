@@ -21,7 +21,7 @@ Skydive against five of the most-starred open-source projects in SkyIndex that r
 - The Mac owner's own account, with nothing private on screen.
 - One agent at a time. Quit the last one before starting the next.
 - Two practice runs per agent, on The Jump Desk or seed 1, to finish setup. Then no more changes.
-- Agents keep their safety questions on. If one asks, a person answers and it counts as help.
+- Agents keep their safety questions on. If one asks, a person answers and it counts as help. Exception, set on 2026-12-23 before any official Freefall run: Freefall runs with its questions off, because its command line asks before typing any text with a space and could never finish the form alone. Every published result must say so.
 - Cost is added to every paid run, including failed ones.
 - Tasks typed by hand are sent on the spoken "go". If the task was not sent on time, the score counts and the time does not.
 - A model the app does not name is listed as "default".
@@ -51,7 +51,7 @@ Three runs is a quick match, not a ranking. A gap of one pass can easily be luck
 - **Setup fault found: unattended runs cannot finish this form.** The Freefall command line cannot tell which text box is selected after a click. So it asks a person before typing any text with a space in it, such as "Project Coordinator". An unanswered question counts as no and ends the run. This also ended the last GLM run and the Haiku run. Those two had made mistakes of their own by then, but would have been stopped at the first space anyway. No practice score so far shows how well a model does on the form.
 - OpenClaw's local gateway was looked at and not used. It runs each request through its own assistant, with its own instructions and tools, so it would not be a clean test of Freefall.
 - This is more than the two practice runs allowed. The extra runs were needed to find the setup fault. One last practice run follows a restart, with only Claude and Safari open. After it, nothing changes.
-- When nobody is at the Mac, Freefall's safety questions go unanswered and count as a no.
+- Freefall's safety questions are off in test runs from 2026-12-23 on. Before that, unanswered questions counted as a no.
 
 ## Before publishing
 

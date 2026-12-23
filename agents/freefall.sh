@@ -6,7 +6,7 @@
 #   agents/freefall.sh form      the Job Application, seed 1. Practice, never counts. Controls the mouse and keyboard
 #   agents/freefall.sh 2         an official run (seed 2, 4 or 5). Controls the mouse and keyboard
 # Add --now after practice, 2, 4 or 5 to start by itself after 5 seconds, with no Return key.
-# Then nobody answers Freefall's safety questions, so it takes each one as a no after 60 seconds.
+# Test runs have Freefall's safety questions off: it can send, delete or pay without asking. Close everything else.
 # Pick the model with BRAIN= in front: haiku (the default, and Freefall's own first choice), sonnet, opus,
 # luna, luna-plan (your ChatGPT plan, no key), glm, kimi or deepseek. The rest use one key: anthropic, openai or nebius. Save it with agents/save-key.sh NAME
 set -euo pipefail
@@ -58,6 +58,9 @@ others_closed() {   # an agent once clicked into a Chrome window behind the test
 }
 bench() {
   others_closed
+  # Freefall cannot tell which text box is selected, so it asks a person before typing any text with a space.
+  # An unattended run could never finish a form. Its questions are off for these test runs only.
+  export FREEFALL_CONFIRMATIONS=false
   use_key
   echo "Freefall will control the mouse and keyboard. Press Esc twice to stop it."
   echo "Pictures of the screen go to ${KEY:-OpenAI, through your ChatGPT plan,} while it runs. Close anything private."
