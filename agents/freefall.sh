@@ -13,7 +13,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/freefall-env/bin:/opt/homebrew/bin:$PATH"
 case "${BRAIN:-glm}" in
-  glm) MODEL=openai-compatible:zai-org/GLM-5.4; EDGE=2560; THINK=low ;;   # on high, stray thinking text leaked into some answers
+  glm) MODEL=openai-compatible:zai-org/GLM-5.4; EDGE=1920; THINK=low ;;   # at 2560 it kept clicking left of small buttons
   # Bigger pictures made DeepSeek miss its clicks, so it keeps Freefall's own size.
   deepseek) MODEL=openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017; EDGE=1280; THINK=high ;;
   *) echo "BRAIN must be glm or deepseek"; exit 1 ;;
@@ -42,11 +42,8 @@ use_key() {
 NOW="${2:-}"
 [ -z "$NOW" ] || [ "$NOW" = --now ] || { echo "Unknown option: $NOW"; exit 1; }
 others_closed() {   # an agent once clicked into a Chrome window behind the test
-  local app open=""
-  for app in "Google Chrome" Arc Firefox Mail Messages WhatsApp Slack Notes Obsidian Calendar Reminders Photos ChatGPT Skydive; do
-    if pgrep -xq "$app"; then open="$open, $app"; fi
-  done
-  [ -z "$open" ] || { echo "Close these first, so Freefall cannot see or click them: ${open#, }"; exit 1; }
+  local open; open="$("$HOME/freefall-env/bin/python" agents/open-windows.py)"
+  [ -z "$open" ] || { echo "Close these windows first, so Freefall cannot see or click them: $open"; exit 1; }
 }
 bench() {
   others_closed
