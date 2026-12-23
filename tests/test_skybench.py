@@ -118,7 +118,7 @@ class Runs(unittest.TestCase):
                 return sb.run_once(argparse.Namespace(
                     challenge='jump-desk', seed=1, limit=limit, agent='pretend', agent_version='1',
                     model='none', where='offline', billing='local', setup=False, cmd=cmd or f'"{sys.executable}" -c "import time; time.sleep(30)"',
-                    video=None, out=out, no_open=True))
+                    video=None, out=out, browser=None, no_open=True))
         finally:
             sb.make_server = real
 

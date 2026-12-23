@@ -4,38 +4,28 @@ One agent, one free local model, two runs. Commands were checked against Freefal
 
 You need an Apple silicon Mac with macOS 14 or later, 16 GB of memory and about 10 GB of free disk.
 
-## 1. Make a separate account
+## 1. Clear the screen
 
-Open **System Settings > Users & Groups** and add a standard user called `skybench`. Do not sign in to iCloud, email or anything private there. Freefall sees the whole screen.
+Freefall sees the whole screen. Close everything private: email, chat, notes and your normal browser. The test runs in Safari, so your usual browser can stay closed. This also frees memory for the model.
+
+If other people's data is on this Mac, use a separate Mac account instead.
 
 ## 2. Install Ollama
 
-Ollama runs the model on your Mac. Do this in your normal account, which is allowed to install software:
+Ollama runs the model on your Mac:
 
 ```bash
 brew install ollama
 ```
 
-## 3. Share SkyBench with the new account
+Homebrew may also change which Python `python3` points to. Check with `python3 --version`.
 
-From the SkyBench folder:
+## 3. Install Freefall
 
-```bash
-mkdir -p /Users/Shared/skybench && git archive HEAD | tar -x -C /Users/Shared/skybench
-```
-
-Now **log out** of your normal account. Switching users is not enough, because your open apps would keep using memory. Plug in the charger and log in as `skybench`.
-
-## 4. Set up the new account
-
-Open Terminal and run these one at a time:
+It goes in its own folder, so it cannot disturb other software:
 
 ```bash
-cp -R /Users/Shared/skybench ~/skybench
-```
-
-```bash
-/opt/homebrew/bin/python3 -m venv ~/freefall-env
+/opt/homebrew/bin/python3.14 -m venv ~/freefall-env
 ```
 
 ```bash
@@ -44,9 +34,9 @@ cp -R /Users/Shared/skybench ~/skybench
 
 That long code is the exact 0.3.0 release, so everyone tests the same thing.
 
-## 5. Start the model
+## 4. Start the model
 
-In a second Terminal tab, and leave it running:
+In Terminal, and leave it running:
 
 ```bash
 OLLAMA_CONTEXT_LENGTH=16384 /opt/homebrew/bin/ollama serve
@@ -54,7 +44,9 @@ OLLAMA_CONTEXT_LENGTH=16384 /opt/homebrew/bin/ollama serve
 
 The number matters. On most Macs Ollama otherwise remembers only about 4,000 tokens, and the agent could lose track of its task without any warning.
 
-Back in the first tab, download the model (3.3 GB):
+## 5. Download the model
+
+In a second Terminal tab (3.3 GB, once only):
 
 ```bash
 /opt/homebrew/bin/ollama pull qwen3-vl:4b
@@ -62,12 +54,12 @@ Back in the first tab, download the model (3.3 GB):
 
 ## 6. Allow screen control
 
-In **System Settings > Privacy & Security**, turn on **Terminal** under Screen Recording, Accessibility and Input Monitoring. Then quit and reopen Terminal, and start the model again as in step 5.
+In **System Settings > Privacy & Security**, turn on **Terminal** under Screen Recording, Accessibility and Input Monitoring. Then quit and reopen Terminal, and start the model again as in step 4.
 
-In each new tab, first run:
+In the second tab, go to the SkyBench folder and run:
 
 ```bash
-export PATH="$HOME/freefall-env/bin:/opt/homebrew/bin:$PATH" && cd ~/skybench
+export PATH="$HOME/freefall-env/bin:/opt/homebrew/bin:$PATH"
 ```
 
 Check everything:
@@ -90,28 +82,26 @@ freefall run --dry-run --provider ollama:qwen3-vl:4b --decider local --text "Fin
 
 ## 8. Practice run, then the real one
 
-Open the browser once first and close any welcome screens. Close everything else.
+Open Safari once first and close any other tabs.
 
 **From here Freefall controls the mouse and keyboard.** Press **Esc twice** to stop it. Hands off otherwise, because touching the mouse or keyboard pauses it.
 
 Practice:
 
 ```bash
-python3 skybench.py run --setup --challenge jump-desk --agent freefall --agent-version 0.3.0 --model ollama:qwen3-vl:4b --where offline --billing local
+python3 skybench.py run --setup --challenge jump-desk --agent freefall --agent-version 0.3.0 --model ollama:qwen3-vl:4b --where offline --billing local --browser Safari
 ```
 
 The job application:
 
 ```bash
-python3 skybench.py run --setup --seed 1 --agent freefall --agent-version 0.3.0 --model ollama:qwen3-vl:4b --where offline --billing local
+python3 skybench.py run --setup --seed 1 --agent freefall --agent-version 0.3.0 --model ollama:qwen3-vl:4b --where offline --billing local --browser Safari
 ```
 
 To record, start a screen recording with **Shift + Command + 5** before the run.
 
-## 9. Bring the results back
+## 9. Afterwards
 
-```bash
-mkdir -p /Users/Shared/skybench-results && cp results/local/*.json /Users/Shared/skybench-results/
-```
+Results are in `results/local/`. Press **Ctrl + C** in the first tab to stop the model, and turn Terminal's screen permissions off again if you do not need them.
 
 A small local model may well fail this. That is a real result. The trial works if Freefall starts, acts on the page, and SkyBench saves a graded file.

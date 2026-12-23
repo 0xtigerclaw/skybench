@@ -244,7 +244,9 @@ def run_once(opts):
     print(f'\n{info["title"]} · seed {seed} · {limit}s limit\nPage: {url}\n', flush=True)
     outcome, child = None, None
     try:
-        if not opts.no_open:
+        if opts.browser:
+            subprocess.run(['open', '-a', opts.browser, url], check=True)
+        elif not opts.no_open:
             webbrowser.open(url)
         if not run.loaded.wait(60):
             raise ValueError('The page never opened. Open the URL above in a browser and try again.')
@@ -529,6 +531,7 @@ def main(argv=None):
     p.add_argument('--billing', choices=BILLING, default='unknown', help='how the AI is paid for')
     p.add_argument('--video', help='https link to your recording')
     p.add_argument('--out', default=str(RESULTS / 'local'))
+    p.add_argument('--browser', help='Mac only: open the page in this app, such as Safari')
     p.add_argument('--no-open', action='store_true', help='do not open the browser for me')
     p = sub.add_parser('ready', help='look for problems before a run')
     p.add_argument('--agent', required=True)
@@ -569,7 +572,7 @@ def main(argv=None):
 if __name__ == '__main__':
     try:
         sys.exit(main())
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         sys.exit(f'Error: {exc}')
     except (KeyboardInterrupt, EOFError):
         sys.exit('\nStopped before the clock started. Nothing saved.')
