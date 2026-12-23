@@ -1,6 +1,6 @@
 # Freefall trial on a Mac
 
-One agent, one cloud model. Commands were checked against Freefall 0.3.0. Three official runs with Claude Opus 5.6 passed on 2026-12-23.
+One agent, one cloud model. Commands were checked against Freefall 0.3.0. Three official runs with Claude Opus 5.6 and three with Claude Sonnet 5.6 passed on 2026-12-23.
 
 You need an Apple silicon Mac with macOS 14 or later, and an Anthropic API key from [platform.claude.com](https://platform.claude.com) with some credit.
 
