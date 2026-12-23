@@ -52,7 +52,7 @@ The permissions belong to the app the terminal is in. Use the Terminal app you a
 | `agents/freefall.sh form` | The Job Application, practice version. **Controls the mouse and keyboard** |
 | `agents/freefall.sh 2` | An official run, then `4` and `5`. **Controls the mouse and keyboard** |
 
-The launcher uses GLM 5.4 with low thinking. `BRAIN=deepseek` in front of the command uses DeepSeek V4.1 Flash instead. It raises Freefall's own time limit from 2 minutes to 10, to match the form. It also makes Freefall notice small screen changes: on a wide screen, Freefall's defaults showed the model the page from before its own click. It will not start while apps such as Chrome or Mail are open. It hides every other API key on the Mac, so Freefall can only use this model.
+The launcher uses Claude Haiku 5.5, Freefall's default model. Put `BRAIN=sonnet`, `opus`, `luna`, `glm`, `kimi` or `deepseek` in front of the command to use another. Save the key once with `agents/save-key.sh anthropic` (or `openai` for Luna, `nebius` for the last three). It raises Freefall's own time limit from 2 minutes to 10, to match the form. It also makes Freefall notice small screen changes: on a wide screen, Freefall's defaults showed the model the page from before its own click. It will not start while apps such as Chrome or Mail are open. It hides every other API key on the Mac, so Freefall can only use this model.
 
 Freefall normally remembers tasks and notes. The launcher gives every run a new, empty memory, so one run cannot help the next.
 

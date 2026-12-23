@@ -1,5 +1,5 @@
 #!/bin/bash
-# Freefall with a model on Nebius Token Factory (cloud, paid per use). Run this in the Terminal app.
+# Freefall with a cloud model, paid per use. Run this in a terminal that has screen permissions.
 #   agents/freefall.sh check     permissions and setup. Touches nothing
 #   agents/freefall.sh look      dry run: says what it would do, clicks nothing
 #   agents/freefall.sh practice  Jump Desk, seed 1. Controls the mouse and keyboard
@@ -7,17 +7,23 @@
 #   agents/freefall.sh 2         an official run (seed 2, 4 or 5). Controls the mouse and keyboard
 # Add --now after practice, 2, 4 or 5 to start by itself after 5 seconds, with no Return key.
 # Then nobody answers Freefall's safety questions, so it takes each one as a no after 60 seconds.
-# Pick the model with BRAIN=glm (the default) or BRAIN=deepseek in front.
-# Save the key first with: agents/save-key.sh nebius
+# Pick the model with BRAIN= in front: haiku (the default, and Freefall's own first choice), sonnet, opus,
+# luna, glm, kimi or deepseek. Each uses one key: anthropic, openai or nebius. Save it with agents/save-key.sh NAME
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/freefall-env/bin:/opt/homebrew/bin:$PATH"
-case "${BRAIN:-glm}" in
+KEY=nebius; KEYVAR=OPENAI_COMPATIBLE_API_KEY; THINK=""
+case "${BRAIN:-haiku}" in
+  # These four keep Freefall's own picture size and the model's own thinking level.
+  haiku) MODEL=anthropic:claude-haiku-5-5; EDGE=1280; KEY=anthropic; KEYVAR=ANTHROPIC_API_KEY ;;
+  sonnet) MODEL=anthropic:claude-sonnet-5-6; EDGE=1280; KEY=anthropic; KEYVAR=ANTHROPIC_API_KEY ;;
+  opus) MODEL=anthropic:claude-opus-5-6; EDGE=1280; KEY=anthropic; KEYVAR=ANTHROPIC_API_KEY ;;
+  luna) MODEL=openai:gpt-6-luna; EDGE=1280; KEY=openai; KEYVAR=OPENAI_API_KEY ;;
   glm) MODEL=openai-compatible:zai-org/GLM-5.4; EDGE=1920; THINK=low ;;   # at 2560 it kept clicking left of small buttons
   kimi) MODEL=openai-compatible:moonshotai/Kimi-K3.1-Pro; EDGE=2560; THINK=low ;;
   # Bigger pictures made DeepSeek miss its clicks, so it keeps Freefall's own size.
   deepseek) MODEL=openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017; EDGE=1280; THINK=high ;;
-  *) echo "BRAIN must be glm, kimi or deepseek"; exit 1 ;;
+  *) echo "BRAIN must be haiku, sonnet, opus, luna, glm, kimi or deepseek"; exit 1 ;;
 esac
 # Hide every saved API key and token, so Freefall can only use the model named here.
 while IFS= read -r name; do unset "$name"; done < <(env | grep -oE '^[A-Za-z0-9_]*(API_KEY|TOKEN|SECRET)[A-Za-z0-9_]*' || true)
@@ -27,7 +33,7 @@ mkdir -p results/local/freefall-memory
 FREEFALL_DATA_DIR="$(mktemp -d "$PWD/results/local/freefall-memory/run.XXXXXX")"; export FREEFALL_DATA_DIR
 export FREEFALL_PROVIDER="$MODEL" FREEFALL_DECIDER=local
 export FREEFALL_OPENAI_COMPATIBLE_BASE_URL=https://api.tokenfactory.nebius.com/v1
-export FREEFALL_REASONING_EFFORT=$THINK
+[ -z "$THINK" ] || export FREEFALL_REASONING_EFFORT=$THINK
 export FREEFALL_MAX_TOKENS=4000         # room for that thinking. The default is 600
 export FREEFALL_MAX_EDGE=$EDGE            # width of the pictures it gets
 # Freefall keeps an old picture until enough of the whole screen changes. On a wide screen a page change in
@@ -36,9 +42,10 @@ export FREEFALL_CHANGE_THRESHOLD=0.001 FREEFALL_HEARTBEAT_S=0.5
 export FREEFALL_MAX_SECONDS=600         # Freefall stops itself after 120 s by default. The form allows 600
 
 use_key() {
-  OPENAI_COMPATIBLE_API_KEY="$(security find-generic-password -s skybench-nebius -w 2>/dev/null)" ||
-    { echo "No saved key. Run: agents/save-key.sh nebius"; exit 1; }
-  export OPENAI_COMPATIBLE_API_KEY
+  local key
+  key="$(security find-generic-password -s "skybench-$KEY" -w 2>/dev/null)" ||
+    { echo "No saved key. Run: agents/save-key.sh $KEY"; exit 1; }
+  export "$KEYVAR=$key"
 }
 NOW="${2:-}"
 [ -z "$NOW" ] || [ "$NOW" = --now ] || { echo "Unknown option: $NOW"; exit 1; }
@@ -50,7 +57,7 @@ bench() {
   others_closed
   use_key
   echo "Freefall will control the mouse and keyboard. Press Esc twice to stop it."
-  echo "Pictures of the screen go to Nebius while it runs. Close anything private."
+  echo "Pictures of the screen go to $KEY while it runs. Close anything private."
   [ -n "${FREEFALL_DISPLAY:-}" ] || echo "Leave the mouse pointer on the screen where Safari opens."
   if [ "$NOW" = --now ]; then set -- "$@" --helped 0; echo "Starting in 5 seconds. Hands off."; sleep 5
   else read -r -p "Press Return to begin, then hands off. "; fi
