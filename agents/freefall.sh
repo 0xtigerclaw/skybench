@@ -1,16 +1,23 @@
 #!/bin/bash
-# Freefall with DeepSeek V4.1 Flash on Nebius Token Factory (cloud, paid per use). Run this in the Terminal app.
+# Freefall with a model on Nebius Token Factory (cloud, paid per use). Run this in the Terminal app.
 #   agents/freefall.sh check     permissions and setup. Touches nothing
 #   agents/freefall.sh look      dry run: says what it would do, clicks nothing
 #   agents/freefall.sh practice  Jump Desk, seed 1. Controls the mouse and keyboard
+#   agents/freefall.sh form      the Job Application, seed 1. Practice, never counts. Controls the mouse and keyboard
 #   agents/freefall.sh 2         an official run (seed 2, 4 or 5). Controls the mouse and keyboard
 # Add --now after practice, 2, 4 or 5 to start by itself after 5 seconds, with no Return key.
 # Then nobody answers Freefall's safety questions, so it takes each one as a no after 60 seconds.
+# Pick the model with BRAIN=glm (the default) or BRAIN=deepseek in front.
 # Save the key first with: agents/save-key.sh nebius
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/freefall-env/bin:/opt/homebrew/bin:$PATH"
-MODEL=openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017
+case "${BRAIN:-glm}" in
+  glm) MODEL=openai-compatible:zai-org/GLM-5.4; EDGE=2560; THINK=low ;;   # on high, stray thinking text leaked into some answers
+  # Bigger pictures made DeepSeek miss its clicks, so it keeps Freefall's own size.
+  deepseek) MODEL=openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017; EDGE=1280; THINK=high ;;
+  *) echo "BRAIN must be glm or deepseek"; exit 1 ;;
+esac
 # Hide every saved API key and token, so Freefall can only use the model named here.
 while IFS= read -r name; do unset "$name"; done < <(env | grep -oE '^[A-Za-z0-9_]*(API_KEY|TOKEN|SECRET)[A-Za-z0-9_]*' || true)
 export FREEFALL_RUNS_DIR="$PWD/results/local/freefall-logs"
@@ -19,9 +26,9 @@ mkdir -p results/local/freefall-memory
 FREEFALL_DATA_DIR="$(mktemp -d "$PWD/results/local/freefall-memory/run.XXXXXX")"; export FREEFALL_DATA_DIR
 export FREEFALL_PROVIDER="$MODEL" FREEFALL_DECIDER=local
 export FREEFALL_OPENAI_COMPATIBLE_BASE_URL=https://api.tokenfactory.nebius.com/v1
-export FREEFALL_REASONING_EFFORT=high   # with thinking off, this model missed the obvious next step
+export FREEFALL_REASONING_EFFORT=$THINK
 export FREEFALL_MAX_TOKENS=4000         # room for that thinking. The default is 600
-export FREEFALL_MAX_EDGE=2560           # sharper pictures. The default, 1280, makes text tiny on a wide screen
+export FREEFALL_MAX_EDGE=$EDGE            # width of the pictures it gets
 export FREEFALL_MAX_SECONDS=600         # Freefall stops itself after 120 s by default. The form allows 600
 
 use_key() {
@@ -47,6 +54,7 @@ case "${1:-}" in
         freefall run --dry-run --provider "$MODEL" --decider local --max-turns 2 \
           --text "Say what window is at the front, then finish." ;;
   practice) bench --challenge jump-desk --seed 1 ;;
+  form) bench --challenge job-application --seed 1 ;;
   2|4|5) bench --challenge job-application --seed "$1" ;;
-  *) sed -n '2,9p' "$0"; exit 1 ;;
+  *) sed -n '2,11p' "$0"; exit 1 ;;
 esac
