@@ -15,9 +15,9 @@ Skydive against five of the most-starred open-source projects in SkyIndex that r
 
 ## Rules
 
-- The Job Application, seeds 2 to 6, one try each. That is 30 runs with one model per agent.
+- The Job Application, seeds 2 to 4, one try each. That is 18 runs with one model per agent.
 - Seed 1 is practice and never counts. Skydive passed it (15 of 15 fields) before these rules were locked, but its clock was wrong.
-- Same Mac, plugged in, restarted before each agent's five runs. Safari only, same window size, other apps closed. Only what the agent and SkyBench need stays open.
+- Same Mac, plugged in, restarted before each agent's three runs. Safari only, same window size, other apps closed. Only what the agent and SkyBench need stays open.
 - The Mac owner's own account, with nothing private on screen.
 - One agent at a time. Quit the last one before starting the next.
 - Two practice runs per agent, on The Jump Desk or seed 1, to finish setup. Then no more changes.
@@ -29,7 +29,7 @@ Skydive against five of the most-starred open-source projects in SkyIndex that r
 - An agent that cannot be set up is listed as "could not run", with the reason. It does not count as a loss.
 - Same model for every open-source agent where possible. If there is time, add a second model to one agent and compare.
 
-Five runs is a match, not a ranking. A gap of one pass can be luck.
+Three runs is a quick match, not a ranking. A gap of one pass can easily be luck.
 
 ## Before publishing
 
