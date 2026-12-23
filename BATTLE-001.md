@@ -40,6 +40,7 @@ Three runs is a quick match, not a ranking. A gap of one pass can easily be luck
 
 - **Freefall setup changed on 2026-12-23, before any Freefall run.** The free model on the Mac (qwen3-vl:4b) thought for over a minute without answering, so Freefall uses DeepSeek V4.1 Flash (1017) on Nebius. It was picked from four Nebius models by a one-click test on a practice page. Freefall's own time limit went from 120 to 600 seconds, to match the form. Each run also starts with an empty memory, because Freefall otherwise keeps tasks and notes between runs.
 - **Freefall practice run 1, The Jump Desk, 2026-12-23: failed, not counted.** With thinking off, the model clicked the same table row again and again. It then typed a made-up web address, and Freefall's safety question went unanswered, so it stopped after 173 seconds. No result file was saved. After it, thinking was set to high and pictures to 2560 pixels wide, based on a one-step test on the practice page.
+- **Freefall practice run 2, The Jump Desk, 2026-12-23: void.** The person running the test stopped it after 97 seconds, wrongly thinking Freefall was watching the wrong screen. It had read the messages but was still on the first page. Old Safari windows from earlier runs were also open. One replacement practice run is allowed, after a restart and with one clean Safari window.
 - When nobody is at the Mac, Freefall's safety questions go unanswered and count as a no.
 
 ## Before publishing
