@@ -14,9 +14,10 @@ cd "$(dirname "$0")/.."
 export PATH="$HOME/freefall-env/bin:/opt/homebrew/bin:$PATH"
 case "${BRAIN:-glm}" in
   glm) MODEL=openai-compatible:zai-org/GLM-5.4; EDGE=1920; THINK=low ;;   # at 2560 it kept clicking left of small buttons
+  kimi) MODEL=openai-compatible:moonshotai/Kimi-K3.1-Pro; EDGE=2560; THINK=low ;;
   # Bigger pictures made DeepSeek miss its clicks, so it keeps Freefall's own size.
   deepseek) MODEL=openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017; EDGE=1280; THINK=high ;;
-  *) echo "BRAIN must be glm or deepseek"; exit 1 ;;
+  *) echo "BRAIN must be glm, kimi or deepseek"; exit 1 ;;
 esac
 # Hide every saved API key and token, so Freefall can only use the model named here.
 while IFS= read -r name; do unset "$name"; done < <(env | grep -oE '^[A-Za-z0-9_]*(API_KEY|TOKEN|SECRET)[A-Za-z0-9_]*' || true)
