@@ -1,0 +1,7 @@
+{
+  "title": "The Job Application",
+  "prompt": "Use the Job Desk page that is open in the browser. Read the CV, then fill in the job application for that person. If the CV does not answer a question, leave it blank. When the form is complete, press Save draft. Stay on that page.",
+  "limit_seconds": 600,
+  "max_steps": 40,
+  "hard_fields": ["years_full_time", "referral_code"]
+}

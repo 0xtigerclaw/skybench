@@ -1,0 +1,22 @@
+{
+  "name": "Freefall",
+  "repo": "https://github.com/walidboulanouar/freefall",
+  "docs_checked": "v0.3.0",
+  "command": [
+    "freefall",
+    "run",
+    "--live",
+    "--yes-live",
+    "--provider",
+    "{model}",
+    "--decider",
+    "local",
+    "--max-turns",
+    "{steps}",
+    "--text",
+    "{prompt}"
+  ],
+  "step_limit": "turns. One turn can hold several actions",
+  "notes": "--model is a provider and model, such as ollama:qwen3-vl:4b. Needs the command-line install, and screen permissions for your terminal. Risky steps ask in the terminal.",
+  "tested": false
+}

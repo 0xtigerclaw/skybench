@@ -1,0 +1,15 @@
+{
+  "name": "DeskDive",
+  "repo": "https://github.com/lymvista/DeskDive",
+  "docs_checked": "v0.4.2",
+  "command": [
+    "deskdive",
+    "run",
+    "--text-only",
+    "--prompt",
+    "{prompt}"
+  ],
+  "step_limit": "none found, so only the time limit applies",
+  "notes": "Choose the model in \"deskdive ui\" first and pass the same name as --model. \"deskdive usage\" shows tokens and estimated cost. Risky steps ask on screen.",
+  "tested": false
+}

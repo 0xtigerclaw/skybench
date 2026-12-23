@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import math
 import os
 import platform
 import re
@@ -25,10 +26,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CHALLENGES = ROOT / 'challenges'
 RESULTS = ROOT / 'results'
+AGENTS = ROOT / 'agents'
 FORMAT = 1
 NAME = re.compile(r'[a-z0-9][a-z0-9.-]{0,63}')
 KINDS = ('click', 'key', 'scroll')
 OUTCOMES = ('submitted', 'timeout', 'stopped', 'agent_error')
+BILLING = ('local', 'api', 'subscription', 'unknown')
 WHERE = ('offline', 'hybrid', 'cloud', 'unknown')
 MAX_BODY = 256_000
 MAX_EVENTS = 5000
@@ -55,8 +58,21 @@ def clean(value):
 
 def grade(expected, answer):
     """One true/false check per expected field. Spacing and case do not matter."""
-    answer = answer if isinstance(answer, dict) else {}
+    if not isinstance(answer, dict):
+        return {k: False for k in expected}  # nothing was saved, so nothing is right
     return {k: clean(answer.get(k, '')) == clean(v) for k, v in expected.items()}
+
+
+# ---------- scoring (see SCORING.md for where each rule comes from) ----------
+
+def score(checks):
+    """0 to 100. Half for the share of fields right, half for getting every one right."""
+    return round(50 * sum(checks.values()) / len(checks) + 50 * all(checks.values()), 1)
+
+
+def pass_k(passed, runs, k=3):
+    """Chance that k runs in a row all pass, estimated from the runs we have."""
+    return math.comb(passed, k) / math.comb(runs, k) if runs >= k else None
 
 
 # ---------- the page server ----------
@@ -192,8 +208,25 @@ def ask_helped():
     return int(reply) if reply.isdigit() else None
 
 
+def command_for(opts):
+    """The agent's own command, or None when a person starts it by hand."""
+    if opts.cmd:
+        return shlex.split(opts.cmd)
+    if not opts.setup:
+        return None
+    path = AGENTS / f'{opts.agent}.json'
+    if not path.is_file():
+        raise ValueError(f'No setup file at agents/{opts.agent}.json')
+    setup = json.loads(path.read_text())
+    print(f'{setup["name"]}: {setup["notes"]}')
+    if not setup['tested']:
+        print('This setup was written from the docs and has not been tried yet.')
+    return setup['command']
+
+
 def run_once(opts):
     info, make, page, digest = load(opts.challenge)
+    command = command_for(opts)
     seed = secrets.randbelow(1_000_000) if opts.seed is None else opts.seed
     limit = opts.limit or info['limit_seconds']
     data, expected = make(seed)
@@ -209,10 +242,12 @@ def run_once(opts):
             webbrowser.open(url)
         if not run.loaded.wait(60):
             raise ValueError('The page never opened. Open the URL above in a browser and try again.')
-        if opts.cmd:
-            argv = [a.replace('{prompt}', prompt).replace('{url}', url) for a in shlex.split(opts.cmd)]
+        if command:
+            fill = {'{prompt}': prompt, '{url}': url, '{model}': opts.model, '{steps}': str(info['max_steps'])}
+            argv = [re.sub(r'\{(?:prompt|url|model|steps)\}', lambda m: fill[m[0]], a) for a in command]
             run.start()
-            child = subprocess.Popen(argv, stdin=subprocess.DEVNULL)
+            # Keep the terminal attached so a person can answer the agent's safety questions.
+            child = subprocess.Popen(argv, stdin=None if sys.stdin.isatty() else subprocess.DEVNULL)
         else:
             print(f'Give your agent this exact instruction:\n\n  {prompt}\n')
             input('Press Enter at the moment you send it. ')
@@ -253,12 +288,16 @@ def run_once(opts):
         'challenge': opts.challenge, 'challenge_sha256': digest, 'seed': seed,
         'agent': opts.agent, 'agent_version': opts.agent_version, 'model': opts.model,
         'runs_where': opts.where,
-        'mode': 'command' if opts.cmd else 'manual',
+        'mode': 'command' if command else 'manual',
+        'max_steps': info['max_steps'],
+        'step_limit_sent': any('{steps}' in a for a in command or []),
+        'billing': opts.billing, 'cost': None,
         'date': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'machine': machine(),
         'limit_seconds': limit, 'outcome': outcome,
         'seconds': round(ended - run.began, 2),
         'answer': run.answer, 'checks': checks, 'passed': all(checks.values()),
+        'score': score(checks),
         'helped': ask_helped(),
         'video': opts.video, 'events': events,
     }
@@ -266,12 +305,53 @@ def run_once(opts):
     path = Path(opts.out) / f'{opts.agent}-{opts.challenge}-{seed}-{stamp}.json'
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=1) + '\n')
-    print(f'\n{"PASS" if result["passed"] else "FAIL"} · {outcome} · {result["seconds"]}s · '
-          f'{len(events)} page events')
+    print(f'\n{"PASS" if result["passed"] else "FAIL"} · {outcome} · score {result["score"]}/100 · '
+          f'{result["seconds"]}s')
     for key, ok in checks.items():
-        print(f'  {"ok   " if ok else "wrong"} {key}')
+        print(f'  {"ok   " if ok else "wrong"} {key}{" (hard)" if key in info["hard_fields"] else ""}')
     print(f'Saved {path}')
+    if opts.billing == 'api':
+        print('Now add what it cost: python3 skybench.py cost FILE --help')
     return result
+
+
+def add_cost(opts):
+    """Add the cost to a saved result, from the agent's own report or from its token counts."""
+    path = Path(opts.file)
+    result = json.loads(path.read_text())
+    tokens = (opts.tokens_in, opts.tokens_out, opts.price_in, opts.price_out)
+    if opts.usd is not None and tokens == (None,) * 4:
+        cost = {'usd': opts.usd, 'from': 'agent report'}
+    elif opts.usd is None and None not in tokens:
+        cost = {'usd': round((opts.tokens_in * opts.price_in + opts.tokens_out * opts.price_out) / 1e6, 6),
+                'from': 'tokens', 'tokens_in': opts.tokens_in, 'tokens_out': opts.tokens_out,
+                'price_in': opts.price_in, 'price_out': opts.price_out}
+    else:
+        raise ValueError('Give either --usd, or all four of --tokens-in --tokens-out --price-in --price-out')
+    result.update(billing='api', cost=cost)
+    if not cost_ok(result):
+        raise ValueError('The cost must be a positive number')
+    path.write_text(json.dumps(result, indent=1) + '\n')
+    print(f'${cost["usd"]} saved in {path}')
+
+
+def number(value):
+    return type(value) in (int, float) and math.isfinite(value) and value >= 0
+
+
+def cost_ok(r):
+    cost = r.get('cost')
+    if r.get('billing') not in BILLING:
+        return False
+    if cost is None:
+        return True
+    if r['billing'] != 'api' or not isinstance(cost, dict) or not number(cost.get('usd')):
+        return False
+    if cost.get('from') == 'agent report':
+        return True
+    parts = [cost.get(k) for k in ('tokens_in', 'price_in', 'tokens_out', 'price_out')]
+    return (cost.get('from') == 'tokens' and all(map(number, parts))
+            and abs(cost['usd'] - (parts[0] * parts[1] + parts[2] * parts[3]) / 1e6) < 1e-5)
 
 
 # ---------- checking and the table ----------
@@ -292,6 +372,8 @@ def problems(r):
         bad.append('outcome is not valid')
     if r.get('video') is not None and not re.fullmatch(r'https://[^\s<>()|]{1,300}', str(r['video'])):
         bad.append('video must be an https link')
+    if not cost_ok(r):
+        bad.append('billing or cost is not valid')
     helped = r.get('helped')
     if helped is not None and (type(helped) is not int or helped < 0):
         bad.append('helped must be a count or null')
@@ -315,10 +397,12 @@ def problems(r):
         bad.append('run on a different version of the challenge')
     if limit != info['limit_seconds']:
         bad.append(f'standard limit is {info["limit_seconds"]}s')
+    if r.get('max_steps') != info['max_steps']:
+        bad.append(f'standard step limit is {info["max_steps"]}')
     if (r.get('answer') is not None) != (r.get('outcome') == 'submitted'):
         bad.append('answer and outcome disagree')
     checks = grade(make(r['seed'])[1], r.get('answer'))
-    if r.get('checks') != checks or r.get('passed') is not all(checks.values()):
+    if r.get('checks') != checks or r.get('passed') is not all(checks.values()) or r.get('score') != score(checks):
         bad.append('score does not match the recorded answer')
     return bad
 
@@ -339,6 +423,16 @@ def cell(text):
     return re.sub(r'([\\|`*_\[\]<>])', r'\\\1', ' '.join(str(text).split()))
 
 
+def cost_cell(runs, billing, won):
+    """What one completed task really costs: failed runs are paid for too."""
+    if billing != 'api':
+        return {'local': 'no API cost', 'subscription': 'subscription'}.get(billing, 'unknown')
+    if any(r['cost'] is None for r in runs):
+        return 'not reported'
+    total = sum(r['cost']['usd'] for r in runs)
+    return f'${total / won:.4f}' if won else f'none completed (${total:.4f} spent)'
+
+
 def table():
     groups = {}
     for status in ('reproduced', 'community'):
@@ -347,25 +441,30 @@ def table():
             if problems(r):
                 raise ValueError(f'{path.name} does not pass the check')
             m = r['machine']
-            key = (r['challenge'], r['agent'], r['agent_version'], r['model'], r['runs_where'],
+            key = (r['challenge'], r['agent'], r['agent_version'], r['model'], r['runs_where'], r['billing'],
                    f'{m.get("chip") or m.get("arch")}, {m.get("ram_gb") or "?"} GB', status)
             groups.setdefault(key, []).append(r)
     lines = ['# Results', '', 'Made by `python3 skybench.py table`. Listed by name, not ranked.', '',
-             'Speed depends on the computer, so only compare times from the same hardware.', '']
+             'Speed depends on the computer, so only compare times from the same hardware.',
+             '[SCORING.md](SCORING.md) explains each column.', '']
     if not groups:
         return '\n'.join(lines + ['No runs yet.', ''])
-    lines += ['| Challenge | Agent | Model | Runs where | Computer | Passed | Median time to pass | '
-              'Median page events | Needed help | Status |',
-              '|---|---|---|---|---|---|---|---|---|---|']
+    head = ['Challenge', 'Agent', 'Model', 'Runs where', 'Computer', 'Completed', 'Score', 'Hard fields',
+            '3 in a row', 'Median time', 'Cost per completion', 'Needed help', 'Status']
+    lines += ['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)]
     for key, runs in sorted(groups.items()):
-        challenge, agent, version, model, where, computer, status = key
+        challenge, agent, version, model, where, billing, computer, status = key
         won = [r for r in runs if r['passed']]
-        seconds = f'{statistics.median(r["seconds"] for r in won):.0f}s' if won else 'n/a'
-        events = f'{statistics.median(len(r["events"]) for r in won):.0f}' if won else 'n/a'
+        hard = [r['checks'][f] for r in runs for f in load(challenge)[0]['hard_fields']]
+        streak = pass_k(len(won), len(runs))
         known = [r['helped'] for r in runs if r['helped'] is not None]
-        helped = f'{sum(h > 0 for h in known)}/{len(known)}' if known else 'unknown'
-        lines.append('| ' + ' | '.join([cell(challenge), cell(f'{agent} {version}'), cell(model), where,
-                     cell(computer), f'{len(won)}/{len(runs)}', seconds, events, helped, status]) + ' |')
+        lines.append('| ' + ' | '.join([
+            cell(challenge), cell(f'{agent} {version}'), cell(model), where, cell(computer),
+            f'{len(won)}/{len(runs)}', f'{statistics.mean(r["score"] for r in runs):.0f}',
+            f'{sum(hard)}/{len(hard)}', 'n/a' if streak is None else f'{streak:.0%}',
+            f'{statistics.median(r["seconds"] for r in won):.0f}s' if won else 'n/a',
+            cost_cell(runs, billing, len(won)),
+            f'{sum(h > 0 for h in known)}/{len(known)}' if known else 'unknown', status]) + ' |')
     return '\n'.join(lines + [''])
 
 
@@ -374,17 +473,26 @@ def main(argv=None):
     sub = cli.add_subparsers(dest='action', required=True)
     sub.add_parser('list', help='show the challenges')
     p = sub.add_parser('run', help='run one attempt')
-    p.add_argument('--challenge', default='jump-desk')
+    p.add_argument('--challenge', default='job-application')
     p.add_argument('--agent', required=True, help='short lowercase name, such as freefall')
     p.add_argument('--agent-version', required=True)
     p.add_argument('--model', required=True, help='exact model, or "default" if the agent hides it')
     p.add_argument('--where', choices=WHERE, default='unknown', help='where the AI runs')
     p.add_argument('--seed', type=int, help='same seed, same data. Random if left out')
     p.add_argument('--limit', type=int, help='seconds, for practice only')
-    p.add_argument('--cmd', help='start the agent with this command. {prompt} and {url} are filled in')
+    p.add_argument('--cmd', help='start the agent with this command. {prompt}, {model}, {steps} and {url} are filled in')
+    p.add_argument('--setup', action='store_true', help='start the agent with its file in agents/')
+    p.add_argument('--billing', choices=BILLING, default='unknown', help='how the AI is paid for')
     p.add_argument('--video', help='https link to your recording')
     p.add_argument('--out', default=str(RESULTS / 'local'))
     p.add_argument('--no-open', action='store_true', help='do not open the browser for me')
+    p = sub.add_parser('cost', help='add the cost to a saved result')
+    p.add_argument('file')
+    p.add_argument('--usd', type=float, help='total the agent reported for this run')
+    p.add_argument('--tokens-in', type=int)
+    p.add_argument('--tokens-out', type=int)
+    p.add_argument('--price-in', type=float, help='US dollars per million input tokens')
+    p.add_argument('--price-out', type=float, help='US dollars per million output tokens')
     p = sub.add_parser('check', help='regrade result files')
     p.add_argument('files', nargs='+')
     sub.add_parser('table', help='rebuild RESULTS.md')
@@ -399,6 +507,8 @@ def main(argv=None):
         if opts.limit is not None and opts.limit < 1:
             raise ValueError('--limit must be at least 1')
         run_once(opts)
+    elif opts.action == 'cost':
+        add_cost(opts)
     elif opts.action == 'check':
         return 0 if check_files(opts.files) else 1
     else:

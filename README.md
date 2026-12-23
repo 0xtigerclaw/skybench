@@ -1,55 +1,69 @@
 # SkyBench
 
-**Same task. Same data. Different computer-use agents.**
+**Which computer-use agent should you use, with which model, and what will it cost?**
 
-SkyBench gives an agent a small job in your browser, times it, and checks the answer. Challenges can use real websites and public data, or a practice page like the first one below. You need Python 3.9 or newer. Nothing else to install.
+SkyBench gives every agent the same small office job in your browser, checks the result, and records the time and cost. You need Python 3.9 or newer. Nothing else to install.
 
 It is a companion to [SkyIndex](https://0xtigerclaw.github.io/skydive-alternatives/), the directory of Skydive alternatives.
 
-## The first challenge: The Jump Desk
+## The main challenge: The Job Application
 
-This one runs on your computer with made-up data, so everyone gets the same task.
+The agent reads a made-up CV, fills in a job application with 15 fields, and presses **Save draft**. Nothing is ever sent. Every seed makes a new person, so agents cannot memorize the answers.
 
-A customer wants to book a group skydive. The agent must find the cheapest jump that fits and fill in the booking.
+Two fields are hard on purpose. One needs some working out. The other is not on the CV at all, so the right answer is to leave it blank.
 
-It is easy for a person and full of small traps for an agent:
-
-- The customer changes the day in a second message.
-- The listed price leaves out a gear fee.
-- The jumps are split across two pages.
-- A notice pops up in the way.
+There is also a shorter practice challenge, The Jump Desk. Add `--challenge jump-desk` to use it.
 
 ## Try your agent
 
 Use a separate user account on your computer, with nothing private open. These agents can see and click your screen.
 
 ```bash
-python3 skybench.py run --agent freefall --agent-version 0.3.0 --model qwen3-vl:4b --where offline
+python3 skybench.py run --agent my-agent --agent-version 1.0 --model my-model --where cloud --billing api
 ```
 
 1. The page opens in your browser and stays covered.
 2. The terminal shows the instruction. Give it to your agent and press Enter as you send it.
-3. The page uncovers and the clock starts. It stops at **Confirm booking**, or after 180 seconds.
+3. The page uncovers and the clock starts. It stops at **Save draft**, or after 10 minutes.
 
-This works with any agent, with no code to write. If yours has a command line, let SkyBench start it:
+This works with any agent that takes a typed task, with no code to write.
+
+### Agents with a setup file
+
+SkyBench can start these for you with `--setup`. The commands come from each project's docs and **have not been tried yet**.
+
+| Agent | `--agent` | Starts by command |
+|---|---|---|
+| [Freefall](https://github.com/walidboulanouar/freefall) | `freefall` | Yes |
+| [Open Skydive](https://github.com/Anil-matcha/open-skydive) | `open-skydive` | Yes |
+| [localdive](https://github.com/EschatiaLabs/localdive) | `localdive` | Yes |
+| [DeskDive](https://github.com/lymvista/DeskDive) | `deskdive` | Yes |
+| [Opensky](https://github.com/saadkamal/opensky) | `opensky` | No, type into the app |
 
 ```bash
-python3 skybench.py run --agent my-agent --agent-version 1.0 --model my-model --cmd 'my-agent run {prompt}'
+python3 skybench.py run --setup --agent freefall --agent-version 0.3.0 --model ollama:qwen3-vl:4b --where offline --billing local
 ```
 
-## What gets measured
+Setup files never switch off an agent's safety questions. If it asks one, answer it and count that as help.
 
-| Measure | Meaning |
-|---|---|
-| Passed | Every field in the booking is right |
-| Time | From sending the instruction to Confirm booking |
-| Page events | Clicks, key presses and scrolls the page received. Typing one word can be several events, while pasting it may be none, so treat this as a rough guide |
-| Needed help | How often a person stepped in, as reported by the person running it |
+### Add the cost
 
-SkyBench does not measure cost, privacy or energy yet. `--where` is what you tell it, not something it checks.
+If you pay per use, add the cost after the run. Use the agent's own total, or its token counts and the model's price per million tokens:
+
+```bash
+python3 skybench.py cost results/local/FILE.json --tokens-in 42000 --tokens-out 1800 --price-in 1.00 --price-out 5.00
+```
+
+## How it is scored
+
+Every rule is borrowed from an established benchmark, including OSWorld. See [SCORING.md](SCORING.md).
+
+SkyBench does not measure privacy or energy. `--where` and `--billing` are what you tell it, not something it checks.
 
 ## Share your result
 
 Good runs and failures are both useful. See [CONTRIBUTING.md](CONTRIBUTING.md). Results are in [RESULTS.md](RESULTS.md), and the first planned match-up is in [BATTLE-001.md](BATTLE-001.md).
+
+For fast, real-time skills such as reacting to speech and moving objects, see [Skydive-Arena](https://github.com/MiG-NJU/MiniSkydive/tree/main/skydive-arena).
 
 SkyBench is an independent project. It is not affiliated with OpenAI or any agent listed here. MIT license.

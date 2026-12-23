@@ -1,0 +1,22 @@
+{
+  "name": "Open Skydive (Anil-matcha)",
+  "repo": "https://github.com/Anil-matcha/open-skydive",
+  "docs_checked": "v0.1.4",
+  "command": [
+    "openskydive",
+    "run",
+    "--live",
+    "--yes-live",
+    "--provider",
+    "{model}",
+    "--decider",
+    "local",
+    "--max-turns",
+    "{steps}",
+    "--text",
+    "{prompt}"
+  ],
+  "step_limit": "turns. The default of 6 is too low for this task",
+  "notes": "--model is a provider and model, such as ollama:qwen3-vl:4b. Risky steps ask in the terminal.",
+  "tested": false
+}

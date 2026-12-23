@@ -1,0 +1,17 @@
+{
+  "name": "localdive",
+  "repo": "https://github.com/EschatiaLabs/localdive",
+  "docs_checked": "v0.2.5",
+  "command": [
+    "localdive",
+    "do",
+    "--profile",
+    "{model}",
+    "--max-steps",
+    "{steps}",
+    "{prompt}"
+  ],
+  "step_limit": "steps",
+  "notes": "--model is a localdive profile, such as tiny or balanced. Risky steps ask in the terminal.",
+  "tested": false
+}

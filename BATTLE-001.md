@@ -15,14 +15,16 @@ Skydive against five of the most-starred open-source projects in SkyIndex that r
 
 ## Rules
 
-- The Jump Desk, seeds 1 to 5, one try each. That is 30 runs.
+- The Job Application, seeds 1 to 5, one try each. That is 30 runs with one model per agent.
 - Same Mac, same browser and window size, plugged in, other apps closed.
 - A separate user account with no private data.
 - One agent at a time. Quit the last one before starting the next.
-- Two practice runs per agent on other seeds to finish setup. Then no more changes.
+- Two practice runs per agent on The Jump Desk to finish setup. Then no more changes.
+- Agents keep their safety questions on. If one asks, a person answers and it counts as help.
+- Cost is added to every paid run, including failed ones.
 - Every run is recorded and every run is published, including failures.
 - An agent that cannot be set up is listed as "could not run", with the reason. It does not count as a loss.
-- Use a local model where the agent supports one, and name it.
+- Same model for every open-source agent where possible. If there is time, add a second model to one agent and compare.
 
 Five runs is a match, not a ranking. A gap of one pass can be luck.
 
