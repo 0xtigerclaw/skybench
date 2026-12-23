@@ -41,7 +41,15 @@ use_key() {
 }
 NOW="${2:-}"
 [ -z "$NOW" ] || [ "$NOW" = --now ] || { echo "Unknown option: $NOW"; exit 1; }
+others_closed() {   # an agent once clicked into a Chrome window behind the test
+  local app open=""
+  for app in "Google Chrome" Arc Firefox Mail Messages WhatsApp Slack Notes Obsidian Calendar Reminders Photos ChatGPT Skydive; do
+    if pgrep -xq "$app"; then open="$open, $app"; fi
+  done
+  [ -z "$open" ] || { echo "Close these first, so Freefall cannot see or click them: ${open#, }"; exit 1; }
+}
 bench() {
+  others_closed
   use_key
   echo "Freefall will control the mouse and keyboard. Press Esc twice to stop it."
   echo "Pictures of the screen go to Nebius while it runs. Close anything private."

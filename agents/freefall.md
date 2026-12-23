@@ -49,9 +49,10 @@ The permissions belong to the app the terminal is in. Use the Terminal app you a
 | `agents/freefall.sh check` | Shows permissions and setup. Touches nothing |
 | `agents/freefall.sh look` | Freefall looks at the screen and says what it would do. Clicks nothing |
 | `agents/freefall.sh practice` | The Jump Desk. **Controls the mouse and keyboard** |
+| `agents/freefall.sh form` | The Job Application, practice version. **Controls the mouse and keyboard** |
 | `agents/freefall.sh 2` | An official run, then `4` and `5`. **Controls the mouse and keyboard** |
 
-The launcher uses DeepSeek V4.1 Flash (the 1017 version) with thinking on high and sharper pictures (2560 pixels wide instead of 1280). It raises Freefall's own time limit from 2 minutes to 10, to match the form. It hides every other API key on the Mac, so Freefall can only use this model.
+The launcher uses GLM 5.4 with low thinking. `BRAIN=deepseek` in front of the command uses DeepSeek V4.1 Flash instead. It raises Freefall's own time limit from 2 minutes to 10, to match the form. It also makes Freefall notice small screen changes: on a wide screen, Freefall's defaults showed the model the page from before its own click. It will not start while apps such as Chrome or Mail are open. It hides every other API key on the Mac, so Freefall can only use this model.
 
 Freefall normally remembers tasks and notes. The launcher gives every run a new, empty memory, so one run cannot help the next.
 
@@ -63,7 +64,7 @@ Add `--now` to start without pressing Return, such as `agents/freefall.sh practi
 
 Results are in `results/local/`. Turn Terminal's screen permissions off again if you do not need them.
 
-Add the cost of each run with `skybench.py cost`. In December 2026 this model cost $0.30 per million tokens in and $1.20 out.
+Add the cost of each run with `skybench.py cost`. In December 2026, per million tokens in and out, GLM 5.4 cost $1.40 and $4.40, and DeepSeek V4.1 Flash $0.30 and $1.20.
 
 The trial works if Freefall starts, acts on the page, and SkyBench saves a graded file. A failed form is still a real result.
 
