@@ -142,6 +142,18 @@ class Runs(unittest.TestCase):
         self.assertEqual(result['outcome'], 'agent_ended')
         self.assertLess(result['seconds'], 10)
 
+    def test_countdown_ends_on_go_and_then_the_clock_starts(self):
+        waits, spoken, real = [], [], (sb.time.sleep, sb.subprocess.Popen, sb.shutil.which, sb.platform.system)
+        sb.time.sleep = waits.append
+        sb.subprocess.Popen = lambda argv, **_: spoken.append(argv[1])
+        sb.shutil.which, sb.platform.system = (lambda _: 'say'), (lambda: 'Darwin')
+        try:
+            sb.countdown()
+        finally:
+            sb.time.sleep, sb.subprocess.Popen, sb.shutil.which, sb.platform.system = real
+        self.assertEqual(spoken, ['Get ready', '3', '2', '1', 'Go'])
+        self.assertEqual(waits, [5, 1, 1, 1, 0])
+
     def test_edited_results_are_caught(self):
         good = self.go(SEED_ONE)
         good['limit_seconds'] = 180

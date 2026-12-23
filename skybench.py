@@ -230,6 +230,17 @@ def command_for(opts):
     return setup['command'], setup['command_ends_with_task']
 
 
+def countdown():
+    """Count down aloud (on a Mac) and return on "go", so a person can send the task on cue."""
+    voice = shutil.which('say') if platform.system() == 'Darwin' else None
+    print('Click into your agent now. Send the task on "go".', flush=True)
+    for word, pause in (('Get ready', 5), ('3', 1), ('2', 1), ('1', 1), ('Go', 0)):
+        print(f'  {word}', flush=True)
+        if voice:
+            subprocess.Popen([voice, word], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        time.sleep(pause)
+
+
 def run_once(opts):
     info, make, page, digest = load(opts.challenge)
     command, ends_with_task = command_for(opts)
@@ -257,8 +268,9 @@ def run_once(opts):
             # Keep the terminal attached so a person can answer the agent's safety questions.
             child = subprocess.Popen(argv, stdin=None if sys.stdin.isatty() else subprocess.DEVNULL)
         else:
-            print(f'Give your agent this exact instruction:\n\n  {prompt}\n')
-            input('Press Enter at the moment you send it. ')
+            print(f'Type this exact instruction into your agent, but do not send it yet:\n\n  {prompt}\n')
+            input('Press Enter here when it is typed. A countdown follows. ')
+            countdown()
             run.start()
         print('Clock running. Ctrl-C to stop.', flush=True)
         while not run.done.wait(0.1):
