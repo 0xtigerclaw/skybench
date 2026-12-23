@@ -2,7 +2,7 @@
 
 ## Add a result
 
-1. Run the same agent and model on seeds 2 to 4. Add `--seed 2`, then `--seed 3`, then `--seed 4`. Seed 1 is for practice. If you pay per use, add the cost to each one. Everyone then gets the same three versions of the task.
+1. Run the same agent and model on seeds 2, 4 and 5. Add `--seed 2`, then `--seed 4`, then `--seed 5`. Seed 1 is for practice. If you pay per use, add the cost to each one. Everyone then gets the same three versions of the task.
 2. Record your screen if you can. Upload the video anywhere and add it with `--video https://...`.
 3. Open the files in `results/local/` and read them. They hold your answers, input timing and computer model. They do not hold your name, typed keys or file paths.
 4. Copy all five into `results/community/`, including the failures.

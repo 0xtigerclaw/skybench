@@ -23,7 +23,7 @@ python3 skybench.py run --agent my-agent --agent-version 1.0 --model my-model --
 ```
 
 1. The page opens in your browser and stays covered.
-2. The terminal shows the instruction. Type it into your agent without sending it, then press Enter in the terminal. It counts down (aloud on a Mac), giving you a few seconds to click back into your agent. Send the task on "go", which is when the clock starts. End any voice call first, because it may hear the countdown as you talking.
+2. The terminal shows the instruction. Type it into your agent without sending it, then press **Start** on the page. You get a 10 second countdown, on screen and aloud on a Mac. Send the task on "go". End any voice call first, because it may hear the countdown as you talking. Sent it too early? Press **Cancel**, stop your agent, and start again. The task is still covered.
 3. The page uncovers and the clock starts. It stops at **Save draft**, or after 10 minutes.
 
 This works with any agent that takes a typed task, with no code to write.

@@ -1,6 +1,7 @@
 import argparse
 import copy
 import json
+import os
 import sys
 import tempfile
 import threading
@@ -142,17 +143,45 @@ class Runs(unittest.TestCase):
         self.assertEqual(result['outcome'], 'agent_ended')
         self.assertLess(result['seconds'], 10)
 
-    def test_countdown_ends_on_go_and_then_the_clock_starts(self):
-        waits, spoken, real = [], [], (sb.time.sleep, sb.subprocess.Popen, sb.shutil.which, sb.platform.system)
-        sb.time.sleep = waits.append
-        sb.subprocess.Popen = lambda argv, **_: spoken.append(argv[1])
-        sb.shutil.which, sb.platform.system = (lambda _: 'say'), (lambda: 'Darwin')
+    def test_start_button_cancel_and_countdown(self):
+        """A person cancels once, starts again, and the clock only starts after the full countdown."""
+        spoken, real = [], (sb.say, sb.make_server, sb.sys.stdin, sb.countdown)
+        def spy(run, page):
+            server = real[1](run, page)
+            url = f'http://127.0.0.1:{server.server_port}/{run.token}/'
+            def post(message):
+                urllib.request.urlopen(url + 'event', json.dumps(message).encode())
+            def until(test):
+                while True:
+                    state = json.load(urllib.request.urlopen(url + 'state'))
+                    if test(state):
+                        return state
+                    time.sleep(.02)
+            def person():
+                self.assertIn('version 1', until(lambda s: s['label'])['label'])
+                post({'answer': {'name': 'too early'}})
+                post({'go': True})
+                until(lambda s: s['count'])
+                post({'cancel': True})
+                until(lambda s: s['count'] is None)
+                self.assertFalse(run.began)
+                post({'go': True})
+                until(lambda s: s['started'])
+                post({'answer': {'name': 'x'}})
+            threading.Thread(target=person, daemon=True).start()
+            return server
+        sb.say, sb.make_server, sb.countdown = spoken.append, spy, lambda run: real[3](run, 2)
         try:
-            sb.countdown()
+            with open(os.devnull) as sb.sys.stdin, tempfile.TemporaryDirectory() as out:
+                result = sb.run_once(argparse.Namespace(
+                    challenge='jump-desk', seed=1, limit=5, agent='pretend', agent_version='1', model='none',
+                    where='offline', billing='local', setup=False, cmd=None, video=None, out=out, browser=None,
+                    no_open=True))
         finally:
-            sb.time.sleep, sb.subprocess.Popen, sb.shutil.which, sb.platform.system = real
-        self.assertEqual(spoken, ['Get ready', '3', '2', '1', 'Go'])
-        self.assertEqual(waits, [5, 1, 1, 1, 0])
+            sb.say, sb.make_server, sb.sys.stdin, sb.countdown = real
+        self.assertEqual(result['outcome'], 'submitted')
+        self.assertLess(result['seconds'], 1)
+        self.assertEqual(spoken, ['Get ready', '2', 'Cancelled', 'Get ready', '2', '1', 'Go', 'Run finished'])
 
     def test_edited_results_are_caught(self):
         good = self.go(SEED_ONE)

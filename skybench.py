@@ -12,6 +12,7 @@ import os
 import platform
 import re
 import secrets
+import select
 import shlex
 import statistics
 import subprocess
@@ -36,6 +37,7 @@ OUTCOMES = ('submitted', 'timeout', 'stopped', 'agent_ended')
 BILLING = ('local', 'api', 'subscription', 'unknown')
 WHERE = ('offline', 'hybrid', 'cloud', 'unknown')
 MAX_BODY = 256_000
+COUNTDOWN = 10  # seconds between pressing Start and "go"
 MAX_EVENTS = 5000
 
 
@@ -87,6 +89,10 @@ class Run:
         self.token = secrets.token_urlsafe(12)
         self.loaded = threading.Event()
         self.done = threading.Event()
+        self.go = threading.Event()      # a person pressed Start
+        self.cancel = threading.Event()  # a person pressed Cancel during the countdown
+        self.label = None                # shown on the start screen when a person starts the agent
+        self.count = None                # seconds left in the countdown
         self.lock = threading.Lock()
         self.wall = self.began = self.ended = None
         self.answer = None
@@ -154,8 +160,8 @@ def make_server(run, page):
                 self.reply(script, 'text/javascript')
             elif name == 'state':
                 run.loaded.set()
-                self.reply(json.dumps({'started': run.began is not None,
-                                       'done': run.done.is_set()}).encode())
+                self.reply(json.dumps({'started': run.began is not None, 'done': run.done.is_set(),
+                                       'label': run.label, 'count': run.count}).encode())
             else:
                 self.send_error(404)
 
@@ -173,6 +179,11 @@ def make_server(run, page):
             if not isinstance(message, dict):
                 self.send_error(400)
                 return
+            if run.began is None and run.label:
+                if message.get('go') is True:
+                    run.go.set()
+                if message.get('cancel') is True:
+                    run.cancel.set()
             with run.lock:
                 if run.began is not None and not run.done.is_set():
                     run.add_events(message.get('events'))
@@ -230,15 +241,41 @@ def command_for(opts):
     return setup['command'], setup['command_ends_with_task']
 
 
-def countdown():
-    """Count down aloud (on a Mac) and return on "go", so a person can send the task on cue."""
-    voice = shutil.which('say') if platform.system() == 'Darwin' else None
-    print('Click into your agent now. Send the task on "go".', flush=True)
-    for word, pause in (('Get ready', 5), ('3', 1), ('2', 1), ('1', 1), ('Go', 0)):
-        print(f'  {word}', flush=True)
-        if voice:
-            subprocess.Popen([voice, word], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        time.sleep(pause)
+def say(words):
+    """Speak without waiting for the voice to finish. Silent where there is no built-in voice."""
+    if platform.system() == 'Darwin' and shutil.which('say'):
+        subprocess.Popen(['say', words], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def countdown(run, seconds=COUNTDOWN):
+    """Count down on the start screen and aloud. Returns False if the person cancelled it."""
+    run.cancel.clear()
+    say('Get ready')
+    for left in range(seconds, 0, -1):
+        run.count = left
+        print(f'  {left}', flush=True)
+        if left <= 3:
+            say(str(left))
+        if run.cancel.wait(1):
+            run.count = None
+            run.go.clear()
+            say('Cancelled')
+            print('Cancelled. The task is still covered. Start again when ready.', flush=True)
+            return False
+    return True
+
+
+def wait_for_go(run):
+    """Wait for the Start button on the page, or Enter in the terminal."""
+    watch = [sys.stdin]
+    while not run.go.wait(0.1):
+        try:
+            if watch and select.select(watch, [], [], 0)[0]:
+                if sys.stdin.readline():
+                    return
+                watch = []  # no terminal attached, so only the button works
+        except (OSError, ValueError):
+            watch = []
 
 
 def run_once(opts):
@@ -248,6 +285,8 @@ def run_once(opts):
     limit = opts.limit or info['limit_seconds']
     data, expected = make(seed)
     run = Run(data)
+    if not command:
+        run.label = f'{opts.agent} {opts.agent_version} · {info["title"]} · version {seed}'
     server = make_server(run, page)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f'http://127.0.0.1:{server.server_port}/{run.token}/'
@@ -269,9 +308,13 @@ def run_once(opts):
             child = subprocess.Popen(argv, stdin=None if sys.stdin.isatty() else subprocess.DEVNULL)
         else:
             print(f'Type this exact instruction into your agent, but do not send it yet:\n\n  {prompt}\n')
-            input('Press Enter here when it is typed. A countdown follows. ')
-            countdown()
+            print('Then press Start on the page (or Enter here) and follow the countdown.', flush=True)
+            while True:
+                wait_for_go(run)
+                if countdown(run):
+                    break
             run.start()
+            say('Go')
         print('Clock running. Ctrl-C to stop.', flush=True)
         while not run.done.wait(0.1):
             if time.monotonic() - run.began >= limit:
@@ -303,6 +346,8 @@ def run_once(opts):
         ended = run.ended or time.monotonic()
         run.done.set()
         events = sorted(run.events)
+    if not command:
+        say('Run finished')
     time.sleep(0.6)  # let the page show that the run is over
     server.shutdown()
     server.server_close()

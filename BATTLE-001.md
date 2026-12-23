@@ -1,6 +1,6 @@
 # Battle 001: Can an open-source agent keep up with Skydive?
 
-**Status: rules locked on 2026-12-22. No official run yet.** Skydive has done two practice runs.
+**Status: official runs started on 2026-12-22.** Rule changes made after the first run are listed at the end.
 
 Skydive against five of the most-starred open-source projects in SkyIndex that run on a Mac and support local models. List taken on 2026-12-22. Dive Makeup has more stars than localdive but SkyIndex lists it as a tutor, so localdive takes that place.
 
@@ -15,7 +15,7 @@ Skydive against five of the most-starred open-source projects in SkyIndex that r
 
 ## Rules
 
-- The Job Application, seeds 2 to 4, one try each. That is 18 runs with one model per agent.
+- The Job Application, seeds 2, 4 and 5, one try each. That is 18 runs with one model per agent.
 - Seed 1 is practice and never counts. Skydive passed it (15 of 15 fields) before these rules were locked, but its clock was wrong.
 - Same Mac, plugged in, restarted before each agent's three runs. Safari only, same window size, other apps closed. Only what the agent and SkyBench need stays open.
 - The Mac owner's own account, with nothing private on screen.
@@ -30,6 +30,13 @@ Skydive against five of the most-starred open-source projects in SkyIndex that r
 - Same model for every open-source agent where possible. If there is time, add a second model to one agent and compare.
 
 Three runs is a quick match, not a ranking. A gap of one pass can easily be luck.
+
+- A run spoiled by the people running the test, not by the agent, is void. It is listed below and an unused seed replaces it for every agent.
+
+## Void runs and changes
+
+- **Skydive, seed 3, 2026-12-22: void.** The task was sent before the countdown, so Skydive started on a covered page. It was then stopped partway through the form. Nothing was scored. By then Skydive had passed seed 2.
+- Because of that, seed 5 replaced seed 3 for every agent, and the void rule above was added. The start screen now has its own Start button and countdown.
 
 ## Before publishing
 
