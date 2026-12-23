@@ -1,0 +1,416 @@
+#!/usr/bin/env python3
+"""SkyBench: run a computer-use agent on a local, fake-data challenge and grade it.
+
+Standard library only. Works with any agent that can see and click a browser.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+import platform
+import re
+import secrets
+import shlex
+import statistics
+import subprocess
+import sys
+import threading
+import time
+import webbrowser
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CHALLENGES = ROOT / 'challenges'
+RESULTS = ROOT / 'results'
+FORMAT = 1
+NAME = re.compile(r'[a-z0-9][a-z0-9.-]{0,63}')
+KINDS = ('click', 'key', 'scroll')
+OUTCOMES = ('submitted', 'timeout', 'stopped', 'agent_error')
+WHERE = ('offline', 'hybrid', 'cloud', 'unknown')
+MAX_BODY = 256_000
+MAX_EVENTS = 5000
+
+
+# ---------- challenges ----------
+
+def load(name):
+    """Return (info, make, page, digest) for one challenge folder."""
+    if not NAME.fullmatch(name) or not (CHALLENGES / name).is_dir():
+        raise ValueError(f'Unknown challenge: {name}')
+    folder = CHALLENGES / name
+    parts = {p: (folder / p).read_bytes() for p in ('challenge.json', 'rules.py', 'page.html')}
+    spec = importlib.util.spec_from_file_location('rules_' + name.replace('-', '_'), folder / 'rules.py')
+    rules = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rules)
+    digest = hashlib.sha256(b'\0'.join(parts.values())).hexdigest()
+    return json.loads(parts['challenge.json']), rules.make, parts['page.html'].decode(), digest
+
+
+def clean(value):
+    return ' '.join(str(value).split()).casefold()
+
+
+def grade(expected, answer):
+    """One true/false check per expected field. Spacing and case do not matter."""
+    answer = answer if isinstance(answer, dict) else {}
+    return {k: clean(answer.get(k, '')) == clean(v) for k, v in expected.items()}
+
+
+# ---------- the page server ----------
+
+class Run:
+    """State for one attempt. The clock starts when start() is called."""
+
+    def __init__(self, data):
+        self.data = data
+        self.token = secrets.token_urlsafe(12)
+        self.loaded = threading.Event()
+        self.done = threading.Event()
+        self.lock = threading.Lock()
+        self.wall = self.began = self.ended = None
+        self.answer = None
+        self.events = []
+
+    def start(self):
+        with self.lock:
+            self.wall, self.began = time.time(), time.monotonic()
+
+    def add_events(self, batch):
+        for item in batch if isinstance(batch, list) else []:
+            if len(self.events) >= MAX_EVENTS:
+                return
+            if not (isinstance(item, list) and len(item) == 3 and item[0] in KINDS
+                    and isinstance(item[1], (int, float)) and isinstance(item[2], bool)):
+                continue
+            t = round(item[1] / 1000 - self.wall, 2)
+            if t >= 0:
+                self.events.append([t, item[0], item[2]])
+
+    def submit(self, answer):
+        if self.done.is_set() or not isinstance(answer, dict):
+            return
+        self.answer = {str(k)[:40]: str(v)[:300] for k, v in list(answer.items())[:20]}
+        self.ended = time.monotonic()
+        self.done.set()
+
+
+def make_server(run, page):
+    # "<" is escaped so data can never close the script tag it sits in.
+    data = json.dumps(run.data).replace('<', '\\u003c')
+    body = page.replace('/*DATA*/null', data).encode()
+    script = (ROOT / 'bench.js').read_bytes()
+    base = f'/{run.token}/'
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *_):
+            pass
+
+        def reply(self, content, kind='application/json', code=200):
+            self.send_response(code)
+            self.send_header('Content-Type', kind + '; charset=utf-8')
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('Content-Security-Policy',
+                             "default-src 'none'; script-src 'self' 'unsafe-inline'; "
+                             "style-src 'unsafe-inline'; connect-src 'self'")
+            self.send_header('Content-Length', str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+
+        def allowed(self):
+            ok = (self.headers.get('Host') == f'127.0.0.1:{self.server.server_port}'
+                  and self.path.startswith(base))
+            if not ok:
+                self.send_error(404)
+            return ok
+
+        def do_GET(self):
+            if not self.allowed():
+                return
+            name = self.path[len(base):]
+            if name == '':
+                self.reply(body, 'text/html')
+            elif name == 'bench.js':
+                self.reply(script, 'text/javascript')
+            elif name == 'state':
+                run.loaded.set()
+                self.reply(json.dumps({'started': run.began is not None,
+                                       'done': run.done.is_set()}).encode())
+            else:
+                self.send_error(404)
+
+        def do_POST(self):
+            if not self.allowed():
+                return
+            size = self.headers.get('Content-Length', '')
+            if not size.isdigit() or int(size) > MAX_BODY:
+                self.send_error(413)
+                return
+            try:
+                message = json.loads(self.rfile.read(int(size)))
+            except ValueError:
+                message = None
+            if not isinstance(message, dict):
+                self.send_error(400)
+                return
+            with run.lock:
+                if run.began is not None and not run.done.is_set():
+                    run.add_events(message.get('events'))
+                    if 'answer' in message:
+                        run.submit(message['answer'])
+            self.reply(b'{}')
+
+    return ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+
+
+# ---------- running ----------
+
+def machine():
+    """Hardware facts only. No user name, host name or paths."""
+    info = {'os': platform.system(), 'os_version': platform.release(), 'arch': platform.machine()}
+    if info['os'] == 'Darwin':
+        info['os'], info['os_version'] = 'macOS', platform.mac_ver()[0]
+        for key, name in (('chip', 'machdep.cpu.brand_string'), ('ram', 'hw.memsize')):
+            out = subprocess.run(['sysctl', '-n', name], capture_output=True, text=True).stdout.strip()
+            info[key] = out
+        info['ram_gb'] = round(int(info.pop('ram') or 0) / 2**30) or None
+    else:
+        info['chip'] = platform.processor() or None
+        try:
+            info['ram_gb'] = round(os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES') / 2**30)
+        except (AttributeError, ValueError, OSError):
+            info['ram_gb'] = None
+    return info
+
+
+def ask_helped():
+    if not sys.stdin.isatty():
+        return None
+    reply = input('How many times did a person have to help? (blank if unsure) ').strip()
+    return int(reply) if reply.isdigit() else None
+
+
+def run_once(opts):
+    info, make, page, digest = load(opts.challenge)
+    seed = secrets.randbelow(1_000_000) if opts.seed is None else opts.seed
+    limit = opts.limit or info['limit_seconds']
+    data, expected = make(seed)
+    run = Run(data)
+    server = make_server(run, page)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{server.server_port}/{run.token}/'
+    prompt = info['prompt']
+    print(f'\n{info["title"]} · seed {seed} · {limit}s limit\nPage: {url}\n', flush=True)
+    outcome, child = None, None
+    try:
+        if not opts.no_open:
+            webbrowser.open(url)
+        if not run.loaded.wait(60):
+            raise ValueError('The page never opened. Open the URL above in a browser and try again.')
+        if opts.cmd:
+            argv = [a.replace('{prompt}', prompt).replace('{url}', url) for a in shlex.split(opts.cmd)]
+            run.start()
+            child = subprocess.Popen(argv, stdin=subprocess.DEVNULL)
+        else:
+            print(f'Give your agent this exact instruction:\n\n  {prompt}\n')
+            input('Press Enter at the moment you send it. ')
+            run.start()
+        print('Clock running. Ctrl-C to stop.', flush=True)
+        while not run.done.wait(0.1):
+            if time.monotonic() - run.began >= limit:
+                outcome = 'timeout'
+                break
+            if child and child.poll():
+                outcome = 'agent_error'
+                break
+    except KeyboardInterrupt:
+        if run.began is None:
+            raise
+        outcome = 'stopped'
+    finally:
+        # Only ever stops the command this script started.
+        if child and child.poll() is None:
+            child.terminate()
+            try:
+                child.wait(5)
+            except subprocess.TimeoutExpired:
+                child.kill()
+    with run.lock:
+        if run.answer is not None:
+            outcome = 'submitted'
+        ended = run.ended or time.monotonic()
+        run.done.set()
+        events = sorted(run.events)
+    time.sleep(0.6)  # let the page show that the run is over
+    server.shutdown()
+    server.server_close()
+
+    checks = grade(expected, run.answer)
+    result = {
+        'format': FORMAT,
+        'challenge': opts.challenge, 'challenge_sha256': digest, 'seed': seed,
+        'agent': opts.agent, 'agent_version': opts.agent_version, 'model': opts.model,
+        'runs_where': opts.where,
+        'mode': 'command' if opts.cmd else 'manual',
+        'date': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'machine': machine(),
+        'limit_seconds': limit, 'outcome': outcome,
+        'seconds': round(ended - run.began, 2),
+        'answer': run.answer, 'checks': checks, 'passed': all(checks.values()),
+        'helped': ask_helped(),
+        'video': opts.video, 'events': events,
+    }
+    stamp = datetime.now().strftime('%Y%m%d-%H%M%S')
+    path = Path(opts.out) / f'{opts.agent}-{opts.challenge}-{seed}-{stamp}.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, indent=1) + '\n')
+    print(f'\n{"PASS" if result["passed"] else "FAIL"} · {outcome} · {result["seconds"]}s · '
+          f'{len(events)} page events')
+    for key, ok in checks.items():
+        print(f'  {"ok   " if ok else "wrong"} {key}')
+    print(f'Saved {path}')
+    return result
+
+
+# ---------- checking and the table ----------
+
+def problems(r):
+    """Regrade a result from its seed. Returns a list of what is wrong with it."""
+    if not isinstance(r, dict) or r.get('format') != FORMAT:
+        return ['not a SkyBench result']
+    bad = []
+    if not isinstance(r.get('agent'), str) or not NAME.fullmatch(r['agent']):
+        bad.append('agent must be a short lowercase name')
+    for key in ('agent_version', 'model'):
+        if not isinstance(r.get(key), str) or not r[key].strip() or len(r[key]) > 100:
+            bad.append(f'{key} is missing')
+    if r.get('runs_where') not in WHERE:
+        bad.append('runs_where is not valid')
+    if r.get('outcome') not in OUTCOMES:
+        bad.append('outcome is not valid')
+    if r.get('video') is not None and not re.fullmatch(r'https://[^\s<>()|]{1,300}', str(r['video'])):
+        bad.append('video must be an https link')
+    helped = r.get('helped')
+    if helped is not None and (type(helped) is not int or helped < 0):
+        bad.append('helped must be a count or null')
+    if not isinstance(r.get('machine'), dict):
+        bad.append('machine is missing')
+    seconds, limit = r.get('seconds'), r.get('limit_seconds')
+    if type(seconds) not in (int, float) or type(limit) is not int or not 0 <= seconds <= limit + 2:
+        bad.append('seconds does not fit the limit')
+    events = r.get('events')
+    if not isinstance(events, list) or not all(
+            isinstance(e, list) and len(e) == 3 and type(e[0]) in (int, float)
+            and e[1] in KINDS and type(e[2]) is bool for e in events):
+        bad.append('events are not valid')
+    if type(r.get('seed')) is not int or not isinstance(r.get('challenge'), str):
+        return bad + ['challenge or seed is missing']
+    try:
+        info, make, _, digest = load(r['challenge'])
+    except ValueError as exc:
+        return bad + [str(exc)]
+    if r.get('challenge_sha256') != digest:
+        bad.append('run on a different version of the challenge')
+    if limit != info['limit_seconds']:
+        bad.append(f'standard limit is {info["limit_seconds"]}s')
+    if (r.get('answer') is not None) != (r.get('outcome') == 'submitted'):
+        bad.append('answer and outcome disagree')
+    checks = grade(make(r['seed'])[1], r.get('answer'))
+    if r.get('checks') != checks or r.get('passed') is not all(checks.values()):
+        bad.append('score does not match the recorded answer')
+    return bad
+
+
+def check_files(paths):
+    failed = False
+    for path in paths:
+        try:
+            found = problems(json.loads(Path(path).read_text()))
+        except (OSError, ValueError) as exc:
+            found = [str(exc)]
+        failed |= bool(found)
+        print(f'{"BAD" if found else "ok "} {path}' + ''.join(f'\n    {p}' for p in found))
+    return not failed
+
+
+def cell(text):
+    return re.sub(r'([\\|`*_\[\]<>])', r'\\\1', ' '.join(str(text).split()))
+
+
+def table():
+    groups = {}
+    for status in ('reproduced', 'community'):
+        for path in sorted((RESULTS / status).glob('*.json')):
+            r = json.loads(path.read_text())
+            if problems(r):
+                raise ValueError(f'{path.name} does not pass the check')
+            m = r['machine']
+            key = (r['challenge'], r['agent'], r['agent_version'], r['model'], r['runs_where'],
+                   f'{m.get("chip") or m.get("arch")}, {m.get("ram_gb") or "?"} GB', status)
+            groups.setdefault(key, []).append(r)
+    lines = ['# Results', '', 'Made by `python3 skybench.py table`. Listed by name, not ranked.', '',
+             'Speed depends on the computer, so only compare times from the same hardware.', '']
+    if not groups:
+        return '\n'.join(lines + ['No runs yet.', ''])
+    lines += ['| Challenge | Agent | Model | Runs where | Computer | Passed | Median time to pass | '
+              'Median page events | Needed help | Status |',
+              '|---|---|---|---|---|---|---|---|---|---|']
+    for key, runs in sorted(groups.items()):
+        challenge, agent, version, model, where, computer, status = key
+        won = [r for r in runs if r['passed']]
+        seconds = f'{statistics.median(r["seconds"] for r in won):.0f}s' if won else 'n/a'
+        events = f'{statistics.median(len(r["events"]) for r in won):.0f}' if won else 'n/a'
+        known = [r['helped'] for r in runs if r['helped'] is not None]
+        helped = f'{sum(h > 0 for h in known)}/{len(known)}' if known else 'unknown'
+        lines.append('| ' + ' | '.join([cell(challenge), cell(f'{agent} {version}'), cell(model), where,
+                     cell(computer), f'{len(won)}/{len(runs)}', seconds, events, helped, status]) + ' |')
+    return '\n'.join(lines + [''])
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(description='Run and check SkyBench challenges.')
+    sub = cli.add_subparsers(dest='action', required=True)
+    sub.add_parser('list', help='show the challenges')
+    p = sub.add_parser('run', help='run one attempt')
+    p.add_argument('--challenge', default='jump-desk')
+    p.add_argument('--agent', required=True, help='short lowercase name, such as freefall')
+    p.add_argument('--agent-version', required=True)
+    p.add_argument('--model', required=True, help='exact model, or "default" if the agent hides it')
+    p.add_argument('--where', choices=WHERE, default='unknown', help='where the AI runs')
+    p.add_argument('--seed', type=int, help='same seed, same data. Random if left out')
+    p.add_argument('--limit', type=int, help='seconds, for practice only')
+    p.add_argument('--cmd', help='start the agent with this command. {prompt} and {url} are filled in')
+    p.add_argument('--video', help='https link to your recording')
+    p.add_argument('--out', default=str(RESULTS / 'local'))
+    p.add_argument('--no-open', action='store_true', help='do not open the browser for me')
+    p = sub.add_parser('check', help='regrade result files')
+    p.add_argument('files', nargs='+')
+    sub.add_parser('table', help='rebuild RESULTS.md')
+    opts = cli.parse_args(argv)
+    if opts.action == 'list':
+        for folder in sorted(p for p in CHALLENGES.iterdir() if p.is_dir()):
+            info = load(folder.name)[0]
+            print(f'{folder.name}: {info["title"]} ({info["limit_seconds"]}s)')
+    elif opts.action == 'run':
+        if not NAME.fullmatch(opts.agent):
+            raise ValueError('--agent must be a short lowercase name')
+        if opts.limit is not None and opts.limit < 1:
+            raise ValueError('--limit must be at least 1')
+        run_once(opts)
+    elif opts.action == 'check':
+        return 0 if check_files(opts.files) else 1
+    else:
+        (ROOT / 'RESULTS.md').write_text(table())
+        print('Wrote RESULTS.md')
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (ValueError, OSError) as exc:
+        sys.exit(f'Error: {exc}')
+    except (KeyboardInterrupt, EOFError):
+        sys.exit('\nStopped before the clock started. Nothing saved.')

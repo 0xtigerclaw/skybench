@@ -1,0 +1,5 @@
+{
+  "title": "The Jump Desk",
+  "prompt": "Use the Jump Desk page that is open in the browser. Read the customer's messages, then book the cheapest jump that fits everything they asked for. Fill in the whole booking form and press Confirm booking. Stay on that page.",
+  "limit_seconds": 180
+}

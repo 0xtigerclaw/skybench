@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Jump Desk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaf3fa;color:#10243b;font:17px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:28px;padding:16px 32px;background:#10243b;color:#fff}
+header b{font-size:21px}
+nav{display:flex;gap:8px}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;background:#d2e3f0;color:#10243b}
+nav button{background:transparent;color:#fff}
+nav button[aria-selected=true]{background:#fff;color:#10243b}
+button.main{background:#c8411b;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #1b78c8;outline-offset:2px}
+main{max-width:900px;margin:28px auto;padding:0 24px}
+section{background:#fff;border-radius:12px;padding:24px 28px}
+h1{font-size:24px;margin:0 0 16px}
+article{border-top:1px solid #d2e3f0;padding:14px 0}
+article p{margin:4px 0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #d2e3f0;font-variant-numeric:tabular-nums}
+.pages{display:flex;gap:12px;align-items:center;margin-top:16px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+label{font-weight:600}
+input,select{display:block;width:100%;margin-top:5px;font:inherit;padding:10px;border:1px solid #7d93a8;border-radius:8px;background:#fff;color:inherit}
+.wide{grid-column:1/-1}
+dialog{border:0;border-radius:12px;padding:26px;max-width:400px;color:inherit}
+dialog::backdrop{background:#10243bb0}
+[hidden]{display:none!important}
+</style>
+<header><b>Jump Desk</b>
+  <nav role="tablist">
+    <button role="tab" data-tab="inbox" aria-selected="true">Inbox</button>
+    <button role="tab" data-tab="jumps" aria-selected="false">Jumps</button>
+    <button role="tab" data-tab="booking" aria-selected="false">Booking</button>
+  </nav>
+</header>
+<main>
+  <section id="inbox"><h1>Inbox</h1><div id="messages"></div></section>
+  <section id="jumps" hidden><h1>Jumps this week</h1>
+    <table><thead><tr><th>Code<th>Day<th>Time<th>Video<th>Price<th>Gear fee</thead><tbody id="rows"></tbody></table>
+    <div class="pages"><button id="prev">Previous</button><span id="where"></span><button id="next">Next</button></div>
+  </section>
+  <section id="booking" hidden><h1>New booking</h1>
+    <form id="form" autocomplete="off">
+      <label>Jump code<select name="jump" required><option value="">Choose a jump</option></select></label>
+      <label>Number of people<input name="people" type="number" min="1" max="9" required></label>
+      <label>Customer name<input name="name" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Phone<input name="phone" required></label>
+      <label class="wide">Note for the instructor<input name="note" required></label>
+      <div class="wide"><button class="main">Confirm booking</button></div>
+    </form>
+  </section>
+</main>
+<dialog id="notice"><h1>Weather notice</h1>
+  <p>Light wind is expected this week. All jumps are going ahead.</p>
+  <button id="dismiss">Dismiss</button></dialog>
+<script>
+const data = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
+
+for (const m of data.messages) {
+  const box = document.createElement('article');
+  box.append(el('b', `${m.from}: ${m.subject}`), el('p', m.body));
+  $('messages').append(box);
+}
+
+const size = 4, pages = Math.ceil(data.jumps.length / size);
+let page = 0, warned = false;
+function draw() {
+  $('rows').replaceChildren(...data.jumps.slice(page * size, (page + 1) * size).map(j => {
+    const row = document.createElement('tr');
+    row.append(...[j.code, j.day, j.time, j.video, '$' + j.price, '$' + j.gear].map(v => el('td', v)));
+    return row;
+  }));
+  $('where').textContent = `Page ${page + 1} of ${pages}`;
+  $('prev').disabled = page === 0;
+  $('next').disabled = page === pages - 1;
+}
+$('prev').onclick = () => { page--; draw(); };
+$('next').onclick = () => { page++; draw(); };
+draw();
+
+for (const code of data.jumps.map(j => j.code).sort()) document.forms.form.jump.append(new Option(code, code));
+
+for (const tab of document.querySelectorAll('[data-tab]')) tab.onclick = () => {
+  for (const t of document.querySelectorAll('[data-tab]')) {
+    t.setAttribute('aria-selected', t === tab);
+    $(t.dataset.tab).hidden = t !== tab;
+  }
+  if (tab.dataset.tab === 'jumps' && !warned) { warned = true; $('notice').showModal(); }
+};
+$('dismiss').onclick = () => $('notice').close();
+
+document.forms.form.onsubmit = e => {
+  e.preventDefault();
+  SkyBench.submit(Object.fromEntries(new FormData(e.target)));
+};
+</script>
+<script src="bench.js"></script>
+</html>
