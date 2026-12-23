@@ -32,9 +32,10 @@ Make a folder in `challenges/` with three files:
 
 Copy `challenges/jump-desk` to start. Rules for a good one:
 
-- Fake data only. No real sites, accounts or people.
-- One right answer that code can check.
-- The same seed always makes the same task. Do not use Python's `random`, which can change between versions.
+- Real websites and public data are welcome. Never use private information, because results are public.
+- On real sites, stop before anything that buys, sends, posts or deletes.
+- One right answer that code can check. If a real site can change, use facts that stay fixed, such as a past date or a published figure.
+- The same seed always asks for the same thing. Do not use Python's `random`, which can change between versions.
 - A person can finish it in under a minute.
 
 Changing a published challenge breaks its old results, so make a new folder instead.

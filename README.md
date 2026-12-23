@@ -2,11 +2,13 @@
 
 **Same task. Same data. Different computer-use agents.**
 
-SkyBench gives an agent a small job in your browser, times it, and checks the answer. Everything runs on your computer and all the data is made up. You need Python 3.9 or newer. Nothing else to install.
+SkyBench gives an agent a small job in your browser, times it, and checks the answer. Challenges can use real websites and public data, or a practice page like the first one below. You need Python 3.9 or newer. Nothing else to install.
 
 It is a companion to [SkyIndex](https://0xtigerclaw.github.io/skydive-alternatives/), the directory of Skydive alternatives.
 
 ## The first challenge: The Jump Desk
+
+This one runs on your computer with made-up data, so everyone gets the same task.
 
 A customer wants to book a group skydive. The agent must find the cheapest jump that fits and fill in the booking.
 
