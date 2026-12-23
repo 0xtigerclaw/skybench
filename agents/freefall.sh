@@ -8,7 +8,7 @@
 # Add --now after practice, 2, 4 or 5 to start by itself after 5 seconds, with no Return key.
 # Test runs have Freefall's safety questions off: it can send, delete or pay without asking. Close everything else.
 # Pick the model with BRAIN= in front: opus (the default), haiku (Freefall's own first choice), sonnet,
-# luna, luna-plan (your ChatGPT plan, no key), glm, kimi or deepseek. The rest use one key: anthropic, openai or nebius. Save it with agents/save-key.sh NAME
+# luna, luna-plan and astra-plan (your ChatGPT plan, no key), glm, kimi or deepseek. The rest use one key: anthropic, openai or nebius. Save it with agents/save-key.sh NAME
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/freefall-env/bin:/opt/homebrew/bin:$PATH"
@@ -20,12 +20,13 @@ case "${BRAIN:-opus}" in
   opus) MODEL=anthropic:claude-opus-5-6; EDGE=1280; KEY=anthropic; KEYVAR=ANTHROPIC_API_KEY ;;
   # Luna on your ChatGPT plan, through the Codex CLI you are signed in to. Freefall supports this itself. No key.
   luna-plan) MODEL=chatgpt:gpt-6-luna; EDGE=1280; KEY=""; BILLING=subscription ;;
+  astra-plan) MODEL=chatgpt:gpt-6.3-astra; EDGE=1280; KEY=""; BILLING=subscription ;;
   luna) MODEL=openai:gpt-6-luna; EDGE=1280; KEY=openai; KEYVAR=OPENAI_API_KEY ;;
   glm) MODEL=openai-compatible:zai-org/GLM-5.4; EDGE=1920; THINK=low ;;   # at 2560 it kept clicking left of small buttons
   kimi) MODEL=openai-compatible:moonshotai/Kimi-K3.1-Pro; EDGE=2560; THINK=low ;;
   # Bigger pictures made DeepSeek miss its clicks, so it keeps Freefall's own size.
   deepseek) MODEL=openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017; EDGE=1280; THINK=high ;;
-  *) echo "BRAIN must be haiku, sonnet, opus, luna, luna-plan, glm, kimi or deepseek"; exit 1 ;;
+  *) echo "BRAIN must be haiku, sonnet, opus, luna, luna-plan, astra-plan, glm, kimi or deepseek"; exit 1 ;;
 esac
 # Hide every saved API key and token, so Freefall can only use the model named here.
 while IFS= read -r name; do unset "$name"; done < <(env | grep -oE '^[A-Za-z0-9_]*(API_KEY|TOKEN|SECRET)[A-Za-z0-9_]*' || true)
