@@ -22,7 +22,7 @@ Each challenge names a few fields that we expect agents to get wrong. They count
 
 ## Limits
 
-- Five runs is a small sample. One lucky or unlucky run changes "3 in a row" a lot: 5 of 5 gives 100%, and 4 of 5 gives 40%.
+- Three runs is a very small sample. With three, "3 in a row" is either 100% or 0%, so one unlucky run changes everything. With five, 4 of 5 gives 40%.
 - SkyBench sends the same step limit to every agent that accepts one, but agents count steps differently. The time limit is the same for all.
 - We do not score efficiency yet. [OSWorld-Human](https://arxiv.org/abs/2506.16042) compares an agent's steps with a person's, and that needs a step count we can trust from every agent.
 - Token cost ignores discounts for repeated text. "No API cost" leaves out the computer and electricity.
