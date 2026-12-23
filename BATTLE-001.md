@@ -38,7 +38,7 @@ Three runs is a quick match, not a ranking. A gap of one pass can easily be luck
 - **Skydive, seed 3, 2026-12-22: void.** The task was sent before the countdown, so Skydive started on a covered page. It was then stopped partway through the form. Nothing was scored. By then Skydive had passed seed 2.
 - Because of that, seed 5 replaced seed 3 for every agent, and the void rule above was added. The start screen now has its own Start button and countdown.
 
-- **Freefall setup changed on 2026-12-23, before any Freefall run.** The free model on the Mac (qwen3-vl:4b) thought for over a minute without answering, so Freefall uses DeepSeek V4.1 Flash (1017) on Nebius, thinking off. It was picked from four Nebius models by a one-click test on a practice page. Freefall's own time limit went from 120 to 600 seconds, to match the form.
+- **Freefall setup changed on 2026-12-23, before any Freefall run.** The free model on the Mac (qwen3-vl:4b) thought for over a minute without answering, so Freefall uses DeepSeek V4.1 Flash (1017) on Nebius, thinking off. It was picked from four Nebius models by a one-click test on a practice page. Freefall's own time limit went from 120 to 600 seconds, to match the form. Each run also starts with an empty memory, because Freefall otherwise keeps tasks and notes between runs.
 
 ## Before publishing
 

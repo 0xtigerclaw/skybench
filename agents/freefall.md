@@ -42,7 +42,7 @@ In **System Settings > Privacy & Security**, turn on **Terminal** under Screen &
 
 ## 5. Run it
 
-Use the Terminal app itself, not a terminal inside another app, because the permissions belong to Terminal. From the SkyBench folder:
+The permissions belong to the app the terminal is in. Use the Terminal app you allowed above, or a terminal inside another app that already has them. `check` tells you. From the SkyBench folder:
 
 | Command | What it does |
 |---|---|
@@ -52,6 +52,8 @@ Use the Terminal app itself, not a terminal inside another app, because the perm
 | `agents/freefall.sh 2` | An official run, then `4` and `5`. **Controls the mouse and keyboard** |
 
 The launcher uses DeepSeek V4.1 Flash (the 1017 version) with thinking off. It raises Freefall's own time limit from 2 minutes to 10, to match the form. It hides every other API key on the Mac, so Freefall can only use this model.
+
+Freefall normally remembers tasks and notes. The launcher gives every run a new, empty memory, so one run cannot help the next.
 
 Press **Esc twice** to stop Freefall. Otherwise hands off, because touching the mouse or keyboard pauses it. Keep the pointer on the screen where Safari opens: Freefall watches that screen.
 

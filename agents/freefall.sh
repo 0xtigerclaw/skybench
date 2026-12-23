@@ -12,6 +12,9 @@ MODEL=openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017
 # Hide every saved API key and token, so Freefall can only use the model named here.
 while IFS= read -r name; do unset "$name"; done < <(env | grep -oE '^[A-Za-z0-9_]*(API_KEY|TOKEN|SECRET)[A-Za-z0-9_]*' || true)
 export FREEFALL_RUNS_DIR="$PWD/results/local/freefall-logs"
+# Freefall keeps tasks and notes between runs. Give every run a new, empty memory so nothing carries over.
+mkdir -p results/local/freefall-memory
+FREEFALL_DATA_DIR="$(mktemp -d "$PWD/results/local/freefall-memory/run.XXXXXX")"; export FREEFALL_DATA_DIR
 export FREEFALL_PROVIDER="$MODEL" FREEFALL_DECIDER=local
 export FREEFALL_OPENAI_COMPATIBLE_BASE_URL=https://api.tokenfactory.nebius.com/v1
 export FREEFALL_REASONING_EFFORT=none   # answer straight away, no long thinking
