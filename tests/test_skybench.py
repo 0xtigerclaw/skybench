@@ -119,7 +119,7 @@ class Runs(unittest.TestCase):
                 return sb.run_once(argparse.Namespace(
                     challenge='jump-desk', seed=1, limit=limit, agent='pretend', agent_version='1',
                     model='none', where='offline', billing='local', setup=False, cmd=cmd or f'"{sys.executable}" -c "import time; time.sleep(30)"',
-                    video=None, out=out, browser=None, no_open=True))
+                    video=None, out=out, browser=None, no_open=True, helped=0))
         finally:
             sb.make_server = real
 
@@ -130,7 +130,8 @@ class Runs(unittest.TestCase):
         wrong = self.go({**SEED_ONE, 'phone': '555-0000'})
         self.assertFalse(wrong['passed'])
         self.assertEqual([k for k, ok in wrong['checks'].items() if not ok], ['phone'])
-        self.assertEqual(self.go(limit=1)['outcome'], 'timeout')
+        result = self.go(limit=1)
+        self.assertEqual((result['outcome'], result['helped']), ('timeout', 0))
         self.assertEqual(self.go(cmd=f'"{sys.executable}" -c "raise SystemExit(3)"')['outcome'], 'agent_ended')
 
     def test_agent_that_quits_early_ends_the_run(self):
@@ -176,7 +177,7 @@ class Runs(unittest.TestCase):
                 result = sb.run_once(argparse.Namespace(
                     challenge='jump-desk', seed=1, limit=5, agent='pretend', agent_version='1', model='none',
                     where='offline', billing='local', setup=False, cmd=None, video=None, out=out, browser=None,
-                    no_open=True))
+                    no_open=True, helped=None))
         finally:
             sb.say, sb.make_server, sb.sys.stdin, sb.countdown = real
         self.assertEqual(result['outcome'], 'submitted')
