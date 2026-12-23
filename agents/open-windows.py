@@ -13,6 +13,7 @@ for w in found:
 every = Quartz.CGWindowListCopyWindowInfo(Quartz.kCGWindowListOptionAll, Quartz.kCGNullWindowID)
 screens = {Quartz.CGDisplayBounds(d).size.width for d in Quartz.CGGetActiveDisplayList(16, None, None)[1]}
 if any(w.get('kCGWindowOwnerName') == 'Safari' and w['kCGWindowLayer'] == 0
+       and w['kCGWindowBounds']['Height'] > 200   # not a menu bar
        and w['kCGWindowBounds']['Width'] in screens for w in every):
     apps.add('Safari (full width, make it normal size)')
 print(', '.join(sorted(apps - ALLOWED)))
