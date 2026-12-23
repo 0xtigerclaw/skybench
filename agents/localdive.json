@@ -7,11 +7,10 @@
     "do",
     "--profile",
     "{model}",
-    "--max-steps",
-    "{steps}",
     "{prompt}"
   ],
-  "step_limit": "steps",
+  "step_limit": "25 by default. Version 0.2.5 has no command option for it, so set max_steps to 40 in its config",
   "notes": "--model is a localdive profile, such as tiny or balanced. Risky steps ask in the terminal.",
+  "command_ends_with_task": true,
   "tested": false
 }

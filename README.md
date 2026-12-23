@@ -46,6 +46,14 @@ python3 skybench.py run --setup --agent freefall --agent-version 0.3.0 --model o
 
 Setup files never switch off an agent's safety questions. If it asks one, answer it and count that as help.
 
+Before a run, check for common problems. This starts nothing:
+
+```bash
+python3 skybench.py ready --agent freefall --model ollama:qwen3-vl:4b
+```
+
+New to this? Follow the [Freefall walkthrough](agents/freefall.md).
+
 ### Add the cost
 
 If you pay per use, add the cost after the run. Use the agent's own total, or its token counts and the model's price per million tokens:

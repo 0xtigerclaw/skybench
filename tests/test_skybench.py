@@ -59,6 +59,7 @@ class Challenges(unittest.TestCase):
         for path in sb.AGENTS.glob('*.json'):
             setup = json.loads(path.read_text())
             self.assertRegex(path.stem, sb.NAME)
+            self.assertIsInstance(setup['command_ends_with_task'], bool)
             if setup['command']:
                 self.assertEqual(sum('{prompt}' in a for a in setup['command']), 1)
                 self.assertFalse({'--yolo', '--no-confirm'} & set(setup['command']))
@@ -129,7 +130,17 @@ class Runs(unittest.TestCase):
         self.assertFalse(wrong['passed'])
         self.assertEqual([k for k, ok in wrong['checks'].items() if not ok], ['phone'])
         self.assertEqual(self.go(limit=1)['outcome'], 'timeout')
-        self.assertEqual(self.go(cmd=f'"{sys.executable}" -c "raise SystemExit(3)"')['outcome'], 'agent_error')
+        self.assertEqual(self.go(cmd=f'"{sys.executable}" -c "raise SystemExit(3)"')['outcome'], 'agent_ended')
+
+    def test_agent_that_quits_early_ends_the_run(self):
+        real = sb.command_for
+        sb.command_for = lambda opts: ([sys.executable, '-c', 'pass'], True)
+        try:
+            result = self.go(limit=30)
+        finally:
+            sb.command_for = real
+        self.assertEqual(result['outcome'], 'agent_ended')
+        self.assertLess(result['seconds'], 10)
 
     def test_edited_results_are_caught(self):
         good = self.go(SEED_ONE)

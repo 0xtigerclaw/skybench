@@ -18,5 +18,6 @@
   ],
   "step_limit": "turns. One turn can hold several actions",
   "notes": "--model is a provider and model, such as ollama:qwen3-vl:4b. Needs the command-line install, and screen permissions for your terminal. Risky steps ask in the terminal.",
+  "command_ends_with_task": true,
   "tested": false
 }

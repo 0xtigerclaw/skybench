@@ -18,5 +18,6 @@
   ],
   "step_limit": "turns. The default of 6 is too low for this task",
   "notes": "--model is a provider and model, such as ollama:qwen3-vl:4b. Risky steps ask in the terminal.",
+  "command_ends_with_task": true,
   "tested": false
 }

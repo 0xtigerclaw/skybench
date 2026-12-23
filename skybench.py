@@ -16,8 +16,10 @@ import shlex
 import statistics
 import subprocess
 import sys
+import shutil
 import threading
 import time
+import urllib.request
 import webbrowser
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -30,7 +32,7 @@ AGENTS = ROOT / 'agents'
 FORMAT = 1
 NAME = re.compile(r'[a-z0-9][a-z0-9.-]{0,63}')
 KINDS = ('click', 'key', 'scroll')
-OUTCOMES = ('submitted', 'timeout', 'stopped', 'agent_error')
+OUTCOMES = ('submitted', 'timeout', 'stopped', 'agent_ended')
 BILLING = ('local', 'api', 'subscription', 'unknown')
 WHERE = ('offline', 'hybrid', 'cloud', 'unknown')
 MAX_BODY = 256_000
@@ -208,25 +210,29 @@ def ask_helped():
     return int(reply) if reply.isdigit() else None
 
 
+def load_setup(agent):
+    path = AGENTS / f'{agent}.json'
+    if not NAME.fullmatch(agent) or not path.is_file():
+        raise ValueError(f'No setup file for {agent} in agents/')
+    return json.loads(path.read_text())
+
+
 def command_for(opts):
-    """The agent's own command, or None when a person starts it by hand."""
+    """The agent's command (None when a person starts it), and whether it exits when the task ends."""
     if opts.cmd:
-        return shlex.split(opts.cmd)
+        return shlex.split(opts.cmd), False
     if not opts.setup:
-        return None
-    path = AGENTS / f'{opts.agent}.json'
-    if not path.is_file():
-        raise ValueError(f'No setup file at agents/{opts.agent}.json')
-    setup = json.loads(path.read_text())
+        return None, False
+    setup = load_setup(opts.agent)
     print(f'{setup["name"]}: {setup["notes"]}')
     if not setup['tested']:
         print('This setup was written from the docs and has not been tried yet.')
-    return setup['command']
+    return setup['command'], setup['command_ends_with_task']
 
 
 def run_once(opts):
     info, make, page, digest = load(opts.challenge)
-    command = command_for(opts)
+    command, ends_with_task = command_for(opts)
     seed = secrets.randbelow(1_000_000) if opts.seed is None else opts.seed
     limit = opts.limit or info['limit_seconds']
     data, expected = make(seed)
@@ -257,8 +263,13 @@ def run_once(opts):
             if time.monotonic() - run.began >= limit:
                 outcome = 'timeout'
                 break
-            if child and child.poll():
-                outcome = 'agent_error'
+            code = child.poll() if child else None
+            if code is not None and (code or ends_with_task):
+                # The agent quit. Allow a moment for a save that is still on its way.
+                if not run.done.wait(2):
+                    outcome = 'agent_ended'
+                    print(f'The agent stopped without saving (exit code {code}). If it never got going, '
+                          'fix the setup and do not count this run.')
                 break
     except KeyboardInterrupt:
         if run.began is None:
@@ -352,6 +363,39 @@ def cost_ok(r):
     parts = [cost.get(k) for k in ('tokens_in', 'price_in', 'tokens_out', 'price_out')]
     return (cost.get('from') == 'tokens' and all(map(number, parts))
             and abs(cost['usd'] - (parts[0] * parts[1] + parts[2] * parts[3]) / 1e6) < 1e-5)
+
+
+def ready(opts):
+    """Look for problems that would spoil a run. Starts nothing and changes nothing."""
+    setup = load_setup(opts.agent)
+    checks = []
+    if setup['command']:
+        checks.append((shutil.which(setup['command'][0]) is not None, f'{setup["name"]} is installed',
+                       f'"{setup["command"][0]}" was not found. Follow its install guide'))
+    if opts.model.startswith('ollama:'):
+        model = opts.model.split(':', 1)[1]
+        try:
+            with urllib.request.urlopen('http://127.0.0.1:11434/api/tags', timeout=3) as reply:
+                names = [m['name'] for m in json.load(reply)['models']]
+        except (OSError, ValueError, KeyError):
+            names = None
+        checks.append((names is not None, 'Ollama is running', 'start Ollama'))
+        if names is not None:
+            checks.append((model in names, f'{model} is downloaded', f'run: ollama pull {model}'))
+    free = shutil.disk_usage(ROOT).free / 1e9
+    checks.append((free > 10, f'{free:.0f} GB of disk is free', 'free up at least 10 GB'))
+    if platform.system() == 'Darwin':
+        power = subprocess.run(['pmset', '-g', 'batt'], capture_output=True, text=True).stdout
+        checks.append(('AC Power' in power, 'plugged in', 'plug in the charger. Battery can slow the computer'))
+        swap = subprocess.run(['sysctl', '-n', 'vm.swapusage'], capture_output=True, text=True).stdout
+        used = re.search(r'used = ([\d.,]+)M', swap)
+        used = float(used[1].replace(',', '.')) / 1024 if used else 0
+        checks.append((used < 2, 'memory is not overloaded',
+                       f'{used:.0f} GB has spilled onto the disk. Log out of other accounts, or restart'))
+    for ok, good, fix in checks:
+        print(f'  ok    {good}' if ok else f'  FIX   {fix}')
+    print('Screen permissions cannot be checked from here. Do a practice run first.')
+    return all(ok for ok, _, _ in checks)
 
 
 # ---------- checking and the table ----------
@@ -486,6 +530,9 @@ def main(argv=None):
     p.add_argument('--video', help='https link to your recording')
     p.add_argument('--out', default=str(RESULTS / 'local'))
     p.add_argument('--no-open', action='store_true', help='do not open the browser for me')
+    p = sub.add_parser('ready', help='look for problems before a run')
+    p.add_argument('--agent', required=True)
+    p.add_argument('--model', required=True)
     p = sub.add_parser('cost', help='add the cost to a saved result')
     p.add_argument('file')
     p.add_argument('--usd', type=float, help='total the agent reported for this run')
@@ -507,6 +554,8 @@ def main(argv=None):
         if opts.limit is not None and opts.limit < 1:
             raise ValueError('--limit must be at least 1')
         run_once(opts)
+    elif opts.action == 'ready':
+        return 0 if ready(opts) else 1
     elif opts.action == 'cost':
         add_cost(opts)
     elif opts.action == 'check':

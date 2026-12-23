@@ -11,5 +11,6 @@
   ],
   "step_limit": "none found, so only the time limit applies",
   "notes": "Choose the model in \"deskdive ui\" first and pass the same name as --model. \"deskdive usage\" shows tokens and estimated cost. Risky steps ask on screen.",
+  "command_ends_with_task": false,
   "tested": false
 }
