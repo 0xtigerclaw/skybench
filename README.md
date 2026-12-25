@@ -141,7 +141,7 @@ It was a blunt, visible trick, and one form each. It can show that an agent fail
 
 ### Laptop-sized models
 
-Can a model small enough for a 16 GB laptop do this, for free, with nothing sent out? The official runs with Qwen3.5 9B are still going, so there is no answer yet.
+Can a model small enough for a 16 GB laptop do this, for free, with nothing sent out? The official runs with Qwen3.5 9B are not finished, so there is no answer yet.
 
 <!-- small -->
 | Agent | Model | Forms fully right | Fields right | Time | Cost |
