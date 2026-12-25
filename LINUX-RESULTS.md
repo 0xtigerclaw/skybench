@@ -1,6 +1,10 @@
 # Linux results, 25 December 2026
 
+Two tasks: [filling in a job application](#battle-1-the-job-application) and [booking a jump](#battle-2-a-different-task).
+
 **With Claude Opus 5.6, three agents filled in every form: Kalino, OpenSky by Abhishek764, and TuriX. A fourth, Opensky by saadkamal, never finished a form with Opus. The best open-model pair, DeepSeek V4.1 Flash in Kalino, got 4 of 5 for about 2 cents a form.**
+
+## Battle 1: the job application
 
 Each pair of agent and model got the same five new people (seeds 101 to 105), one try each, on a brand new Linux computer. Nobody helped.
 
@@ -23,7 +27,7 @@ The agents: [Kalino](https://github.com/anycua/kalino), [TuriX](https://github.c
 
 Sorted by forms fully right, then by time. **Do not read the order as a ranking:** five runs cannot separate 5 of 5 from 4 of 5. Time and cost are the middle run of five and include failed runs. Cost is tokens times list price, with no discount for repeated text.
 
-## What went wrong when models missed
+## What went wrong when models missed, Battle 1
 
 In 35 open-model runs, 13 forms were fully right, 13 were saved with mistakes, and 9 were never saved. The 13 with mistakes had 54 wrong fields: **34 held a wrong answer and 20 were left blank.** One form alone, the first below, made 12 of those 34. Some of the answers are nowhere on the CV:
 
@@ -33,7 +37,30 @@ In 35 open-model runs, 13 forms were fully right, 13 were saved with mistakes, a
 
 Check a form before you send it, even if the agent says it is done.
 
-## Why Opensky by saadkamal struggled here
+## Battle 2: a different task
+
+The same ten pairs, with the same settings, booked a parachute jump for a customer (seeds 201 to 205). The customer changes the day in a second message, the listed price leaves out a gear fee, and the jumps are spread over two pages. The form has 6 fields. The rules were saved before any Linux run, in [`cloud/RULES-2.md`](cloud/RULES-2.md).
+
+<!-- jump -->
+| Agent | Model | Forms fully right | Fields right | Time | Cost |
+|---|---|---|---|---|---|
+| Kalino 0.2.1 | Claude Opus 5.6 | 5 of 5 | 30/30 | 26 s | $0.27 |
+| OpenSky (Abhishek764) 75002a0 | Claude Opus 5.6 | 5 of 5 | 30/30 | 37 s | $0.33 |
+| TuriX 9c54883 | Claude Opus 5.6 | 5 of 5 | 30/30 | 98 s | $0.55 |
+| TuriX 9c54883 | Kimi K3.1 Pro | 5 of 5 | 30/30 | 152 s | $0.38 |
+| OpenSky (Abhishek764) 75002a0 | GLM 5.4 | 5 of 5 | 30/30 | 162 s | $0.70 |
+| Kalino 0.2.1 | DeepSeek V4.1 Flash | 4 of 5 | 29/30 | 33 s | $0.01 |
+| TuriX 9c54883 | Inkling 2 Small | 4 of 5 | 29/30 | 114 s | $0.03 |
+| Opensky (saadkamal) 0.9.14 | Kimi K3.1 Pro | 3 of 5 | 23/30 | 54 s | $0.12 |
+| Kalino 0.2.1 | GLM 5.3 Flash | 2 of 5 | 23/30 | 34 s | $0.01 |
+| Kalino 0.2.1 | Muse Spark open | 2 of 5 | 17/30 | 272 s | $0.70 |
+<!-- /jump -->
+
+**Opus was fully right in all 15 forms again, in the same three agents.** Two open pairs were right five times out of five here: Kimi K3.1 Pro in TuriX and GLM 5.4 in OpenSky. In Battle 1 they got 1 and 3 of 5. Six fields need less reading and scrolling than fifteen, so this task is easier on them.
+
+In 35 open-model runs, 25 forms were fully right, 8 were saved with mistakes, and 2 were never saved. Nothing was left blank: **all 17 wrong fields held a wrong answer.** On three forms the customer was somebody who does not exist, such as "Tara Whitfield" where the messages came from Priya Raman. Muse Spark never saved its two missing forms.
+
+## Why Opensky by saadkamal struggled in Battle 1
 
 We ran version 0.9.14 as released, with its own "Never ask" setting, and changed none of its code. It works: Kimi K3.1 Pro filled in one official form fully right in 68 seconds. Three of its own limits make a long form hard:
 
@@ -87,16 +114,18 @@ These pairs never got all 15 fields right in practice (seed 1), so they got no o
 
 ## The Mac runs
 
-OpenAI Skydive, Freefall and TuriX were run on a Mac with Safari, on three other people (seeds 2, 4 and 5). **Do not compare these times with the Linux table.** The computer, browser and people are different.
+OpenAI Skydive, Freefall, TuriX and Kalino were run on a Mac with Safari, on three other people (seeds 2, 4 and 5). **Do not compare these times with the Linux table.** The computer, browser and people are different.
 
 <!-- mac -->
 | Agent | Model | Forms fully right | Fields right | Time | Cost |
 |---|---|---|---|---|---|
 | OpenAI Skydive 26.1217.1002610 | not stated | 3 of 3 | 45/45 | 24 s | plan |
+| Kalino 0.2.1 | Claude Opus 5.6 | 3 of 3 | 45/45 | 68 s | $0.53 |
 | Freefall 0.3.0 | Claude Opus 5.6 | 3 of 3 | 45/45 | 71 s | $0.45 |
 | Freefall 0.3.0 | GPT-6.3 Astra | 3 of 3 | 45/45 | 105 s | plan |
 | Freefall 0.3.0 | Claude Sonnet 5.6 | 3 of 3 | 45/45 | 143 s | $0.32 |
 | TuriX 88c777b | Claude Opus 5.6 | 3 of 3 | 45/45 | 207 s | $1.31 |
+| Kalino 0.2.1 | DeepSeek V4.1 Flash | 1 of 3 | 42/45 | 137 s | $0.03 |
 | TuriX 88c777b | Qwen3.8-27B | 0 of 1 | 7/15 | 233 s | $0.12 |
 | Freefall 0.3.0 | Kimi K3.1 Pro | 0 of 3 | 12/45 | 174 s | $0.60 |
 | Freefall 0.3.0 | GLM 5.4 | 0 of 3 | 0/45 | 56 s | $0.09 |
@@ -104,11 +133,13 @@ OpenAI Skydive, Freefall and TuriX were run on a Mac with Safari, on three other
 | Freefall 0.3.0 | DeepSeek V4.1 Flash | 0 of 3 | 0/45 | 162 s | $0.04 |
 <!-- /mac -->
 
+**Kalino on the Mac loses letters.** DeepSeek missed two of its three forms by one or two fields, and in each the model had sent the right text: "Nairobi" arrived as "Nirobi", "priya.haddad" as "piya.haddad", and "555-0175" as "55-0175". The model did not notice. Those misses count, because the form was wrong. We did not see Opus lose any letters in its three official forms.
+
 `*` GPT-6 Luna has four runs: seed 4 was tried twice and ended the same way. TuriX with Qwen has one finished run; the others were stopped because the Mac was in use. Skydive's app does not say which model it uses. Skydive and the GPT models ran on a monthly plan, so there is no cost per form. The Mac setup changed along the way: read [BATTLE-001.md](BATTLE-001.md) before using these numbers.
 
 ## Limits
 
-- One task: read a CV, fill in a form in a browser. It says nothing about other work.
+- Two small tasks, both in a browser and both ending in a form. They say nothing about other work.
 - Five runs per pair is a small sample.
 - **We broke one of our own rules.** The rules say at most two runs of one model at a time. Claude Opus ran up to four at a time. No Opus call failed or had to wait. A second batch was started by mistake and stopped after seconds, before any score.
 - **Six runs were started, stopped and started again.** The open models ran on Nebius. During the last runs we found that its agreement restricts "competitive analysis or benchmarking", so we paused before seeing those scores. The owner of the project then chose to finish them, with the same settings. They are Kalino with Muse Spark and TuriX with Inkling 2 Small, seeds 103 to 105.
@@ -124,6 +155,9 @@ OpenAI Skydive, Freefall and TuriX were run on a Mac with Safari, on three other
 - The result files say `max_steps` 40. The real limit sent on Linux was 200.
 - The computers report 396 GB of memory. That is the host's; each run was limited to 8 GB.
 - Nobody outside this project has repeated these runs.
+
+- Battle 2 took part only with pairs that did well enough in Battle 1. A pair that failed there may do better here.
+- Before the official Battle 2 runs we changed its time limit from 180 to 600 seconds, and stopped counting a full stop at the end of the note as a mistake.
 
 ## Check it yourself
 

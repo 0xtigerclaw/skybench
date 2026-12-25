@@ -133,6 +133,10 @@ Three runs is a quick match, not a ranking. A gap of one pass can easily be luck
 - This is more than the two practice runs allowed. The extra runs were needed to find the setup fault. One last practice run follows a restart, with only Claude and Safari open. After it, nothing changes.
 - Freefall's safety questions are off in test runs from 2026-12-23 on. Before that, unanswered questions counted as a no.
 
+- **Battle 2, The Jump Desk, on Linux, 2026-12-25.** Rules saved in commit 7bca348, before any Linux run. Practice, seed 1, one run for each of the ten pairs: eight fully right. Kimi in Opensky (saadkamal) missed only by a full stop after the note, so a full stop there is now forgiven (commit 55b5d63, before the official runs). Muse Spark in Kalino lost the page and spent the rest of the time closing tabs; that is the model, so nothing was changed. The first ten practice runs and two Mac tries from before are in the `old` folders, because the time limit and that rule changed after them.
+- **Battle 2 official runs, seeds 201 to 205, all ten pairs, 50 runs, no repeats, no failed model calls, $18.74.** Never more than two runs of one model at once, counting the Mac runs below.
+- **Kalino 0.2.1 on the Mac, 2026-12-25** (`agents/kalino.sh`), same version, settings and relay as on Linux. Practice, seed 1: DeepSeek 100 (168.6 s) and Opus 100 (73.3 s). Official seeds 2, 4 and 5: Opus 100 each (75.0, 54.0 and 67.9 s). DeepSeek 43.3, 100 and 46.7 (166.0, 137.0 and 83.4 s). Kalino lost single letters while typing in the two that missed. The Mac ran on battery, at full charge and with Low Power Mode off; earlier Mac runs were plugged in.
+
 ## Before publishing
 
 - [x] Read OpenAI's terms, 2026-12-25. Its usage policies allow model evaluation and benchmarking, and nothing we found bars publishing scores. Its logo may not be used, and nothing may suggest that it endorses this. This is our reading, not legal advice.

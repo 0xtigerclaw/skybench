@@ -41,8 +41,9 @@ def table(gs):
 
 
 rows = list(csv.DictReader(open(HERE / 'results/runs.csv')))
-pick = lambda where, kind: [r for r in rows if r['where'] == where and r['kind'] == kind and r['challenge'] == 'job-application']
+pick = lambda where, kind, challenge='job-application': [r for r in rows if r['where'] == where and r['kind'] == kind and r['challenge'] == challenge]
 linux, mac = groups(pick('linux', 'official')), groups(pick('mac', 'official'))
+jump = groups(pick('linux', 'official', 'jump-desk'))
 passed = {(r['agent'], model(r['model'])) for r in rows if r['where'] == 'linux' and r['challenge'] == 'job-application' and r['fields_right'] == r['fields']}
 best, tries = defaultdict(float), Counter()
 for r in pick('linux', 'practice'):
@@ -71,9 +72,9 @@ def fill(path, name, text):
 
 
 md = HERE / 'LINUX-RESULTS.md'
-fill(md, 'table', table(linux)); fill(md, 'practice', practice); fill(md, 'mac', table(mac))
-fill(HERE / 'README.md', 'table', table(linux))
+fill(md, 'table', table(linux)); fill(md, 'practice', practice); fill(md, 'mac', table(mac)); fill(md, 'jump', table(jump))
+fill(HERE / 'README.md', 'table', table(linux)); fill(HERE / 'README.md', 'jump', table(jump))
 page = HERE / 'docs/index.html'
 if page.exists():
     s = page.read_text(); a = s.index('/*DATA*/') + 8; b = s.index('/*END*/')
-    page.write_text(s[:a] + json.dumps({'linux': linux, 'mac': mac}) + s[b:])
+    page.write_text(s[:a] + json.dumps({'linux': linux, 'jump': jump, 'mac': mac}) + s[b:])

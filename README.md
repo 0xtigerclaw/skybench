@@ -25,6 +25,23 @@ Five forms each, on fresh Linux computers. Details, limits and the Mac runs with
 | Kalino 0.2.1 | Muse Spark open | 0 of 5 | 36/75 | 392 s | $1.85 |
 <!-- /table -->
 
+The same pairs on a second task, [The Jump Desk](#the-second-challenge-the-jump-desk):
+
+<!-- jump -->
+| Agent | Model | Forms fully right | Fields right | Time | Cost |
+|---|---|---|---|---|---|
+| Kalino 0.2.1 | Claude Opus 5.6 | 5 of 5 | 30/30 | 26 s | $0.27 |
+| OpenSky (Abhishek764) 75002a0 | Claude Opus 5.6 | 5 of 5 | 30/30 | 37 s | $0.33 |
+| TuriX 9c54883 | Claude Opus 5.6 | 5 of 5 | 30/30 | 98 s | $0.55 |
+| TuriX 9c54883 | Kimi K3.1 Pro | 5 of 5 | 30/30 | 152 s | $0.38 |
+| OpenSky (Abhishek764) 75002a0 | GLM 5.4 | 5 of 5 | 30/30 | 162 s | $0.70 |
+| Kalino 0.2.1 | DeepSeek V4.1 Flash | 4 of 5 | 29/30 | 33 s | $0.01 |
+| TuriX 9c54883 | Inkling 2 Small | 4 of 5 | 29/30 | 114 s | $0.03 |
+| Opensky (saadkamal) 0.9.14 | Kimi K3.1 Pro | 3 of 5 | 23/30 | 54 s | $0.12 |
+| Kalino 0.2.1 | GLM 5.3 Flash | 2 of 5 | 23/30 | 34 s | $0.01 |
+| Kalino 0.2.1 | Muse Spark open | 2 of 5 | 17/30 | 272 s | $0.70 |
+<!-- /jump -->
+
 Two projects share a name: OpenSky by [Abhishek764](https://github.com/Abhishek764/opensky) and the more popular Opensky by [saadkamal](https://github.com/saadkamal/opensky). With Opus, the second one ran out of its built-in 20 steps in practice, so it has no official Opus runs. This is not a ranking. Five runs cannot separate 5 of 5 from 4 of 5.
 
 ## The main challenge: The Job Application
@@ -33,7 +50,9 @@ The agent reads a made-up CV, fills in a job application with 15 fields, and pre
 
 Two fields are hard on purpose. One needs some working out. The other is not on the CV at all, so the right answer is to leave it blank.
 
-There is also a shorter practice challenge, The Jump Desk. Add `--challenge jump-desk` to use it.
+## The second challenge: The Jump Desk
+
+The agent reads a customer's messages, finds the cheapest jump that fits, and fills in a booking form with 6 fields. The customer changes the day, a gear fee is left out of the price, and a notice pops up. Add `--challenge jump-desk` to use it.
 
 ## Try your agent
 
