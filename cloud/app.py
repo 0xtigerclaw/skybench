@@ -2,7 +2,7 @@
   modal run cloud/app.py::check                       tests the desktop's mouse and keyboard. No AI, no keys
   modal run cloud/app.py::battle --agents turix,opensky --models a,b --seeds 1
 Results and logs land in results/local/cloud/. The keys come from the Modal secret "skybench"."""
-import io, json, subprocess, sys, tarfile
+import io, json, os, subprocess, sys, tarfile
 from datetime import datetime
 from pathlib import Path
 import modal
@@ -65,6 +65,7 @@ def with_code(image):
 
 image, small = with_code(image), with_code(small)
 app = modal.App('skybench', image=image)
+CARD = os.environ.get('SMALL_GPU', 'L4')   # the graphics card for small models: L4 or A10
 SIZE = dict(cpu=4, memory=8192, retries=0, max_containers=20, single_use_containers=True)   # a brand new machine for every run
 
 
@@ -90,7 +91,7 @@ def run(agent, model, seed, challenge='job-application'):
     return desktop('/bench/cloud/run.sh', agent, model, str(seed), challenge, seconds=900)
 
 
-@app.function(timeout=1300, image=small, gpu='L4', **SIZE)
+@app.function(timeout=1300, image=small, gpu=CARD, **SIZE)
 def run_small(agent, model, seed, challenge):   # no keys: the model is on this machine
     return desktop('/bench/cloud/run.sh', agent, model, str(seed), challenge, seconds=1200)
 
@@ -111,7 +112,7 @@ def probe(script):
     return Path('/tmp/said.txt').read_text()
 
 
-@app.function(timeout=300, image=small, gpu='L4', **SIZE)
+@app.function(timeout=300, image=small, gpu=CARD, **SIZE)
 def probe_small(script):
     return probe.local(script)
 
@@ -128,7 +129,7 @@ def check():
 
 MONTH = 25          # dollars. Modal gives $30 of free use a month, and other projects share it
 RUN = 0.08          # dollars for the longest possible run (1000 seconds), rounded up
-SMALL = ('microsoft/Mage-VL-Cowork', 'microsoft/Mage-VL-Cowork-qwen-form', 'Qwen/Qwen3.5-9B')   # these need a graphics card: 0.40 a run
+SMALL = ('microsoft/Mage-VL-Cowork', 'microsoft/Mage-VL-Cowork-qwen-form', 'Qwen/Qwen3.5-9B')   # these need a graphics card: up to 0.45 a run
 
 
 def within_budget(runs, small):
@@ -137,7 +138,7 @@ def within_budget(runs, small):
     out = subprocess.run([sys.executable, '-m', 'modal', 'billing', 'report', '--for', 'this month', '--json'],
                          capture_output=True, text=True)
     if out.returncode: sys.exit('Could not read the Modal use this month, so nothing was started.')
-    most = runs * RUN + small * 0.40
+    most = runs * RUN + small * {'L4': 0.40, 'A10': 0.45}[CARD]
     used = sum(float(v) for row in json.loads(out.stdout) for k, v in row.items() if 'cost' in k.lower())
     print(f'Modal this month: ${used:.2f} used. This batch adds at most ${most:.2f}. Limit ${MONTH}.', flush=True)
     if used + most > MONTH: sys.exit('That could pass the limit, so nothing was started.')
