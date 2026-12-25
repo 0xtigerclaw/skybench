@@ -1,6 +1,8 @@
 """Starts TuriX for a SkyBench run. TuriX's own files stay as downloaded; what differs is all here:
   - no AppleScript (it can run any command on the Mac) and it can only open Safari
   - the model is told about Safari only, not every app installed on this Mac
+  - scrolling works when the model leaves out dx or dy. TuriX tells the model both are optional, then refuses the
+    scroll without them. The missing values are the ones TuriX's own scroll functions use
   - tokens of every model call are written to usage.jsonl, so the cost can be worked out
 Usage: turix.py --task TEXT --steps N --model NAME --out DIR [--dry PICTURE]
 --dry shows the model a saved picture and prints its actions. It touches nothing.
@@ -21,6 +23,11 @@ import src.agent.prompts as prompts
 prompts.apps_message = 'The available apps in this macbook is: Safari'
 from src.agent.output_schemas import OutputSchemas
 OutputSchemas.ACTION_SCHEMA['properties']['action']['items']['properties'].pop('run_apple_script')
+import src.controller.views as views
+for model in (views.ScrollUpAction, views.ScrollDownAction):
+    for name, default in (('dx', -25), ('dy', 25)):
+        field = model.model_fields[name]; field.default = default; field._attributes_set['default'] = default
+    model.model_rebuild(force=True)
 import main as turix
 from langchain_core.callbacks import BaseCallbackHandler
 from src.controller.service import Controller
