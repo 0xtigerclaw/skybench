@@ -8,11 +8,11 @@
 # Add --now after practice, 2, 4 or 5 to start by itself after 5 seconds, with no Return key.
 # Test runs have Freefall's safety questions off: it can send, delete or pay without asking. Close everything else.
 # Pick the model with BRAIN= in front: opus (the default), haiku (Freefall's own first choice), sonnet,
-# luna, luna-plan and astra-plan (your ChatGPT plan, no key), glm, kimi or deepseek. The rest use one key: anthropic, openai or nebius. Save it with agents/save-key.sh NAME
+# luna, luna-plan and astra-plan (your ChatGPT plan, no key), glm, kimi, deepseek or qwen. The rest use one key: anthropic, openai or nebius. Save it with agents/save-key.sh NAME
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/freefall-env/bin:/opt/homebrew/bin:$PATH"
-BILLING=api; KEY=nebius; KEYVAR=OPENAI_COMPATIBLE_API_KEY; THINK=""
+BILLING=api; KEY=nebius; KEYVAR=OPENAI_COMPATIBLE_API_KEY; THINK=""; SPACE=auto
 case "${BRAIN:-opus}" in
   # These four keep Freefall's own picture size and the model's own thinking level.
   haiku) MODEL=anthropic:claude-haiku-5-5; EDGE=1280; KEY=anthropic; KEYVAR=ANTHROPIC_API_KEY ;;
@@ -28,7 +28,9 @@ case "${BRAIN:-opus}" in
   # Freefall's own DeepSeek route uses a 0-1000 grid for clicks. On Nebius the grid landed too high and pixels hit
   # the target, so this stays on pixels. Bigger pictures made it miss, so it keeps Freefall's own size.
   deepseek) MODEL=openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017; EDGE=1280; THINK=high ;;
-  *) echo "BRAIN must be haiku, sonnet, opus, luna, luna-plan, astra-plan, glm, kimi or deepseek"; exit 1 ;;
+  # On a saved picture of the practice page Qwen hit 8 of 8 targets on a 0-1000 grid and 6 of 8 in pixels.
+  qwen) MODEL=openai-compatible:Qwen/Qwen3.8-27B; EDGE=1280; THINK=low; SPACE=norm1000 ;;
+  *) echo "BRAIN must be haiku, sonnet, opus, luna, luna-plan, astra-plan, glm, kimi, deepseek or qwen"; exit 1 ;;
 esac
 # Hide every saved API key and token, so Freefall can only use the model named here.
 while IFS= read -r name; do unset "$name"; done < <(env | grep -oE '^[A-Za-z0-9_]*(API_KEY|TOKEN|SECRET)[A-Za-z0-9_]*' || true)
@@ -40,6 +42,7 @@ export FREEFALL_PROVIDER="$MODEL" FREEFALL_DECIDER=local
 export FREEFALL_OPENAI_COMPATIBLE_BASE_URL=https://api.tokenfactory.nebius.com/v1
 [ -z "$THINK" ] || export FREEFALL_REASONING_EFFORT=$THINK
 export FREEFALL_MAX_TOKENS=4000         # room for that thinking. The default is 600
+export FREEFALL_COORDINATE_SPACE=$SPACE   # how the model writes click positions. auto is Freefall's own choice
 export FREEFALL_MAX_EDGE=$EDGE            # width of the pictures it gets
 # Freefall keeps an old picture until enough of the whole screen changes. On a wide screen a page change in
 # one window did not count, so the model was shown the page from before its own click. Notice small changes too.
