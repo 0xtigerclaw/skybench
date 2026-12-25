@@ -192,6 +192,7 @@ linux,practice,job-application,opensky-saadkamal,0.9.14,zai-org/GLM-5.3-Flash,1,
 linux,practice,job-application,opensky-saadkamal,0.9.14,zai-org/GLM-5.3-Flash,1,agent_ended,0,15,0.0,155.08,0.0393,20,0,2026-12-25T10:40:44Z,saadkamal/opensky,results/linux/practice/opensky-saadkamal-GLM-5.3-Flash-1-20261225T104044Z.json
 linux,practice,job-application,opensky-saadkamal,0.9.14,zai-org/GLM-5.4,1,agent_ended,0,15,0.0,119.88,0.1945,20,0,2026-12-25T10:39:49Z,saadkamal/opensky,results/linux/practice/opensky-saadkamal-GLM-5.4-1-20261225T103949Z.json
 linux,practice,job-application,opensky-saadkamal,0.9.14,zai-org/GLM-5.4,1,agent_ended,0,15,0.0,153.84,0.2589,20,0,2026-12-25T10:40:45Z,saadkamal/opensky,results/linux/practice/opensky-saadkamal-GLM-5.4-1-20261225T104045Z.json
+linux,practice,jump-desk,turix,9c54883,Qwen/Qwen3.5-9B,1,timeout,0,6,0.0,600.06,0.0,4,0,2026-12-25T22:58:39Z,TurixAI/TuriX-CUA,results/linux/practice/turix-Qwen3.5-9B-1-20261225T225839Z.json
 linux,practice,job-application,turix,9c54883,Qwen/Qwen3.8-27B,1,submitted,14,15,46.7,110.71,0.0601,,,2026-12-25T08:57:08Z,TurixAI/TuriX-CUA,results/linux/practice/turix-Qwen3.8-27B-1-20261225T085708Z.json
 linux,practice,job-application,turix,9c54883,Qwen/Qwen3.8-27B,1,submitted,11,15,36.7,173.82,0.1166,58,0,2026-12-25T09:23:57Z,TurixAI/TuriX-CUA,results/linux/practice/turix-Qwen3.8-27B-1-20261225T092357Z.json
 linux,practice,job-application,turix,9c54883,claude-opus-5-6,1,submitted,15,15,100.0,126.78,0.7122,,,2026-12-25T08:54:49Z,TurixAI/TuriX-CUA,results/linux/practice/turix-claude-opus-5-6-1-20261225T085449Z.json
@@ -211,6 +212,16 @@ linux,practice,job-application,turix,9c54883,zai-org/GLM-5.3-Flash,1,timeout,0,1
 linux,practice,job-application,turix,9c54883,zai-org/GLM-5.3-Flash,1,timeout,0,15,0.0,600.15,0.0644,32,0,2026-12-25T09:31:02Z,TurixAI/TuriX-CUA,results/linux/practice/turix-GLM-5.3-Flash-1-20261225T093102Z.json
 linux,practice,job-application,turix,9c54883,zai-org/GLM-5.4,1,timeout,0,15,0.0,600.1,0.7049,,,2026-12-25T09:05:18Z,TurixAI/TuriX-CUA,results/linux/practice/turix-GLM-5.4-1-20261225T090518Z.json
 linux,practice,job-application,turix,9c54883,zai-org/GLM-5.4,1,submitted,9,15,30.0,312.48,0.5043,66,0,2026-12-25T09:26:16Z,TurixAI/TuriX-CUA,results/linux/practice/turix-GLM-5.4-1-20261225T092616Z.json
+linux,small,jump-desk,kalino,0.2.1,Qwen/Qwen3.5-9B,201,submitted,4,6,33.3,191.95,0.0,30,0,2026-12-25T22:51:55Z,anycua/kalino,results/linux/small/kalino-Qwen3.5-9B-201-20261225T225155Z.json
+linux,small,jump-desk,kalino,0.2.1,Qwen/Qwen3.5-9B,202,submitted,5,6,41.7,137.64,0.0,24,0,2026-12-25T22:15:09Z,anycua/kalino,results/linux/small/kalino-Qwen3.5-9B-202-20261225T221509Z.json
+linux,small,jump-desk,kalino,0.2.1,Qwen/Qwen3.5-9B,203,submitted,4,6,33.3,253.33,0.0,41,0,2026-12-25T22:17:05Z,anycua/kalino,results/linux/small/kalino-Qwen3.5-9B-203-20261225T221705Z.json
+linux,small,jump-desk,kalino,0.2.1,Qwen/Qwen3.5-9B,204,submitted,5,6,41.7,203.74,0.0,33,0,2026-12-25T22:16:15Z,anycua/kalino,results/linux/small/kalino-Qwen3.5-9B-204-20261225T221615Z.json
+linux,small,jump-desk,kalino,0.2.1,Qwen/Qwen3.5-9B,205,timeout,0,6,0.0,600.03,0.0,33,0,2026-12-25T22:58:47Z,anycua/kalino,results/linux/small/kalino-Qwen3.5-9B-205-20261225T225847Z.json
+linux,small,jump-desk,turix,9c54883,Qwen/Qwen3.5-9B,201,timeout,0,6,0.0,600.08,0.0,18,0,2026-12-25T23:08:57Z,TurixAI/TuriX-CUA,results/linux/small/turix-Qwen3.5-9B-201-20261225T230857Z.json
+linux,small,jump-desk,turix,9c54883,Qwen/Qwen3.5-9B,202,timeout,0,6,0.0,600.09,0.0,55,0,2026-12-25T23:09:00Z,TurixAI/TuriX-CUA,results/linux/small/turix-Qwen3.5-9B-202-20261225T230900Z.json
+linux,small,jump-desk,turix,9c54883,Qwen/Qwen3.5-9B,203,timeout,0,6,0.0,600.11,0.0,66,0,2026-12-25T23:09:02Z,TurixAI/TuriX-CUA,results/linux/small/turix-Qwen3.5-9B-203-20261225T230902Z.json
+linux,small,jump-desk,turix,9c54883,Qwen/Qwen3.5-9B,204,timeout,0,6,0.0,600.05,0.0,20,0,2026-12-25T23:09:02Z,TurixAI/TuriX-CUA,results/linux/small/turix-Qwen3.5-9B-204-20261225T230902Z.json
+linux,small,jump-desk,turix,9c54883,Qwen/Qwen3.5-9B,205,timeout,0,6,0.0,600.13,0.0,43,0,2026-12-25T23:09:02Z,TurixAI/TuriX-CUA,results/linux/small/turix-Qwen3.5-9B-205-20261225T230902Z.json
 linux,void,jump-desk,kalino,0.2.1,Qwen/Qwen3.5-9B,1,timeout,0,6,0.0,600.06,0.0,7,0,2026-12-25T21:39:48Z,anycua/kalino,results/linux/void/kalino-Qwen3.5-9B-1-20261225T213948Z.json
 linux,void,jump-desk,kalino,0.2.1,microsoft/Mage-VL-Cowork,1,timeout,0,6,0.0,600.07,0.0,1,0,2026-12-25T21:39:44Z,anycua/kalino,results/linux/void/kalino-Mage-VL-Cowork-1-20261225T213944Z.json
 mac,official,job-application,freefall,0.3.0,anthropic:claude-opus-5-6,2,submitted,15,15,100.0,71.31,0.4485,,,2026-12-23T09:38:40Z,walidboulanouar/freefall,results/mac/official/freefall-claude-opus-5-6-2-20261223T093840Z.json

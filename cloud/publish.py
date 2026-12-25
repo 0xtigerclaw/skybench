@@ -107,7 +107,7 @@ def fill(path, name, text):
 
 
 md = HERE / 'LINUX-RESULTS.md'
-fill(md, 'table', table(linux)); fill(md, 'practice', practice); fill(md, 'mac', table(mac)); fill(md, 'jump', table(jump))
+fill(md, 'table', table(linux)); fill(md, 'practice', practice); fill(md, 'mac', table(mac)); fill(md, 'jump', table(jump)); fill(md, 'small', table(small))
 fill(HERE / 'README.md', 'table', table(linux)); fill(HERE / 'README.md', 'jump', table(jump))
 fill(HERE / 'README.md', 'mac', table(mac)); fill(HERE / 'README.md', 'small', table(small)); fill(HERE / 'README.md', 'skills', skills())
 page = HERE / 'docs/index.html'

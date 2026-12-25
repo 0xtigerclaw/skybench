@@ -160,7 +160,26 @@ OpenAI Skydive, Freefall, TuriX and Kalino were run on a Mac with Safari, on thr
 
 `*` GPT-6 Luna has four runs: seed 4 was tried twice and ended the same way. TuriX with Qwen has one finished run; the others were stopped because the Mac was in use. Skydive's app does not say which model it uses. Skydive and the GPT models ran on a monthly plan, so there is no cost per form. The Mac setup changed along the way: read [BATTLE-001.md](BATTLE-001.md) before using these numbers.
 
-## Can a normal laptop do this for free? First practice
+## Can a normal laptop do this for free?
+
+### Official runs with Qwen3.5 9B
+
+The five Jump Desk forms from Battle 2 (seeds 201 to 205), in two agents. The model ran on the test machine itself, on a rented graphics card (Nvidia L4). The rules were saved first, in [`cloud/RULES-4.md`](cloud/RULES-4.md).
+
+<!-- small -->
+| Agent | Model | Forms fully right | Fields right | Time | Cost |
+|---|---|---|---|---|---|
+| Kalino 0.2.1 | Qwen3.5 9B | 0 of 5 | 18/30 | 204 s | $0.00 |
+| TuriX 9c54883 | Qwen3.5 9B | 0 of 5 | 0/30 | 600 s | $0.00 |
+<!-- /small -->
+
+- **Kalino saved four forms.** Name, email, phone and group size were right on all four, and the note on two. The jump was wrong on all four, and on the practice form too. The list is sorted by code, and each time it had picked the first one. Two of those jumps were in the morning, and one had no video and was on the wrong day.
+- **TuriX saved none.** On seeds 201, 204 and 205 the model also wrote a reply that did not end. Our relay cuts off any reply after 180 seconds, and the clock keeps running.
+- **TuriX's practice form saved nothing either**, with only 4 model calls because of those endless replies. We ran the official forms anyway: an earlier try, stopped halfway, had shown TuriX reading the page and clicking as it should.
+- In every Kalino run one or two calls failed with an error about pictures in the message. Kalino asked again and went on.
+- Three runs stopped partway when our Modal account reached its own $5 usage limit. They had saved nothing and were started again.
+
+### First practice
 
 Practice on the Jump Desk (seed 1), not official results. The right jump was G388.
 

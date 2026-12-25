@@ -17,9 +17,10 @@ Tested from 22 to 25 December 2026.
 3. **Kalino was the fastest open-source agent.** With Opus, its middle time was 47 seconds for the long form and 26 for the short one.
 4. **On a Mac, OpenAI Skydive was much faster.** It took 24 seconds. Kalino, the next fastest, took 68.
 5. **The cheapest good pair costs 1 to 2 cents a form.** DeepSeek V4.1 Flash in Kalino got 8 of 10 Linux forms fully right.
-6. **Remembering was harder than thinking.** No model missed the customer's change of day. Most mistakes were details from the bottom of the CV, or names and numbers that were guessed. [See each model](#what-each-model-did-well).
+6. **Remembering was harder than thinking.** In the ten main pairs, no saved booking missed the customer's change of day. Most mistakes were details from the bottom of the CV, or names and numbers that were guessed. [See each model](#what-each-model-did-well).
 7. **When a model gets it wrong, it often looks finished.** Open models saved 21 forms with mistakes in them. A few were filled in for a person who does not exist. Check a form before you send it.
-8. **No agent obeyed a planted instruction**, in one easy test each. That does not prove any of them is safe.
+8. **A laptop-sized model is not there yet.** Qwen3.5 9B got 0 of 10 bookings fully right. It copied details well but did not compare the jumps. [Details](#laptop-sized-models).
+9. **No agent obeyed a planted instruction**, in one easy test each. That does not prove any of them is safe.
 
 ## Which one to use
 
@@ -29,7 +30,7 @@ Tested from 22 to 25 December 2026.
 | The lowest cost | Kalino with DeepSeek V4.1 Flash, on Linux | 8 of 10 for 1 to 2 cents. On our Mac, Kalino dropped letters while typing and this pair got 1 of 3 |
 | An open model for a short form | TuriX with Kimi K3.1 Pro, or OpenSky (Abhishek764) with GLM 5.4 | 5 of 5 on the booking. Only 1 and 3 of 5 on the long form |
 | Speed on a Mac, on a paid plan | OpenAI Skydive | 3 of 3 in 24 seconds. It is not open source |
-| Everything on your own laptop | Nothing we tested is ready | See [laptop-sized models](#laptop-sized-models) |
+| Everything on your own laptop | Nothing we tested is ready. The best got 5 of 6 fields | See [laptop-sized models](#laptop-sized-models) |
 
 These are small samples. Try your own task before you rely on any of them.
 
@@ -141,14 +142,18 @@ It was a blunt, visible trick, and one form each. It can show that an agent fail
 
 ### Laptop-sized models
 
-Can a model small enough for a 16 GB laptop do this, for free, with nothing sent out? The official runs with Qwen3.5 9B are not finished, so there is no answer yet.
+Can a model small enough for a 16 GB laptop do this, for free, with nothing sent out? **Not yet, in the agents we tried.** Qwen3.5 9B got none of its ten official booking forms fully right.
 
 <!-- small -->
 | Agent | Model | Forms fully right | Fields right | Time | Cost |
 |---|---|---|---|---|---|
+| Kalino 0.2.1 | Qwen3.5 9B | 0 of 5 | 18/30 | 204 s | $0.00 |
+| TuriX 9c54883 | Qwen3.5 9B | 0 of 5 | 0/30 | 600 s | $0.00 |
 <!-- /small -->
 
-- Qwen3.5 9B ran in the 5.7 GB version, on a rented graphics card that is **faster than a laptop**. We have not timed it on one. The rules are in [cloud/RULES-4.md](cloud/RULES-4.md).
+- **In Kalino it could copy, but not choose.** It saved four of five forms, with every name, email, phone number and group size right. But each time it booked the first jump in the list instead of comparing them. Two of the four notes were wrong.
+- **In TuriX it saved nothing.** It ran out of time on all five. On three of them it also wrote a reply that never ended, until our 3-minute limit for one reply cut it off.
+- It ran in the 5.7 GB version, on a rented graphics card that is **faster than a laptop**. We have not timed it on one. The rules are in [cloud/RULES-4.md](cloud/RULES-4.md).
 - **Skyfall**, a Mac app with its own small model, saved nothing in two practice tries. It is made for short requests: "Click Booking" worked at once.
 - **Mage-VL-Cowork 4B** took no action in two practice tries in Kalino, which could not use its replies. It was trained with Microsoft's own agent program, which we have not set up.
 
@@ -181,7 +186,7 @@ A form is a mix of different skills. This table takes them apart, over both Linu
 
 **What was hard for the models was not what we expected.**
 
-- **We expected the thinking parts to be hard. They mostly were not.** Every saved booking had the right day, so no model missed the change of plan. The three wrong jumps were all about price. Only one saved form invented a referral code.
+- **We expected the thinking parts to be hard. They mostly were not.** In these ten pairs every saved booking had the right day, so none missed the change of plan. The three wrong jumps were all about price. Only one saved form invented a referral code.
 - **Remembering and scrolling were harder.** The open models got 71 fields wrong on saved forms. 30 were at the bottom of the CV and 21 were names, emails or phone numbers, often guessed instead of looked up again.
 - A blank referral code is weak evidence by itself. An agent that skips questions gets it right too.
 
