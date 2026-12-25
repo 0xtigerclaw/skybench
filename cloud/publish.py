@@ -1,6 +1,6 @@
 """Fills in the tables of LINUX-RESULTS.md and docs/index.html from results/runs.csv.
 Usage: python3 cloud/publish.py"""
-import csv, json, re, statistics
+import csv, json, re, runpy, statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -65,6 +65,40 @@ for r in pick('linux', 'official'):
 print('wrong value', sum(wrong.values()), wrong.most_common(4), '| left blank', sum(blank.values()), dict(blank))
 
 
+# How well each pair did each kind of thing, over both Linux tasks. Only saved forms can be judged
+COPY = ['first_name', 'last_name', 'email', 'phone', 'city', 'job_title', 'employer', 'job_start_year', 'name', 'people', 'note']
+END = ['skills', 'relocate', 'start_date']
+
+
+def page_text(challenge, seed):
+    space = runpy.run_path(str(HERE / f'challenges/{challenge}/rules.py'))
+    return json.dumps(space['make'](seed)[0]).lower()
+
+
+def made_up(run):
+    """True if a typed answer is wrong and its text is nowhere on the pages the agent could read."""
+    text = page_text(run['challenge'], run['seed'])
+    typed = [k for k in run['checks'] if k not in ('skills', 'relocate', 'start_date', 'degree', 'jump', 'years_full_time', 'job_start_year', 'people')]
+    return any(not run['checks'][k] and run['answer'].get(k) and str(run['answer'][k]).lower() not in text for k in typed)
+
+
+def skills():
+    pairs = defaultdict(list)
+    for r in pick('linux', 'official') + pick('linux', 'official', 'jump-desk'):
+        pairs[r['agent'], model(r['model'])].append(json.loads((HERE / r['file']).read_text()))
+    lines = []
+    for (agent, name), runs in pairs.items():
+        saved = [r for r in runs if r['answer'] is not None]
+        def right(fields):
+            marks = [r['checks'][f] for r in saved for f in fields if f in r['checks']]
+            return f'{sum(marks)}/{len(marks)}'
+        full = sum(all(r['checks'].values()) for r in saved)
+        lines.append((-full, -len(saved), f"| {AGENTS[agent]} | {name} | {len(saved)}/{len(runs)} | {right(COPY)} | {right(END)} | {right(['degree', 'school'])} | "
+                      f"{right(['years_full_time'])} | {right(['jump'])} | {right(['referral_code'])} | {sum(map(made_up, saved))} |"))
+    return '\n'.join(['| Agent | Model | Forms saved | Carry facts over | Reach the end of the CV | Pick the higher degree | Work out the years | Find the right jump | Leave the missing answer blank | Forms with text that is not on the page |',
+                      '|---|---|---|---|---|---|---|---|---|---|'] + [l for *_, l in sorted(lines)])
+
+
 def fill(path, name, text):
     s = path.read_text(); start, end = f'<!-- {name} -->', f'<!-- /{name} -->'
     if end not in s: s = s.replace(start, start + '\n' + end)
@@ -75,9 +109,9 @@ def fill(path, name, text):
 md = HERE / 'LINUX-RESULTS.md'
 fill(md, 'table', table(linux)); fill(md, 'practice', practice); fill(md, 'mac', table(mac)); fill(md, 'jump', table(jump))
 fill(HERE / 'README.md', 'table', table(linux)); fill(HERE / 'README.md', 'jump', table(jump))
-fill(HERE / 'README.md', 'mac', table(mac)); fill(HERE / 'README.md', 'small', table(small))
+fill(HERE / 'README.md', 'mac', table(mac)); fill(HERE / 'README.md', 'small', table(small)); fill(HERE / 'README.md', 'skills', skills())
 page = HERE / 'docs/index.html'
 if page.exists():
     s = page.read_text(); a = s.index('/*DATA*/') + 8; b = s.index('/*END*/')
     page.write_text(s[:a] + json.dumps({'linux': linux, 'jump': jump, 'mac': mac}) + s[b:])
-import runpy; runpy.run_path(str(HERE / 'cloud/readme_page.py'))   # README.md as a web page
+runpy.run_path(str(HERE / 'cloud/readme_page.py'))   # README.md as a web page

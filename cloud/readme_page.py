@@ -32,7 +32,7 @@ def table(rows):
     rows = [[c.strip() for c in r.strip().strip('|').split('|')] for r in rows]
     head, body = rows[0], rows[2:]
     if not body: return ''
-    kind = 'data' if 'Forms fully right' in head else 'text'
+    kind = 'data' if 'Forms fully right' in head else 'skills' if 'Forms saved' in head else 'text'
     return (f'<div class="scroll" tabindex="0"><table class="{kind}"><thead><tr>' + ''.join(f'<th scope="col">{inline(c)}</th>' for c in head) + '</tr></thead><tbody>'
             + ''.join('<tr>' + ''.join(cell(c, h) for c, h in zip(r, head)) + '</tr>' for r in body) + '</tbody></table></div>')
 
@@ -78,6 +78,7 @@ th{text-align:left;font-size:14px;font-weight:600;color:var(--soft);vertical-ali
 .data td{vertical-align:middle}.full{white-space:nowrap}.full b{display:inline-block;width:4em}.pips{display:inline-flex;gap:3px}
 .pips i{width:11px;height:11px;background:var(--teal)}.pips .x{background:none;box-shadow:inset 0 0 0 1.5px var(--claret)}
 .text{min-width:560px}.text td:first-child{font-weight:600}.text td:first-child code{white-space:nowrap}
+.skills{min-width:820px;font-size:15px;font-variant-numeric:tabular-nums}.skills td:first-child{font-weight:600}.skills th{font-size:13px;line-height:1.25}.skills th,.skills td{padding-right:12px}
 @media(max-width:1080px){.page{grid-template-columns:minmax(0,1fr);gap:28px}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));order:-1;border-bottom:1px solid var(--line);padding-bottom:18px}}
 @media(max-width:640px){table{font-size:15px}.data{min-width:470px}.pips{display:none}.full b{width:auto}th,td{padding-right:12px}}
 @media print{nav{display:none}.page{display:block}}'''

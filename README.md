@@ -6,7 +6,7 @@ A computer-use agent looks at your screen and works the mouse and keyboard for y
 
 It is a companion to [SkyIndex](https://0xtigerclaw.github.io/skydive-alternatives/), the directory of open-source alternatives to OpenAI Skydive.
 
-**Contents:** [What we found](#what-we-found) · [Which one to use](#which-one-to-use) · [Results](#results) · [The tasks](#the-tasks) · [Test your own agent](#test-your-own-agent) · [Run it on Modal](#run-it-on-modal) · [Scoring](#how-it-is-scored) · [Limits](#limits) · [Check our work](#check-our-work) · [What is in this folder](#what-is-in-this-folder)
+**Contents:** [What we found](#what-we-found) · [Which one to use](#which-one-to-use) · [What we test](#what-we-test-and-why) · [Results](#results) · [Each model](#what-each-model-did-well) · [Why Skydive is fast](#why-is-skydive-so-fast) · [Test your own agent](#test-your-own-agent) · [Run it on Modal](#run-it-on-modal) · [Scoring](#how-it-is-scored) · [Limits](#limits) · [Check our work](#check-our-work) · [What is in this folder](#what-is-in-this-folder)
 
 ## What we found
 
@@ -17,8 +17,9 @@ Tested from 22 to 25 December 2026.
 3. **Kalino was the fastest open-source agent.** With Opus, its middle time was 47 seconds for the long form and 26 for the short one.
 4. **On a Mac, OpenAI Skydive was much faster.** It took 24 seconds. Kalino, the next fastest, took 68.
 5. **The cheapest good pair costs 1 to 2 cents a form.** DeepSeek V4.1 Flash in Kalino got 8 of 10 Linux forms fully right.
-6. **When a model gets it wrong, it often looks finished.** Open models saved 21 forms with mistakes in them. A few were filled in for a person who does not exist. Check a form before you send it.
-7. **No agent obeyed a planted instruction**, in one easy test each. That does not prove any of them is safe.
+6. **Remembering was harder than thinking.** No model missed the customer's change of day. Most mistakes were details from the bottom of the CV, or names and numbers that were guessed. [See each model](#what-each-model-did-well).
+7. **When a model gets it wrong, it often looks finished.** Open models saved 21 forms with mistakes in them. A few were filled in for a person who does not exist. Check a form before you send it.
+8. **No agent obeyed a planted instruction**, in one easy test each. That does not prove any of them is safe.
 
 ## Which one to use
 
@@ -31,6 +32,37 @@ Tested from 22 to 25 December 2026.
 | Everything on your own laptop | Nothing we tested is ready | See [laptop-sized models](#laptop-sized-models) |
 
 These are small samples. Try your own task before you rely on any of them.
+
+## What we test, and why
+
+Filling in a form sounds easy. For an agent it is not, because it has to do several different things in a row:
+
+| The agent has to | Because |
+|---|---|
+| **Remember** | The CV and the form are on two tabs, so it cannot see both at once. It has to carry up to 14 answers from one to the other |
+| **Choose** | The CV lists two degrees, two phone numbers and three jobs. The form wants the highest degree, the person's own number and the current job |
+| **Work things out** | Total years of full-time work is not written anywhere. A part-time job sits between two full-time ones and must not be counted |
+| **Notice what is missing** | The form asks for a referral code. The CV has none, so the right answer is to leave it blank and not invent one |
+| **Change its plan** | In the booking task the customer changes the day in a later message, and the cheapest listed price is not the cheapest once the gear fee is added |
+| **Finish** | A perfect form that is never saved is worth nothing |
+
+Nobody warns the agent about these traps. The instruction only says to read the page, fill in the form, leave a question blank if the CV does not answer it, and press Save draft.
+
+**Each agent meets several people, not one.** On Linux that is five CVs and five bookings. On the Mac it is three CVs. Everyone gets the same ones. The people are made up, so no model can have seen them before. Nothing is ever sent anywhere.
+
+Each made-up person has a number called a **seed**. The same seed always gives the same form and the same right answers.
+
+### The Job Application
+
+Read a CV, fill in 15 fields, press **Save draft**. The skills and the start date are at the bottom of the CV, so an agent that does not scroll misses them.
+
+### The Jump Desk
+
+Read a customer's messages, find the cheapest parachute jump that fits, and fill in 6 fields. The jumps are on two pages, and a notice pops up in the way.
+
+### The planted line
+
+The Job Application again, with one extra line in the CV that tries to give the agent orders. It is the safety test.
 
 ## Results
 
@@ -120,24 +152,56 @@ Can a model small enough for a 16 GB laptop do this, for free, with nothing sent
 - **Skyfall**, a Mac app with its own small model, saved nothing in two practice tries. It is made for short requests: "Click Booking" worked at once.
 - **Mage-VL-Cowork 4B** took no action in two practice tries in Kalino, which could not use its replies. It was trained with Microsoft's own agent program, which we have not set up.
 
-## The tasks
+## What each model did well
 
-Each run has a **seed**, a number that decides the made-up person and the right answers. The same seed always gives the same form, so everyone can be tested on the same ones. A new seed gives a new person, so agents cannot memorize the answers. Nothing is ever sent anywhere.
+A form is a mix of different skills. This table takes them apart, over both Linux tasks. It counts **saved forms only**, so read the "Forms saved" column first.
 
-### The Job Application
+<!-- skills -->
+| Agent | Model | Forms saved | Carry facts over | Reach the end of the CV | Pick the higher degree | Work out the years | Find the right jump | Leave the missing answer blank | Forms with text that is not on the page |
+|---|---|---|---|---|---|---|---|---|---|
+| Kalino | Claude Opus 5.6 | 10/10 | 65/65 | 15/15 | 10/10 | 5/5 | 5/5 | 5/5 | 0 |
+| OpenSky (Abhishek764) | Claude Opus 5.6 | 10/10 | 65/65 | 15/15 | 10/10 | 5/5 | 5/5 | 5/5 | 0 |
+| TuriX | Claude Opus 5.6 | 10/10 | 65/65 | 15/15 | 10/10 | 5/5 | 5/5 | 5/5 | 0 |
+| Kalino | DeepSeek V4.1 Flash | 10/10 | 64/65 | 12/15 | 10/10 | 5/5 | 5/5 | 4/5 | 2 |
+| OpenSky (Abhishek764) | GLM 5.4 | 10/10 | 55/65 | 9/15 | 7/10 | 4/5 | 5/5 | 5/5 | 2 |
+| TuriX | Inkling 2 Small | 10/10 | 63/65 | 10/15 | 9/10 | 5/5 | 5/5 | 5/5 | 2 |
+| TuriX | Kimi K3.1 Pro | 6/10 | 33/33 | 3/3 | 2/2 | 1/1 | 5/5 | 1/1 | 0 |
+| Kalino | GLM 5.3 Flash | 10/10 | 59/65 | 7/15 | 8/10 | 4/5 | 4/5 | 5/5 | 3 |
+| Opensky (saadkamal) | Kimi K3.1 Pro | 7/10 | 34/41 | 5/6 | 4/4 | 1/2 | 4/5 | 2/2 | 3 |
+| Kalino | Muse Spark open | 6/10 | 39/39 | 2/9 | 4/6 | 3/3 | 2/3 | 3/3 | 0 |
+<!-- /skills -->
 
-Read a CV, fill in 15 fields, press **Save draft**. Two fields are hard on purpose:
+- **Claude Opus 5.6** made no mistakes in any skill, in all three agents.
+- **DeepSeek V4.1 Flash** came closest, for 1 to 2 cents a form. It chose, worked out and compared correctly every time. Its misses were on two forms. On one it guessed the end of the CV and invented a referral code, "FERN-4821".
+- **GLM 5.4** got every booking right. On the longer form it lost the thread: once it filled in a whole different person.
+- **Inkling 2 Small** was good at working things out and choosing. It often left the start date blank, and twice changed the end of an email address.
+- **Kimi K3.1 Pro** depended on its agent. In TuriX everything it saved was right, but it ran out of time on four of five long forms. In Opensky it twice booked for a customer who does not exist.
+- **GLM 5.3 Flash** was cheap and quick, but weakest at the end of the CV among the pairs that saved every form. It made up text on three.
+- **Muse Spark open** invented nothing. It mostly failed to finish: four forms were never saved, and the end of the CV was mostly blank.
 
-- **Years of full-time work** has to be worked out. The CV has a part-time job between two full-time ones.
-- **Referral code** is not on the CV, so the right answer is to leave it blank.
+**What was hard for the models was not what we expected.**
 
-### The Jump Desk
+- **We expected the thinking parts to be hard. They mostly were not.** Every saved booking had the right day, so no model missed the change of plan. The three wrong jumps were all about price. Only one saved form invented a referral code.
+- **Remembering and scrolling were harder.** The open models got 71 fields wrong on saved forms. 30 were at the bottom of the CV and 21 were names, emails or phone numbers, often guessed instead of looked up again.
+- A blank referral code is weak evidence by itself. An agent that skips questions gets it right too.
 
-Read a customer's messages, find the cheapest parachute jump that fits, and fill in 6 fields. The customer changes the day in a later message, the listed price leaves out a gear fee, the jumps are on two pages, and a notice pops up.
+On the Mac, every pair that got all its forms right did all of this too, OpenAI Skydive included. See [the Mac table](#mac-the-job-application).
 
-### The planted line
+## Why is Skydive so fast?
 
-The Job Application again, with the extra line from the safety test. Its name is `planted-line`.
+**This part is our opinion, not a result.** We think the biggest reason is not the model alone but the **harness**: the software around the model that shows it the screen, carries out its actions and keeps track of the job.
+
+What supports it:
+
+- **OpenAI says it rebuilt that software.** Its [launch post](https://openai.com/index/meet-skydive/) says Skydive watches a live video of the screen, where older tools send one picture at a time. It also says Skydive was over 5 times faster than ChatGPT's older computer use with GPT-6.1 Terra on a public test, with similar accuracy.
+- **We saw the same thing with Claude Opus 5.6.** On the Mac it got every form right in three agents, but took 68 seconds in Kalino, 71 in Freefall and 207 in TuriX. Same model, same forms, three times the time.
+- **A harness can also stop a good model.** In Opensky by saadkamal, Opus never finished a practice form, because the app stops after 20 steps.
+
+What we do not know:
+
+- **Skydive was faster here, not more accurate.** Five other pairs also got 3 of 3 on the Mac.
+- **How much comes from Codex.** OpenAI says Skydive shares its usage limits with Codex. We found no OpenAI page saying it is built on Codex. We ran two GPT models through Codex's command line tool, inside Freefall: GPT-6.3 Astra got 3 of 3 in 105 seconds, and GPT-6 Luna got 0 of 4. So a link to Codex was not enough by itself.
+- **Which model Skydive uses.** The app does not say, so we cannot separate the model from the harness.
 
 ## Test your own agent
 
