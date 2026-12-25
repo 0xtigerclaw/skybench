@@ -13,7 +13,9 @@ case $AGENT in
   turix) VERSION=9c54883 ;; opensky) VERSION=75002a0 ;; freefall) VERSION=0.3.1 ;;
   kalino) VERSION=0.2.1 ;; deskdive) VERSION=0.4.2 ;; *) echo "Unknown agent $AGENT"; exit 1 ;;
 esac
+# 200 steps, so that the 600 seconds are the real limit. One agent's step is a single click, another's is twelve
+# actions, so the usual 40 would be unfair to the first.
 python skybench.py run --agent "$AGENT" --agent-version $VERSION --model "$MODEL" --where cloud --billing api \
   --challenge job-application --seed "$SEED" --helped 0 --out /out \
-  --cmd "/bench/cloud/agents.sh $AGENT {model} {steps} {prompt}" 2>&1 | tee /out/terminal.log
+  --cmd "/bench/cloud/agents.sh $AGENT {model} 200 {prompt}" 2>&1 | tee /out/terminal.log
 chromium --version > /out/browser.txt

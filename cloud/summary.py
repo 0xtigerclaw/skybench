@@ -11,7 +11,9 @@ for folder in map(Path, sys.argv[1:]):
     r = json.loads(files[0].read_text()); p = PRICES[r['model']]
     log = next((f for f in (folder / 'calls.jsonl', folder / 'log/usage.jsonl') if f.exists()), None)
     calls = [json.loads(x) for x in log.read_text().splitlines()] if log else []
-    a, b = (sum(c.get(k) or 0 for c in calls) for k in ('in', 'out'))
+    # Claude counts stored text apart from new text. All of it is charged here at full price, as the rules say.
+    a = sum(c.get(k) or 0 for c in calls for k in ('in', 'cache_read', 'cache_write'))
+    b = sum(c.get('out') or 0 for c in calls)
     if calls and r['cost'] is None:
         subprocess.run([sys.executable, 'skybench.py', 'cost', files[0], '--tokens-in', str(a), '--tokens-out', str(b),
                         '--price-in', str(p[0]), '--price-out', str(p[1])], check=True, stdout=subprocess.DEVNULL)

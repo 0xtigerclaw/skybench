@@ -8,12 +8,14 @@ Which computer-use agents, with which models, can fill in the Job Application fo
 
 ## What stays the same for every run
 
+- **Load:** at most two runs of one model at the same time, because the model service gets overloaded.
 - **Machine:** a brand new Linux computer on Modal, 4 CPUs, 8 GB, 1440x900 screen, Chromium. It is deleted afterwards.
-- **Task:** the same words, 600 seconds, and 40 steps for agents that accept a step limit.
+- **Task:** the same words and 600 seconds. Agents that need a step limit get 200, which is meant never to matter. In practice a limit of 40 stopped Opensky, which does one small action per step, while Kalino does up to 12.
 - **Agent version:** one fixed version each, listed in `cloud/app.py`.
 - **Model:** every call goes through `cloud/relay.py`. It refuses any other model, and records the model name the service answers with and the tokens used.
 - **Answers:** the file holding the right answers is deleted from the machine before the agent starts.
 - **Browser:** developer tools and typed scripts are switched off, so the page has to be used the way a person would. In practice one model opened the developer tools to press a button it kept missing.
+- **Page contents:** the browser shares its list of buttons and fields with every agent, as Safari on a Mac does. Agents may use it or not.
 - **Questions:** agents that normally ask before saving, sending or paying have that turned off, because nobody is there to answer.
 
 ## Practice and official runs

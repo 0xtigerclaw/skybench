@@ -42,7 +42,7 @@ if modal.is_local():
     for name in ('challenges', 'agents', 'cloud'):
         image = image.add_local_dir(HERE / name, f'/bench/{name}', ignore=['**/__pycache__/**', '**/.DS_Store'])
 app = modal.App('skybench', image=image)
-SIZE = dict(cpu=4, memory=8192, retries=0, max_containers=10, single_use_containers=True)   # a brand new machine for every run
+SIZE = dict(cpu=4, memory=8192, retries=0, max_containers=20, single_use_containers=True)   # a brand new machine for every run
 
 
 def desktop(*command, seconds):
@@ -78,12 +78,14 @@ def save(data, name):
 
 @app.function(timeout=300, **SIZE)
 def probe(script):
-    return subprocess.run(['/bench/cloud/desktop.sh', 'bash', '-c', script], capture_output=True, text=True, timeout=280)
+    with open('/tmp/said.txt', 'w') as f:   # a file, because helpers left running would hold a pipe open
+        subprocess.run(['/bench/cloud/desktop.sh', 'bash', '-c', script], stdout=f, stderr=f, timeout=280)
+    return Path('/tmp/said.txt').read_text()
 
 
 @app.local_entrypoint()
 def look(script: str):
-    r = probe.remote(Path(script).read_text()); print(r.stdout[-30000:]); print(r.stderr[-6000:])
+    print(probe.remote(Path(script).read_text())[-30000:])
 
 
 @app.local_entrypoint()
@@ -92,13 +94,20 @@ def check():
 
 
 @app.local_entrypoint()
-def battle(agents: str, models: str, seeds: str = '1'):
-    jobs = [(a, m, int(s)) for a in agents.split(',') for m in models.split(',') for s in seeds.split(',')]
-    calls = [(f'{a}-{m.split("/")[-1]}-{s}', run.spawn(a, m, s)) for a, m, s in jobs]
-    while calls:   # saves each run as soon as it ends
-        for item in calls[:]:
-            try: data = item[1].get(timeout=1)
+def battle(agents: str, models: str, seeds: str = '1', each: int = 2):
+    """Runs every agent with every model on every seed. At most `each` runs of one model go at once, because the
+    model service gets overloaded and that would spoil the times."""
+    waiting = [(a, m, int(s)) for s in seeds.split(',') for m in models.split(',') for a in agents.split(',')]
+    going = []
+    while waiting or going:
+        for job in waiting[:]:
+            if sum(j[1] == job[1] for j, _ in going) < each:
+                going.append((job, run.spawn(*job))); waiting.remove(job)
+        for item in going[:]:   # saves each run as soon as it ends
+            (a, m, s), call = item
+            name = f'{a}-{m.split("/")[-1]}-{s}'
+            try: data = call.get(timeout=1)
             except TimeoutError: continue
-            except Exception as e: print('FAILED', item[0], repr(e)[:300], flush=True)
-            else: save(data, item[0])
-            calls.remove(item)
+            except Exception as e: print('FAILED', name, repr(e)[:300], flush=True)
+            else: save(data, name)
+            going.remove(item)
