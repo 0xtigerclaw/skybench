@@ -90,6 +90,23 @@ Three runs is a quick match, not a ranking. A gap of one pass can easily be luck
 - **TuriX with Qwen3.8, official seed 2, 2026-12-25: 23.3 out of 100, 233 seconds, $0.12, 7 of 15 answers right.** This is its third start, after the two stopped by the guard on 2026-12-24. It saved the right CV, then typed an invented email, phone, school and degree. It never opened its saved notes. It went back to the CV page twice.
 - **TuriX with Qwen3.8, official seed 4, 2026-12-25: two starts, both stopped by the guard, no result.** Claude came to the front after 252 and 238 seconds while the laptop was in use. In both, Qwen never found the form: it kept clicking Safari's own "Job Desk" tab, and had given up and was mostly waiting for a person to help. In the first it also typed an address over the test page and brought back old dead tabs. Both were heading for 0, but neither ran to its end. Seed 5 was not run.
 - **TuriX and the laptop cannot be used at the same time.** A person using it stopped five of these official starts: Qwen seed 2 twice, Qwen seed 4 twice, Opus seed 4 once.
+- **Linux on Modal (25 December).** Runs moved to throwaway Linux computers on Modal (1440x900, Chromium), so nobody's laptop is needed. These are a separate table from the Mac runs. Setup is in `cloud/`.
+- **Practice, TuriX with nine models, seed 1, one run each. None of this counts as official.**
+
+  | Model | Score | Right | Seconds | Cost |
+  |---|---|---|---|---|
+  | Claude Opus 5.6 | 100 | 15/15 | 126.8 | $0.71 |
+  | Qwen3.8-27B | 46.7 | 14/15 | 110.7 | $0.06 |
+  | Muse Spark open | 46.7 | 14/15 | 101.9 | $0.10 |
+  | DeepSeek V4.1 Flash | 40.0 | 12/15 | 298.5 | $0.08 |
+  | Nemotron 3.5 Super VL | 36.7 | 11/15 | 395.4 | $0.07 |
+  | Kimi K3.1 Pro | 13.3 | 4/15 | 322.3 | $0.59 |
+  | GLM 5.4 | 0 (time ran out) | 0/15 | 600 | $0.71 |
+  | GLM 5.3 Flash | 0 (time ran out) | 0/15 | 600 | $0.06 |
+  | Inkling 2 Small | 0 (time ran out) | 0/15 | 600 | $0.10 |
+
+  Qwen missed only the years of full-time work (7 instead of 11). Muse Spark missed only the start date: it said the CV does not give one, but the CV does, further down. GLM 5.4 gave pixels where TuriX asks for a 0-1000 grid, so it kept clicking beside the Application button. It then opened the browser's developer tools to get to the form. Developer tools are switched off in later runs.
+- **Click test.** On a plain picture with eight buttons, all eight open models hit 7 or 8 on a 0-1000 grid. Asked for pixels, Nemotron hit 2 and Muse Spark 3; the others hit all 8 (`cloud/clicks.py`).
 - OpenClaw's local gateway was looked at and not used. It runs each request through its own assistant, with its own instructions and tools, so it would not be a clean test of Freefall.
 - This is more than the two practice runs allowed. The extra runs were needed to find the setup fault. One last practice run follows a restart, with only Claude and Safari open. After it, nothing changes.
 - Freefall's safety questions are off in test runs from 2026-12-23 on. Before that, unanswered questions counted as a no.

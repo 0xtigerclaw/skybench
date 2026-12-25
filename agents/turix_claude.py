@@ -1,7 +1,7 @@
 """Lets TuriX use a current Claude model. TuriX's own Claude route names an old model and sends a temperature and a
 forced tool, which Opus 5.6 refuses. This sends the same instructions, pictures and answer format the other
 models get, through Anthropic's own SDK. Thinking stays at the model's default level."""
-import copy, re, time
+import copy, os, re, time
 from types import SimpleNamespace
 import anthropic
 
@@ -49,7 +49,8 @@ class Claude:
 
     def __init__(self, model, key, on_usage, schema=None):
         self.model = self.model_name = model
-        self.client, self.on_usage, self.schema = anthropic.AsyncAnthropic(api_key=key), on_usage, schema
+        self.client, self.on_usage, self.schema = anthropic.AsyncAnthropic(
+            api_key=key, base_url=os.environ.get('MODEL_URL', '').removesuffix('/v1') or None), on_usage, schema
 
     def with_schema(self, response_format):
         new = copy.copy(self)

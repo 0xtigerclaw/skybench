@@ -1,0 +1,104 @@
+"""Runs SkyBench on Modal: every run gets its own Linux desktop, so nobody's computer is needed.
+  modal run cloud/app.py::check                       tests the desktop's mouse and keyboard. No AI, no keys
+  modal run cloud/app.py::battle --agents turix,opensky --models a,b --seeds 1
+Results and logs land in results/local/cloud/. The keys come from the Modal secret "skybench"."""
+import io, subprocess, tarfile
+from datetime import datetime
+from pathlib import Path
+import modal
+
+HERE = Path(__file__).resolve().parent.parent
+TURIX = '9c54883977962754b68b5a0bb61ac8f0d35a48c6'   # branch multi-agent-linux
+image = (
+    modal.Image.from_registry('python:3.12-slim-trixie')   # Freefall and DeskDive need a Linux this new
+    .apt_install('git', 'curl', 'gcc', 'libc6-dev', 'linux-libc-dev', 'chromium', 'xvfb', 'openbox', 'x11-utils', 'x11-xserver-utils', 'xdotool', 'wmctrl', 'xclip',
+                 'scrot', 'xdg-utils', 'python3-tk', 'tk', 'fonts-liberation', 'fonts-dejavu-core')
+    # The same versions the Mac runs used.
+    .pip_install('anthropic==2.25.0', 'ddgs==9.16.1', 'langchain==1.7.1', 'langchain-anthropic==1.9.3',
+                 'langchain-core==1.9.6', 'langchain-google-genai==4.6.1', 'langchain-ollama==1.2.0',
+                 'langchain-openai==1.8.11', 'openai==3.76.1', 'oss2==2.19.1', 'pillow==13.0.0', 'PyAutoGUI==0.9.54',
+                 'pydantic==2.14.4', 'pynput==1.8.2', 'pyperclip==1.11.0', 'python-dotenv==1.2.4', 'RapidFuzz==4.0.1')
+    .run_commands(f'git clone -q https://github.com/TurixAI/TuriX-CUA.git /turix && git -C /turix checkout -q {TURIX}')
+    .run_commands(
+        # Each agent sits apart from the others, at one fixed version.
+        'python -m venv /agents/opensky && /agents/opensky/bin/pip install -q '
+        'git+https://github.com/Abhishek764/opensky@75002a00b4d245dcd97bd37e02e21ddf28975c2f',
+        'python -m venv /agents/kalino && /agents/kalino/bin/pip install -q kalino==0.2.1',
+        'mkdir -p /agents/freefall /agents/deskdive /tmp/dl && cd /tmp/dl'
+        ' && curl -fsSLO https://github.com/walidboulanouar/freefall/releases/download/v0.3.1/Freefall-linux-x86_64.AppImage'
+        ' && curl -fsSL -o f.sums https://github.com/walidboulanouar/freefall/releases/download/v0.3.1/SHA256SUMS'
+        ' && sha256sum -c --ignore-missing f.sums && chmod +x Freefall-linux-x86_64.AppImage'
+        ' && ./Freefall-linux-x86_64.AppImage --appimage-extract >/dev/null && mv squashfs-root/* /agents/freefall/'
+        ' && curl -fsSLO https://github.com/lymvista/DeskDive/releases/download/v0.4.2/deskdive-x86_64-unknown-linux-gnu.tar.gz'
+        ' && curl -fsSL -o d.sums https://github.com/lymvista/DeskDive/releases/download/v0.4.2/SHA256SUMS'
+        ' && sha256sum -c --ignore-missing d.sums && tar xzf deskdive-x86_64-unknown-linux-gnu.tar.gz -C /agents/deskdive'
+        ' && chmod -R a+rX /agents && rm -rf /tmp/dl',
+    )
+    .apt_install('libpipewire-0.3-0t64', 'dbus', 'at-spi2-core')
+)
+if modal.is_local():
+    for name in ('skybench.py', 'bench.js'):
+        image = image.add_local_file(HERE / name, f'/bench/{name}')
+    for name in ('challenges', 'agents', 'cloud'):
+        image = image.add_local_dir(HERE / name, f'/bench/{name}', ignore=['**/__pycache__/**', '**/.DS_Store'])
+app = modal.App('skybench', image=image)
+SIZE = dict(cpu=4, memory=8192, retries=0, max_containers=10, single_use_containers=True)   # a brand new machine for every run
+
+
+def desktop(*command, seconds):
+    Path('/out').mkdir(exist_ok=True)
+    try:
+        subprocess.run(['/bench/cloud/desktop.sh', *command], timeout=seconds)
+    except subprocess.TimeoutExpired:
+        Path('/out/stuck.txt').write_text(f'Stopped after {seconds} seconds\n')
+    data = io.BytesIO()
+    with tarfile.open(fileobj=data, mode='w:gz') as t:
+        t.add('/out', '.')
+    return data.getvalue()
+
+
+@app.function(timeout=300, **SIZE)
+def hands():
+    return desktop('python', '/bench/cloud/hands.py', seconds=240)
+
+
+@app.function(timeout=1000, secrets=[modal.Secret.from_name('skybench')], **SIZE)
+def run(agent, model, seed):
+    return desktop('/bench/cloud/run.sh', agent, model, str(seed), seconds=900)
+
+
+def save(data, name):
+    folder = HERE / 'results/local/cloud' / f'{datetime.now():%Y%m%d-%H%M%S}-{name}'
+    folder.mkdir(parents=True)
+    with tarfile.open(fileobj=io.BytesIO(data)) as t:
+        t.extractall(folder, filter='data')
+    print('Saved', folder, flush=True)
+    return folder
+
+
+@app.function(timeout=300, **SIZE)
+def probe(script):
+    return subprocess.run(['/bench/cloud/desktop.sh', 'bash', '-c', script], capture_output=True, text=True, timeout=280)
+
+
+@app.local_entrypoint()
+def look(script: str):
+    r = probe.remote(Path(script).read_text()); print(r.stdout[-30000:]); print(r.stderr[-6000:])
+
+
+@app.local_entrypoint()
+def check():
+    save(hands.remote(), 'hands')
+
+
+@app.local_entrypoint()
+def battle(agents: str, models: str, seeds: str = '1'):
+    jobs = [(a, m, int(s)) for a in agents.split(',') for m in models.split(',') for s in seeds.split(',')]
+    calls = [(f'{a}-{m.split("/")[-1]}-{s}', run.spawn(a, m, s)) for a, m, s in jobs]
+    while calls:   # saves each run as soon as it ends
+        for item in calls[:]:
+            try: data = item[1].get(timeout=1)
+            except TimeoutError: continue
+            except Exception as e: print('FAILED', item[0], repr(e)[:300], flush=True)
+            else: save(data, item[0])
+            calls.remove(item)
