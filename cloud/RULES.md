@@ -26,14 +26,15 @@ Which computer-use agents, with which models, can fill in the Job Application fo
 
 ## Which pairs get official runs
 
-- Every agent runs with Claude Opus 5.6. If an agent cannot pass practice with a strong model, we look for a setup fault before blaming anything.
-- Open models are screened on practice in one agent. The best ones go on to every agent. The rest are listed with their practice score, marked as practice only.
+- Every agent is first tried with Claude Opus 5.6. If an agent cannot pass practice with a strong model, we look for a setup fault before blaming anything.
+- A pair of agent and model gets official runs if it filled in the whole practice form, all 15 fields, at least once on Linux. Every other pair is listed with its practice score, marked as practice only. Some pairs had more practice tries than others, because setup faults were being fixed; the log says how many.
 - An agent we could not get working is listed as "not working in our setup", with the reason. It gets no score.
 
 ## Failures
 
 - Every official run is kept and counted. No run is repeated because its score was bad.
 - A run is repeated only if the machine or the model service broke: the page never loaded, the machine was lost, or the service answered with errors until the agent gave up. The broken run is published too, with the reason.
+- When the model service says it is too busy, the relay waits and asks again for up to 90 seconds, the same for every agent. The clock keeps running, and the waiting time is reported.
 - Running out of time, stopping early, or saving a wrong form is a failure of the agent and model.
 
 ## What we report

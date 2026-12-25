@@ -18,6 +18,7 @@ for folder in map(Path, sys.argv[1:]):
         subprocess.run([sys.executable, 'skybench.py', 'cost', files[0], '--tokens-in', str(a), '--tokens-out', str(b),
                         '--price-in', str(p[0]), '--price-out', str(p[1])], check=True, stdout=subprocess.DEVNULL)
     names = sorted({c['answered_by'] for c in calls if c.get('answered_by')})
+    waited = sum(c.get('waited') or 0 for c in calls)
     bad = sum(1 for c in calls if c.get('status', 200) != 200)
     print(f"{r['agent']:9} {r['model']:38} seed {r['seed']} {r['outcome']:11} {r['score']:5} right {sum(r['checks'].values()):2}/15 "
-          f"{r['seconds']:6}s calls {len(calls):2} failed {bad} ${(a*p[0]+b*p[1])/1e6:.3f} answered by {names}")
+          f"{r['seconds']:6}s calls {len(calls):2} failed {bad} waited {waited:.0f}s ${(a*p[0]+b*p[1])/1e6:.3f} answered by {names}")

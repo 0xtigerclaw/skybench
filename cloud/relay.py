@@ -3,6 +3,8 @@
   - it refuses any model except the one being tested, so an agent cannot quietly use another
   - it writes every call to calls.jsonl: the tokens, the time, and the model name the service answered with
   - it saves what the agent sent, without the pictures, to conversation.jsonl
+  - when the service says it is too busy, it waits and asks again for up to 90 seconds, the same for every agent.
+    The run's clock keeps going, and the wait is recorded
 It changes two things in a request: it asks a streamed OpenAI-style reply to report its token count, and for
 Qwen it drops the oldest pictures past the 16 that Nebius allows.
 Usage: relay.py MODEL OUTFILE    (keys come from NEBIUS_API_KEY and ANTHROPIC_API_KEY)"""
@@ -12,6 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 MODEL, OUT, PORT, LOCK = sys.argv[1], sys.argv[2], 8099, threading.Lock()
 CLAUDE = MODEL.startswith('claude-')
 HOST = 'api.anthropic.com' if CLAUDE else 'api.tokenfactory.nebius.com'
+BUSY, PATIENCE = (429, 503, 529), 90   # answers that mean the service is too busy, and how long to keep trying
 KEY = os.environ['ANTHROPIC_API_KEY' if CLAUDE else 'NEBIUS_API_KEY']
 
 
@@ -82,8 +85,13 @@ class Relay(BaseHTTPRequestHandler):
         else: headers['Authorization'] = 'Bearer ' + KEY
         began = time.time()
         try:
-            c = http.client.HTTPSConnection(HOST, timeout=180)
-            c.request('POST', self.path, data, headers); r = c.getresponse()
+            while True:
+                c = http.client.HTTPSConnection(HOST, timeout=180)
+                c.request('POST', self.path, data, headers); r = c.getresponse()
+                if r.status not in BUSY or time.time() - began > PATIENCE: break
+                r.read(); c.close(); row['busy'] = row.get('busy', 0) + 1
+                time.sleep(min(2 * row['busy'], 10))
+            if 'busy' in row: row['waited'] = round(time.time() - began, 2)
         except OSError as e:
             note(**row, status=0, error=str(e)[:200]); return self.refuse(502, 'The model service did not answer')
         kind = r.getheader('Content-Type') or 'application/json'
