@@ -10,7 +10,7 @@ MODELS = {'claude-opus-5-6': 'Claude Opus 5.6', 'claude-sonnet-5-6': 'Claude Son
           'DeepSeek-V4.1-Flash-1017': 'DeepSeek V4.1 Flash', 'GLM-5.4': 'GLM 5.4', 'GLM-5.3-Flash': 'GLM 5.3 Flash',
           'muse-spark-open': 'Muse Spark open', 'Inkling-2-Small': 'Inkling 2 Small', 'Kimi-K3.1-Pro': 'Kimi K3.1 Pro',
           'Qwen3.8-27B': 'Qwen3.8-27B', 'Nemotron-3.5-Super-VL': 'Nemotron 3.5 Super VL', 'gpt-6-luna': 'GPT-6 Luna',
-          'gpt-6.3-astra': 'GPT-6.3 Astra', 'default': 'not stated'}
+          'gpt-6.3-astra': 'GPT-6.3 Astra', 'Qwen3.5-9B': 'Qwen3.5 9B', 'default': 'not stated'}
 
 
 def model(name): return MODELS[name.split('/')[-1].split(':')[-1]]
@@ -44,6 +44,7 @@ rows = list(csv.DictReader(open(HERE / 'results/runs.csv')))
 pick = lambda where, kind, challenge='job-application': [r for r in rows if r['where'] == where and r['kind'] == kind and r['challenge'] == challenge]
 linux, mac = groups(pick('linux', 'official')), groups(pick('mac', 'official'))
 jump = groups(pick('linux', 'official', 'jump-desk'))
+small = groups(pick('linux', 'small', 'jump-desk'))   # a model that fits on a laptop, see cloud/RULES-4.md
 passed = {(r['agent'], model(r['model'])) for r in rows if r['where'] == 'linux' and r['challenge'] == 'job-application' and r['fields_right'] == r['fields']}
 best, tries = defaultdict(float), Counter()
 for r in pick('linux', 'practice'):
@@ -74,6 +75,7 @@ def fill(path, name, text):
 md = HERE / 'LINUX-RESULTS.md'
 fill(md, 'table', table(linux)); fill(md, 'practice', practice); fill(md, 'mac', table(mac)); fill(md, 'jump', table(jump))
 fill(HERE / 'README.md', 'table', table(linux)); fill(HERE / 'README.md', 'jump', table(jump))
+fill(HERE / 'README.md', 'mac', table(mac)); fill(HERE / 'README.md', 'small', table(small))
 page = HERE / 'docs/index.html'
 if page.exists():
     s = page.read_text(); a = s.index('/*DATA*/') + 8; b = s.index('/*END*/')
