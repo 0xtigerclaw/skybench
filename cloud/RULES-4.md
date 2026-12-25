@@ -10,3 +10,9 @@ Written before these runs. Anything not said here is the same as in [RULES-2.md]
 - **Every run has its own graphics card**, so more than two may go at once.
 - A run is repeated only if the machine broke. All tries are listed.
 - **The times are not laptop times.** This card is faster than a laptop. Whether a laptop is fast enough is a separate test.
+
+## Restarted on 25 December 2026
+
+Three runs stopped partway when our Modal account reached its own $5 usage limit: Kalino on seeds 201 and 205, and TuriX's practice form. None had saved a form or a score. They start again from the beginning on the same kind of card. Kalino had already finished seeds 202, 203 and 204, and those stand.
+
+If no L4 card can be had, all ten forms are run again on an Nvidia A10, so the times can be compared.
