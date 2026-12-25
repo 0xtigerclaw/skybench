@@ -80,3 +80,4 @@ page = HERE / 'docs/index.html'
 if page.exists():
     s = page.read_text(); a = s.index('/*DATA*/') + 8; b = s.index('/*END*/')
     page.write_text(s[:a] + json.dumps({'linux': linux, 'jump': jump, 'mac': mac}) + s[b:])
+import runpy; runpy.run_path(str(HERE / 'cloud/readme_page.py'))   # README.md as a web page
