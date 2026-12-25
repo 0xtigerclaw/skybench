@@ -24,7 +24,7 @@ Sorted by forms fully right, then by time. **Do not read the order as a ranking:
 
 ## What went wrong when models missed
 
-In 30 open-model runs, 12 forms were fully right, 12 were saved with mistakes, and 6 were never saved. The 12 with mistakes had 51 wrong fields: **31 held a wrong answer and 20 were left blank.** One form alone, the first below, made 13 of those 31. Some of the answers are nowhere on the CV:
+In 30 open-model runs, 12 forms were fully right, 12 were saved with mistakes, and 6 were never saved. The 12 with mistakes had 51 wrong fields: **31 held a wrong answer and 20 were left blank.** One form alone, the first below, made 12 of those 31. Some of the answers are nowhere on the CV:
 
 - GLM 5.4 in OpenSky filled in a whole different person on seed 104: "Priya Raman" from Ballarat, where the CV says Maya Blake from Toronto. 2 of 15 fields were right, and it saved the form.
 - DeepSeek in Kalino entered the referral code "FERN-4821" on seed 101. The CV has no referral code, and the task says to leave such questions blank.
