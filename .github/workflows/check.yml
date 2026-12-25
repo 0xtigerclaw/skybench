@@ -13,6 +13,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover tests
-      - run: find results/community results/reproduced -name '*.json' -exec python skybench.py check {} +
+      - run: find results/community results/reproduced results/linux results/mac -name '*.json' -exec python skybench.py check {} +
+      - name: The Linux tables are up to date
+        run: python cloud/publish.py && git diff --exit-code LINUX-RESULTS.md README.md docs
       - name: RESULTS.md is up to date
         run: python skybench.py table && git diff --exit-code RESULTS.md

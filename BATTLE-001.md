@@ -1,6 +1,6 @@
 # Battle 001: Can an open-source agent keep up with Skydive?
 
-**Status: official runs started on 2026-12-22.** Rule changes made after the first run are listed at the end.
+**Status: this is the full log, kept while we worked. The results are in [LINUX-RESULTS.md](LINUX-RESULTS.md).** Official Mac runs started on 2026-12-22 and Linux runs on 2026-12-25. The plan below is the first one. Every change made after it is listed at the end.
 
 Skydive against five of the most-starred open-source projects in SkyIndex that run on a Mac and support local models. List taken on 2026-12-22. Dive Makeup has more stars than localdive but SkyIndex lists it as a tutor, so localdive takes that place.
 
@@ -116,12 +116,20 @@ Three runs is a quick match, not a ranking. A gap of one pass can easily be luck
 - **Nebius sometimes answers "System is overloaded".** Agents try again, which costs time. Failed calls are counted for each run.
 - **Open models in Kalino, practice, seed 1, final setup.** DeepSeek V4.1 Flash 100 (57.1 s, $0.04), GLM 5.3 Flash 46.7 (14/15, 75.1 s, $0.01), Inkling 2 Small 46.7 (14/15, 60.8 s, $0.07), Qwen3.8-27B 46.7 (14/15, 125.6 s, $0.32), Muse Spark 40 (12/15, 114.0 s, $0.63), Kimi K3.1 Pro 40 (12/15, 28.3 s, $0.11), GLM 5.4 0 (gave up after 19.8 s, $0.06), Nemotron 3.5 0 (time ran out, $0.21). On the setup before it, with the page's buttons not shared, DeepSeek (31.0 s), GLM 5.3 Flash (223.0 s) and Muse Spark (421.4 s) each got 100. The usual miss is the start date at the bottom of the CV.
 - **Open models in Opensky, first try:** none saved a form. Seven used up the 40 steps, because Opensky does one small action per step. Nemotron gave a click position as a fraction, which sent the mouse to the corner, and Opensky reads that as "stop". The step cap is now 200 for every agent on Linux, so time is the real limit, and these runs are being done again.
+- **Which Opensky.** The plan at the top names saadkamal/opensky. What ran on Linux is a different project with the same name, [Abhishek764/opensky](https://github.com/Abhishek764/opensky). We noticed on 2026-12-25, after the runs. Every Linux note about Opensky is about that one. saadkamal/opensky has not been tested.
+- **Practice again with the 200-step cap, seed 1.** Opensky: GLM 5.4 100 (71.2 s, $0.39), Opus 100 (79.8 s), Kimi 26.7, GLM 5.3 Flash 3.3; Inkling, DeepSeek, Qwen and Muse Spark ran out of time, two of them (DeepSeek and Qwen) after using all 200 steps. TuriX: Opus 100 (136.3 s), Inkling 100 (250.3 s, $0.09), Muse Spark 46.7, Qwen 36.7, GLM 5.4 30; DeepSeek and GLM 5.3 Flash ran out of time. Nemotron was left out after failing in all three agents.
+- **Busy model service.** GLM 5.3 Flash and Kimi each lost an Opensky practice run because Nebius said it was overloaded and Opensky gave up. The relay now waits and asks again for up to 90 seconds, for every agent. Those two were run again, and so was Kimi in TuriX, where 36 calls had failed. Kimi then got 100 (342.0 s, $1.09).
+- **Official Linux runs, 25 December, seeds 101 to 105.** Rules saved in commit 01cf393, before the first run. Results are in LINUX-RESULTS.md. Every score was worked out again from the saved answers.
+- **Mistake: Opus ran four at a time.** The rules say two. A second batch was started at two before we saw that the first was still running. The second was stopped after seconds, with no score. No Opus call failed or waited.
+- **Runs on Nebius stopped.** Its agreement (section 4.1.10) says the service may not be used for "competitive analysis or benchmarking". We found this during the last runs and stopped them before seeing their scores. Not finished: Kalino with Muse Spark and TuriX with Inkling 2 Small, seeds 103 to 105. Not started: TuriX with Kimi, which had passed practice.
+- **Muse Spark in Kalino.** Its clicks landed beside the Application button. Kalino asks for pixels, and Muse Spark hit 3 of 8 that way in the click test. It then tried the developer tools and the page source, which are switched off, and kept reloading the page.
 - OpenClaw's local gateway was looked at and not used. It runs each request through its own assistant, with its own instructions and tools, so it would not be a clean test of Freefall.
 - This is more than the two practice runs allowed. The extra runs were needed to find the setup fault. One last practice run follows a restart, with only Claude and Safari open. After it, nothing changes.
 - Freefall's safety questions are off in test runs from 2026-12-23 on. Before that, unanswered questions counted as a no.
 
 ## Before publishing
 
-- [ ] Check that OpenAI's terms allow publishing this comparison.
-- [ ] Watch every recording for private information.
+- [x] Read OpenAI's terms, 2026-12-25. Its usage policies allow model evaluation and benchmarking, and nothing we found bars publishing scores. Its logo may not be used, and nothing may suggest that it endorses this. This is our reading, not legal advice.
+- [ ] Settle the Nebius clause above.
+- [x] No recordings were made, so there are none to check.
 - [ ] Let each project's maintainers see their result and correct the setup.

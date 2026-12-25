@@ -6,6 +6,23 @@ SkyBench gives every agent the same small office job in your browser, checks the
 
 It is a companion to [SkyIndex](https://0xtigerclaw.github.io/skydive-alternatives/), the directory of Skydive alternatives.
 
+## First results
+
+Five forms each, on fresh Linux computers. Details, limits and the Mac runs with OpenAI Skydive are in [LINUX-RESULTS.md](LINUX-RESULTS.md).
+
+<!-- table -->
+| Agent | Model | Forms fully right | Fields right | Time | Cost |
+|---|---|---|---|---|---|
+| Kalino 0.2.1 | Claude Opus 5.6 | 5 of 5 | 75/75 | 47 s | $0.37 |
+| OpenSky (Abhishek764) 75002a0 | Claude Opus 5.6 | 5 of 5 | 75/75 | 55 s | $0.57 |
+| TuriX 9c54883 | Claude Opus 5.6 | 5 of 5 | 75/75 | 137 s | $0.81 |
+| Kalino 0.2.1 | DeepSeek V4.1 Flash | 4 of 5 | 71/75 | 44 s | $0.02 |
+| OpenSky (Abhishek764) 75002a0 | GLM 5.4 | 3 of 5 | 55/75 | 157 s | $0.63 |
+| Kalino 0.2.1 | GLM 5.3 Flash | 2 of 5 | 64/75 | 95 s | $0.01 |
+<!-- /table -->
+
+OpenSky here is the project by [Abhishek764](https://github.com/Abhishek764/opensky), not the more popular one by saadkamal. This is not a ranking. Five runs cannot separate 5 of 5 from 4 of 5.
+
 ## The main challenge: The Job Application
 
 The agent reads a made-up CV, fills in a job application with 15 fields, and presses **Save draft**. Nothing is ever sent. Every seed makes a new person, so agents cannot memorize the answers.
@@ -30,7 +47,7 @@ This works with any agent that takes a typed task, with no code to write.
 
 ### Agents with a setup file
 
-SkyBench can start these for you with `--setup`. The commands come from each project's docs and **have not been tried yet**.
+SkyBench can start these for you with `--setup`. The commands come from each project's docs. We have not tested these setup files. The agents in our results ran from `agents/freefall.sh`, `agents/turix.sh` and `cloud/`.
 
 | Agent | `--agent` | Starts by command |
 |---|---|---|
@@ -62,6 +79,16 @@ If you pay per use, add the cost after the run. Use the agent's own total, or it
 python3 skybench.py cost results/local/FILE.json --tokens-in 42000 --tokens-out 1800 --price-in 1.00 --price-out 5.00
 ```
 
+## Run it on Modal
+
+This is how we made the Linux results. You need a [Modal](https://modal.com) account and your own model keys, saved there as a secret named `skybench`. Check that your model provider allows benchmarking.
+
+```bash
+modal run cloud/app.py::battle --agents kalino --models claude-opus-5-6 --seeds 1
+```
+
+It starts nothing if the batch could take your Modal use past $25 this month. It does not limit what the models cost. The rules are in [cloud/RULES.md](cloud/RULES.md).
+
 ## How it is scored
 
 Every rule is borrowed from an established benchmark, including OSWorld. See [SCORING.md](SCORING.md).
@@ -70,7 +97,7 @@ SkyBench does not measure privacy or energy. `--where` and `--billing` are what 
 
 ## Share your result
 
-Good runs and failures are both useful. See [CONTRIBUTING.md](CONTRIBUTING.md). Results are in [RESULTS.md](RESULTS.md), and the first planned match-up is in [BATTLE-001.md](BATTLE-001.md).
+Good runs and failures are both useful. See [CONTRIBUTING.md](CONTRIBUTING.md). Results sent in by others go in [RESULTS.md](RESULTS.md). The full log of our first match-up, faults included, is in [BATTLE-001.md](BATTLE-001.md).
 
 For fast, real-time skills such as reacting to speech and moving objects, see [Skydive-Arena](https://github.com/MiG-NJU/MiniSkydive/tree/main/skydive-arena).
 

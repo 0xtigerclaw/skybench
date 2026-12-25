@@ -2,7 +2,7 @@
   modal run cloud/app.py::check                       tests the desktop's mouse and keyboard. No AI, no keys
   modal run cloud/app.py::battle --agents turix,opensky --models a,b --seeds 1
 Results and logs land in results/local/cloud/. The keys come from the Modal secret "skybench"."""
-import io, subprocess, tarfile
+import io, json, subprocess, sys, tarfile
 from datetime import datetime
 from pathlib import Path
 import modal
@@ -93,11 +93,27 @@ def check():
     save(hands.remote(), 'hands')
 
 
+MONTH = 25          # dollars. Modal gives $30 of free use a month, and other projects share it
+RUN = 0.08          # dollars for the longest possible run (1000 seconds), rounded up
+
+
+def within_budget(runs):
+    """Stops before a batch that could take this month's Modal use past MONTH. Modal's figures can lag, so every
+    batch also counts its own runs at the highest price."""
+    out = subprocess.run([sys.executable, '-m', 'modal', 'billing', 'report', '--for', 'this month', '--json'],
+                         capture_output=True, text=True)
+    if out.returncode: sys.exit('Could not read the Modal use this month, so nothing was started.')
+    used = sum(float(v) for row in json.loads(out.stdout) for k, v in row.items() if 'cost' in k.lower())
+    print(f'Modal this month: ${used:.2f} used. This batch adds at most ${runs * RUN:.2f}. Limit ${MONTH}.', flush=True)
+    if used + runs * RUN > MONTH: sys.exit('That could pass the limit, so nothing was started.')
+
+
 @app.local_entrypoint()
 def battle(agents: str, models: str, seeds: str = '1', each: int = 2):
     """Runs every agent with every model on every seed. At most `each` runs of one model go at once, because the
     model service gets overloaded and that would spoil the times."""
     waiting = [(a, m, int(s)) for s in seeds.split(',') for m in models.split(',') for a in agents.split(',')]
+    within_budget(len(waiting))
     going = []
     while waiting or going:
         for job in waiting[:]:
