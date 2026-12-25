@@ -48,7 +48,8 @@ HF = 'https://huggingface.co/{}/resolve/{}/{}'
 MAGE, QWEN = ('ggml-org/Mage-VL-Cowork-GGUF', 'bd54c175044fb33eeb70fbb58242233c61f6a390'), ('unsloth/Qwen3.5-9B-GGUF', '3885219b6810b007914f3a7950a8d1b469d598a5')
 FILES = [(MAGE, 'Mage-VL-Cowork-Q8_0.gguf'), (MAGE, 'mmproj-Mage-VL-Cowork-Q8_0.gguf'), (QWEN, 'Qwen3.5-9B-Q4_K_M.gguf'), (QWEN, 'mmproj-F16.gguf')]
 # The small models, in the versions a laptop would use, with llama.cpp to run them on a graphics card.
-small = (image.dockerfile_commands('COPY --from=ghcr.io/ggml-org/llama.cpp@sha256:c2a5213104868a3620e65d19d7610433783f59bdd08595425d9b7b3f47acf631 /app /llama', 'COPY --from=ghcr.io/ggml-org/llama.cpp@sha256:c2a5213104868a3620e65d19d7610433783f59bdd08595425d9b7b3f47acf631 /usr/local/cuda/lib64 /llama/cuda')
+small = (image.dockerfile_commands('COPY --from=ghcr.io/ggml-org/llama.cpp@sha256:c2a5213104868a3620e65d19d7610433783f59bdd08595425d9b7b3f47acf631 /app /llama', 'COPY --from=ghcr.io/ggml-org/llama.cpp@sha256:c2a5213104868a3620e65d19d7610433783f59bdd08595425d9b7b3f47acf631 /usr/local/cuda/lib64 /llama/cuda',
+    'COPY --from=ghcr.io/ggml-org/llama.cpp@sha256:c2a5213104868a3620e65d19d7610433783f59bdd08595425d9b7b3f47acf631 /usr/lib/x86_64-linux-gnu/libnccl.so.2 /llama/cuda/')
          .run_commands('mkdir -p /models && cd /models && ' + ' && '.join(f'curl -fsSLO {HF.format(*r, f)}' for r, f in FILES)))
 
 
@@ -109,9 +110,14 @@ def probe(script):
     return Path('/tmp/said.txt').read_text()
 
 
+@app.function(timeout=300, image=small, gpu='L4', **SIZE)
+def probe_small(script):
+    return probe.local(script)
+
+
 @app.local_entrypoint()
-def look(script: str):
-    print(probe.remote(Path(script).read_text())[-30000:])
+def look(script: str, small_models: bool = False):
+    print((probe_small if small_models else probe).remote(Path(script).read_text())[-30000:])
 
 
 @app.local_entrypoint()

@@ -16,6 +16,7 @@ if [ -n "$WEIGHTS" ]; then
   LD_LIBRARY_PATH=/llama:/llama/cuda /llama/llama-server -m $WEIGHTS --alias "$MODEL" --jinja -ngl 999 -c 32768 -np 1 --port 8098 >/out/llama.log 2>&1 &
   for i in $(seq 200); do curl -sf http://$LOCAL_MODEL/health >/dev/null && break; sleep 1; done
   curl -sf http://$LOCAL_MODEL/health || { echo 'The model did not start'; tail -30 /out/llama.log; exit 1; }
+  ! grep -q 'no usable GPU' /out/llama.log || { echo 'The graphics card is not in use'; exit 1; }
 fi
 python cloud/relay.py "$MODEL" /out/calls.jsonl 2>/out/relay.log &
 unset ANTHROPIC_API_KEY NEBIUS_API_KEY
