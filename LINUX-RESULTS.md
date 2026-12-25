@@ -160,6 +160,21 @@ OpenAI Skydive, Freefall, TuriX and Kalino were run on a Mac with Safari, on thr
 
 `*` GPT-6 Luna has four runs: seed 4 was tried twice and ended the same way. TuriX with Qwen has one finished run; the others were stopped because the Mac was in use. Skydive's app does not say which model it uses. Skydive and the GPT models ran on a monthly plan, so there is no cost per form. The Mac setup changed along the way: read [BATTLE-001.md](BATTLE-001.md) before using these numbers.
 
+## Can a normal laptop do this for free? First practice
+
+Practice on the Jump Desk (seed 1), not official results. The right jump was G388.
+
+| What | Where it ran | Result |
+|---|---|---|
+| Skyfall 0.3.3 with its own small Gemma model | a MacBook Air (M2, 16 GB), nothing sent out | Nothing saved in two tries |
+| Kalino with Qwen3.5 9B | a rented graphics card, in the 5.7 GB version a laptop would use | Saved in 300 s, 5 of 6 fields right. It picked jump A632 |
+| Kalino with Mage-VL-Cowork 4B | the same card, in the 4.7 GB version | No action taken in two tries, in two reply formats |
+
+- **Skyfall is made for short requests, and ours is long.** In try 1 it clicked the page's title and stopped. In try 2 it did nothing. We then ran it once more with its own log on, and it answered: "I cannot directly access the content of a specific page or read customer messages from a browser window." On the same page, the request "Click Booking" worked at once. We stopped each try by hand once Skyfall had been idle for a while, so the times in the result files mean nothing. We typed the request about a second or more after the clock started.
+- **Mage-VL-Cowork did not fit into Kalino.** Its first reply was garbled. In the second format it asked for a screenshot in its own way, and Kalino took that as the end of the job. This says nothing yet about how good the model is: it was trained with Microsoft's own agent program, which we have not set up.
+- **The rented card is faster than a laptop.** Qwen has not been timed on the Mac yet.
+- Two earlier tries with the small models are void: our setup did not use the graphics card.
+
 ## Limits
 
 - Two small tasks, both in a browser and both ending in a form. They say nothing about other work.

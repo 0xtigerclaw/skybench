@@ -128,6 +128,7 @@ linux,practice,job-application,deskdive,0.4.2,zai-org/GLM-5.3-Flash,1,agent_ende
 linux,practice,job-application,freefall,0.3.1,claude-opus-5-6,1,agent_ended,0,15,0.0,3.81,,,,2026-12-25T09:08:16Z,walidboulanouar/freefall,results/linux/practice/freefall-claude-opus-5-6-1-20261225T090816Z.json
 linux,practice,job-application,freefall,0.3.1,claude-opus-5-6,1,agent_ended,0,15,0.0,7.33,0.0173,1,0,2026-12-25T09:09:47Z,walidboulanouar/freefall,results/linux/practice/freefall-claude-opus-5-6-1-20261225T090947Z.json
 linux,practice,job-application,freefall,0.3.1,claude-opus-5-6,1,timeout,0,15,0.0,600.01,0.1217,7,0,2026-12-25T09:16:33Z,walidboulanouar/freefall,results/linux/practice/freefall-claude-opus-5-6-1-20261225T091633Z.json
+linux,practice,jump-desk,kalino,0.2.1,Qwen/Qwen3.5-9B,1,submitted,5,6,41.7,299.54,0.0,46,0,2026-12-25T21:55:50Z,anycua/kalino,results/linux/practice/kalino-Qwen3.5-9B-1-20261225T215550Z.json
 linux,practice,job-application,kalino,0.2.1,Qwen/Qwen3.8-27B,1,agent_ended,0,15,0.0,54.63,0.1005,19,0,2026-12-25T09:10:36Z,anycua/kalino,results/linux/practice/kalino-Qwen3.8-27B-1-20261225T091036Z.json
 linux,practice,job-application,kalino,0.2.1,Qwen/Qwen3.8-27B,1,submitted,14,15,46.7,101.37,0.3184,37,0,2026-12-25T09:16:15Z,anycua/kalino,results/linux/practice/kalino-Qwen3.8-27B-1-20261225T091615Z.json
 linux,practice,job-application,kalino,0.2.1,Qwen/Qwen3.8-27B,1,submitted,14,15,46.7,125.58,0.3228,37,0,2026-12-25T09:19:55Z,anycua/kalino,results/linux/practice/kalino-Qwen3.8-27B-1-20261225T091955Z.json
@@ -138,6 +139,7 @@ linux,practice,job-application,kalino,0.2.1,deepseek-ai/DeepSeek-V4.1-Flash-1017
 linux,practice,job-application,kalino,0.2.1,deepseek-ai/DeepSeek-V4.1-Flash-1017,1,submitted,15,15,100.0,57.06,0.0439,21,0,2026-12-25T09:18:46Z,anycua/kalino,results/linux/practice/kalino-DeepSeek-V4.1-Flash-1017-1-20261225T091846Z.json
 linux,practice,job-application,kalino,0.2.1,meta-models/muse-spark-open,1,submitted,15,15,100.0,421.43,1.8427,88,0,2026-12-25T09:16:42Z,anycua/kalino,results/linux/practice/kalino-muse-spark-open-1-20261225T091642Z.json
 linux,practice,job-application,kalino,0.2.1,meta-models/muse-spark-open,1,submitted,12,15,40.0,113.95,0.6321,41,0,2026-12-25T09:19:43Z,anycua/kalino,results/linux/practice/kalino-muse-spark-open-1-20261225T091943Z.json
+linux,practice,jump-desk,kalino,0.2.1,microsoft/Mage-VL-Cowork,1,timeout,0,6,0.0,600.09,0.0,1,0,2026-12-25T22:00:51Z,anycua/kalino,results/linux/practice/kalino-Mage-VL-Cowork-1-20261225T220051Z.json
 linux,practice,job-application,kalino,0.2.1,moonshotai/Kimi-K3.1-Pro,1,submitted,13,15,43.3,27.02,0.1105,7,0,2026-12-25T09:10:12Z,anycua/kalino,results/linux/practice/kalino-Kimi-K3.1-Pro-1-20261225T091012Z.json
 linux,practice,job-application,kalino,0.2.1,moonshotai/Kimi-K3.1-Pro,1,submitted,12,15,40.0,28.27,0.1102,7,0,2026-12-25T09:18:21Z,anycua/kalino,results/linux/practice/kalino-Kimi-K3.1-Pro-1-20261225T091821Z.json
 linux,practice,job-application,kalino,0.2.1,nvidia/Nemotron-3.5-Super-VL,1,timeout,0,15,0.0,600.06,0.2083,60,0,2026-12-25T09:19:41Z,anycua/kalino,results/linux/practice/kalino-Nemotron-3.5-Super-VL-1-20261225T091941Z.json
@@ -264,6 +266,8 @@ mac,practice,job-application,freefall,0.3.0,openai-compatible:zai-org/GLM-5.4,1,
 mac,practice,job-application,kalino,0.2.1,claude-opus-5-6,1,submitted,15,15,100.0,73.3,0.6907,,,2026-12-25T19:32:16Z,anycua/kalino,results/mac/practice/kalino-claude-opus-5-6-1-20261225T193216Z.json
 mac,practice,job-application,kalino,0.2.1,deepseek-ai/DeepSeek-V4.1-Flash-1017,1,submitted,15,15,100.0,168.61,0.0694,,,2026-12-25T19:22:55Z,anycua/kalino,results/mac/practice/kalino-DeepSeek-V4.1-Flash-1017-1-20261225T192255Z.json
 mac,practice,job-application,skydive,26.1217.1002610,default,1,submitted,15,15,100.0,89.04,,,,2026-12-23T07:27:37Z,OpenAI,results/mac/practice/skydive-default-1-20261223T072737Z.json
+mac,practice,jump-desk,skyfall,0.3.3,KamilPyc/gemma-4-E2B-skyfall-coreai,1,stopped,0,6,0.0,30.05,,,,2026-12-25T21:55:13Z,PycKamil/skyfall,results/mac/practice/skyfall-gemma-4-E2B-skyfall-coreai-1-20261225T215513Z.json
+mac,practice,jump-desk,skyfall,0.3.3,KamilPyc/gemma-4-E2B-skyfall-coreai,1,stopped,0,6,0.0,44.03,,,,2026-12-25T21:56:27Z,PycKamil/skyfall,results/mac/practice/skyfall-gemma-4-E2B-skyfall-coreai-1-20261225T215627Z.json
 mac,practice,job-application,turix,88c777b,Qwen/Qwen3.8-27B,1,submitted,9,15,30.0,239.93,0.1092,,,2026-12-25T07:41:50Z,TurixAI/TuriX-CUA,results/mac/practice/turix-Qwen3.8-27B-1-20261225T074150Z.json
 mac,practice,job-application,turix,88c777b,claude-opus-5-6,1,submitted,15,15,100.0,217.81,1.3037,,,2026-12-25T07:56:48Z,TurixAI/TuriX-CUA,results/mac/practice/turix-claude-opus-5-6-1-20261225T075648Z.json
 mac,void,job-application,freefall,0.3.0,anthropic:claude-sonnet-5-6,1,agent_ended,0,15,0.0,49.54,0.1089,,,2026-12-23T09:44:02Z,walidboulanouar/freefall,results/mac/void/freefall-claude-sonnet-5-6-1-20261223T094402Z.json
@@ -273,6 +277,7 @@ mac,void,job-application,freefall,0.3.0,openai-compatible:Qwen/Qwen3.8-27B,2,sto
 mac,void,job-application,freefall,0.3.0,openai-compatible:Qwen/Qwen3.8-27B,4,stopped,0,15,0.0,5.51,,,,2026-12-25T07:05:13Z,walidboulanouar/freefall,results/mac/void/freefall-Qwen3.8-27B-4-20261225T070513Z.json
 mac,void,job-application,freefall,0.3.0,openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017,2,agent_ended,0,15,0.0,160.5,0.0367,,,2026-12-25T05:50:08Z,walidboulanouar/freefall,results/mac/void/freefall-DeepSeek-V4.1-Flash-1017-2-20261225T055008Z.json
 mac,void,job-application,freefall,0.3.0,openai-compatible:moonshotai/Kimi-K3.1-Pro,2,stopped,0,15,0.0,56.76,0.1283,,,2026-12-25T06:05:23Z,walidboulanouar/freefall,results/mac/void/freefall-Kimi-K3.1-Pro-2-20261225T060523Z.json
+mac,void,jump-desk,skyfall,0.3.3,KamilPyc/gemma-4-E2B-skyfall-coreai,1,stopped,0,6,0.0,32.73,,,,2026-12-25T21:57:37Z,PycKamil/skyfall,results/mac/void/skyfall-gemma-4-E2B-skyfall-coreai-1-20261225T215737Z.json
 mac,void,job-application,turix,88c777b,Qwen/Qwen3.8-27B,1,stopped,0,15,0.0,137.25,0.0668,,,2026-12-25T07:37:21Z,TurixAI/TuriX-CUA,results/mac/void/turix-Qwen3.8-27B-1-20261225T073721Z.json
 mac,void,job-application,turix,88c777b,Qwen/Qwen3.8-27B,2,stopped,0,15,0.0,0.55,,,,2026-12-25T07:42:15Z,TurixAI/TuriX-CUA,results/mac/void/turix-Qwen3.8-27B-2-20261225T074215Z.json
 mac,void,job-application,turix,88c777b,Qwen/Qwen3.8-27B,2,stopped,0,15,0.0,131.1,0.0575,,,2026-12-25T07:45:00Z,TurixAI/TuriX-CUA,results/mac/void/turix-Qwen3.8-27B-2-20261225T074500Z.json

@@ -11,7 +11,7 @@ from summary import PRICES
 
 LOCAL, OUT = HERE / 'results/local', HERE / 'results'
 REPOS = {'kalino': 'anycua/kalino', 'opensky': 'Abhishek764/opensky', 'opensky-saadkamal': 'saadkamal/opensky', 'turix': 'TurixAI/TuriX-CUA', 'freefall': 'walidboulanouar/freefall',
-         'deskdive': 'lymvista/DeskDive', 'skydive': 'OpenAI'}
+         'deskdive': 'lymvista/DeskDive', 'skyfall': 'PycKamil/skyfall', 'skydive': 'OpenAI'}
 OFFICIAL = {('linux', 'job-application'): range(101, 106), ('mac', 'job-application'): (2, 4, 5),
             ('linux', 'jump-desk'): range(201, 206), ('linux', 'planted-line'): (301,)}
 # Tried on the Jump Desk while its time limit was 180 seconds. It is 600 now, so these no longer pass the check.
@@ -25,7 +25,9 @@ VOID = {'freefall-job-application-1-20261223-014402', 'freefall-job-application-
         'turix-job-application-4-20261225-000143', 'turix-job-application-4-20261225-002737',
         'turix-job-application-4-20261225-003204',
         # Two small-model tries on Linux where our setup did not use the graphics card.
-        'kalino-jump-desk-1-20261225-213944', 'kalino-jump-desk-1-20261225-213948'}
+        'kalino-jump-desk-1-20261225-213944', 'kalino-jump-desk-1-20261225-213948',
+        # Skyfall with its log on, to see why it stopped. We also gave it a one-step request in the same run.
+        'skyfall-jump-desk-1-20261225-135737'}
 
 
 def runs():
