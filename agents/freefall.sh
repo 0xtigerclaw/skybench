@@ -68,6 +68,9 @@ bench() {
   [ -n "${FREEFALL_DISPLAY:-}" ] || echo "Leave the mouse pointer on the screen where Safari opens."
   if [ "$NOW" = --now ]; then set -- "$@" --helped 0; echo "Starting in 5 seconds. Hands off."; sleep 5
   else read -r -p "Press Return to begin, then hands off. "; fi
+  # Safari brings back dead tabs from earlier runs, and one is named like the test page. Models clicked it instead
+  # of the page. Starting Safari on its own first leaves the old tabs out. Only when Safari is not already open.
+  if ! pgrep -x Safari >/dev/null; then open -F -a Safari; sleep 4; fi
   python3 skybench.py run --setup --agent freefall --agent-version 0.3.0 --model "$MODEL" \
     --where cloud --billing "$BILLING" --browser Safari "$@"
 }
