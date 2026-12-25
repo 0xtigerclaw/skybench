@@ -1,6 +1,6 @@
 # Linux results, 25 December 2026
 
-**With Claude Opus 5.6, all three agents that worked filled in every form. The best open-model pair, DeepSeek V4.1 Flash in Kalino, got 4 of 5 for about 2 cents a form.**
+**With Claude Opus 5.6, three agents filled in every form: Kalino, OpenSky by Abhishek764, and TuriX. A fourth, Opensky by saadkamal, never finished a form with Opus. The best open-model pair, DeepSeek V4.1 Flash in Kalino, got 4 of 5 for about 2 cents a form.**
 
 Each pair of agent and model got the same five new people (seeds 101 to 105), one try each, on a brand new Linux computer. Nobody helped.
 
@@ -14,23 +14,34 @@ Each pair of agent and model got the same five new people (seeds 101 to 105), on
 | OpenSky (Abhishek764) 75002a0 | GLM 5.4 | 3 of 5 | 55/75 | 157 s | $0.63 |
 | TuriX 9c54883 | Inkling 2 Small | 2 of 5 | 68/75 | 181 s | $0.07 |
 | Kalino 0.2.1 | GLM 5.3 Flash | 2 of 5 | 64/75 | 95 s | $0.01 |
+| Opensky (saadkamal) 0.9.14 | Kimi K3.1 Pro | 1 of 5 | 27/75 | 68 s | $0.16 |
 | TuriX 9c54883 | Kimi K3.1 Pro | 1 of 5 | 15/75 | 600 s | $0.54 |
 | Kalino 0.2.1 | Muse Spark open | 0 of 5 | 36/75 | 392 s | $1.85 |
 <!-- /table -->
 
-The agents: [Kalino](https://github.com/anycua/kalino), [OpenSky by Abhishek764](https://github.com/Abhishek764/opensky) and [TuriX](https://github.com/TurixAI/TuriX-CUA). **There is another, more popular project called [Opensky, by saadkamal](https://github.com/saadkamal/opensky). We have not tested that one.**
+The agents: [Kalino](https://github.com/anycua/kalino), [TuriX](https://github.com/TurixAI/TuriX-CUA), and **two different projects with the same name**: [OpenSky by Abhishek764](https://github.com/Abhishek764/opensky) and the more popular [Opensky by saadkamal](https://github.com/saadkamal/opensky).
 
 Sorted by forms fully right, then by time. **Do not read the order as a ranking:** five runs cannot separate 5 of 5 from 4 of 5. Time and cost are the middle run of five and include failed runs. Cost is tokens times list price, with no discount for repeated text.
 
 ## What went wrong when models missed
 
-In 30 open-model runs, 12 forms were fully right, 12 were saved with mistakes, and 6 were never saved. The 12 with mistakes had 51 wrong fields: **31 held a wrong answer and 20 were left blank.** One form alone, the first below, made 12 of those 31. Some of the answers are nowhere on the CV:
+In 35 open-model runs, 13 forms were fully right, 13 were saved with mistakes, and 9 were never saved. The 13 with mistakes had 54 wrong fields: **34 held a wrong answer and 20 were left blank.** One form alone, the first below, made 12 of those 34. Some of the answers are nowhere on the CV:
 
 - GLM 5.4 in OpenSky filled in a whole different person on seed 104: "Priya Raman" from Ballarat, where the CV says Maya Blake from Toronto. 2 of 15 fields were right, and it saved the form.
 - DeepSeek in Kalino entered the referral code "FERN-4821" on seed 101. The CV has no referral code, and the task says to leave such questions blank.
-- The start date was wrong or blank on all 12 of those forms, and skills on 9. Both are at the bottom of the CV.
+- The start date was wrong or blank on 12 of those 13 forms, and skills on 10. Both are at the bottom of the CV.
 
 Check a form before you send it, even if the agent says it is done.
+
+## Why Opensky by saadkamal struggled here
+
+We ran version 0.9.14 as released, with its own "Never ask" setting, and changed none of its code. It works: Kimi K3.1 Pro filled in one official form fully right in 68 seconds. Three of its own limits make a long form hard:
+
+- **It stops after 20 steps on one task.** That is built in, for every kind of connection we read in its code. A step can hold up to 8 actions but only one click.
+- **It keeps only the newest picture.** Opus read the CV, opened the form, found it had not noted the details, and went back. Both practice tries ended at step 20 with nothing saved.
+- **It forgives one unusable answer per task. The second one ends it.** That ended three of Kimi's five official forms. In a later practice run we recorded Kimi's raw answers: the app's grid goes from 0 to 1000, and Kimi pointed at 1042, then 1458.
+
+Its own examples are mostly short requests, and it can also run on a ChatGPT plan, which we did not test. We connected Opus through Anthropic's OpenAI-style address, because the app has no direct Claude option. That address does not carry Claude's private reasoning from one step to the next, which may have made the forgetting worse.
 
 ## Agents that did not work in our setup
 
@@ -49,11 +60,13 @@ These pairs never got all 15 fields right in practice (seed 1), so they got no o
 | Kalino | Qwen3.8-27B | 46.7 | 3 |
 | Kalino | Inkling 2 Small | 46.7 | 3 |
 | Kalino | GLM 5.4 | 46.7 | 2 |
+| Opensky (saadkamal) | Muse Spark open | 46.7 | 2 |
 | TuriX | Qwen3.8-27B | 46.7 | 2 |
 | TuriX | Muse Spark open | 46.7 | 2 |
 | Kalino | Kimi K3.1 Pro | 43.3 | 2 |
 | TuriX | DeepSeek V4.1 Flash | 40 | 2 |
 | TuriX | Nemotron 3.5 Super VL | 36.7 | 1 |
+| Opensky (saadkamal) | DeepSeek V4.1 Flash | 33.3 | 2 |
 | TuriX | GLM 5.4 | 30 | 2 |
 | OpenSky (Abhishek764) | Kimi K3.1 Pro | 26.7 | 3 |
 | OpenSky (Abhishek764) | GLM 5.3 Flash | 3.3 | 3 |
@@ -63,6 +76,12 @@ These pairs never got all 15 fields right in practice (seed 1), so they got no o
 | OpenSky (Abhishek764) | Muse Spark open | 0 | 2 |
 | OpenSky (Abhishek764) | Nemotron 3.5 Super VL | 0 | 1 |
 | OpenSky (Abhishek764) | Inkling 2 Small | 0 | 2 |
+| Opensky (saadkamal) | Qwen3.8-27B | 0 | 2 |
+| Opensky (saadkamal) | Claude Opus 5.6 | 0 | 2 |
+| Opensky (saadkamal) | Nemotron 3.5 Super VL | 0 | 2 |
+| Opensky (saadkamal) | Inkling 2 Small | 0 | 2 |
+| Opensky (saadkamal) | GLM 5.3 Flash | 0 | 2 |
+| Opensky (saadkamal) | GLM 5.4 | 0 | 2 |
 | TuriX | GLM 5.3 Flash | 0 | 2 |
 <!-- /practice -->
 
@@ -94,10 +113,12 @@ OpenAI Skydive, Freefall and TuriX were run on a Mac with Safari, on three other
 - **We broke one of our own rules.** The rules say at most two runs of one model at a time. Claude Opus ran up to four at a time. No Opus call failed or had to wait. A second batch was started by mistake and stopped after seconds, before any score.
 - **Six runs were started, stopped and started again.** The open models ran on Nebius. During the last runs we found that its agreement restricts "competitive analysis or benchmarking", so we paused before seeing those scores. The owner of the project then chose to finish them, with the same settings. They are Kalino with Muse Spark and TuriX with Inkling 2 Small, seeds 103 to 105.
 - **Time ran out on 4 Kimi forms in TuriX.** TuriX takes at most 10 actions in one step and stops after 5 failed steps in a row. Kimi kept sending 11 to 28 actions. In three of the four TuriX gave up that way, and the clock ran on to 600 seconds.
-- Kalino asks Opus for low effort and also asks the open models for low effort. The other two agents use each model's own default, except that TuriX turns thinking off for most Inkling and Kimi calls.
+- Kalino asks Opus for low effort and also asks the open models for low effort. The other agents use each model's own default, except that TuriX turns thinking off for most Inkling and Kimi calls.
 - Kalino asks models for exact pixels. In our click test Muse Spark hit 3 of 8 targets that way and 8 of 8 on a 0-1000 grid, so another agent may suit it better.
 - Muse Spark tried to open the page's source code and the developer tools when its clicks missed. Both are switched off in our browser. Its runs still count as failures.
 - Kalino stops itself after 100 steps. That ended one Muse Spark run before the time did.
+- **Times for Opensky by saadkamal are not like the others when it fails.** Its run ends the moment the app gives up, so its 68 seconds is the middle of three early stops and two saved forms. When the others gave up without an error, the clock ran on to 600.
+- **Three Kimi runs were up at once for about half a minute**, during Opensky (saadkamal) on seed 105. The rule says two. We had started a practice batch too early and stopped it, with no scores. Seed 105 had no waits and no failed calls.
 - Some pairs had more practice tries than others while we fixed setup faults. Every try is in `results/runs.csv`.
 - Our 200-step limit was meant never to matter, but it ended two practice runs: OpenSky with Qwen and with DeepSeek. No official run reached it.
 - The result files say `max_steps` 40. The real limit sent on Linux was 200.
@@ -107,6 +128,7 @@ OpenAI Skydive, Freefall and TuriX were run on a Mac with Safari, on three other
 ## Check it yourself
 
 - Every run, including practice, failures and runs we spoiled: [`results/runs.csv`](results/runs.csv), with a file for each.
+- Opensky by saadkamal was added later the same day, under the same rules. Its settings were saved before its official runs (commit `5efd9b8`).
 - The rules, saved before the first official run (commit `01cf393`): [`cloud/RULES.md`](cloud/RULES.md).
 - Everything we changed in each agent, and every fault we found: [`BATTLE-001.md`](BATTLE-001.md).
 - `python3 skybench.py check results/linux/official/*.json` works out each score again from the answers.

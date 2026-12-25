@@ -20,11 +20,12 @@ Five forms each, on fresh Linux computers. Details, limits and the Mac runs with
 | OpenSky (Abhishek764) 75002a0 | GLM 5.4 | 3 of 5 | 55/75 | 157 s | $0.63 |
 | TuriX 9c54883 | Inkling 2 Small | 2 of 5 | 68/75 | 181 s | $0.07 |
 | Kalino 0.2.1 | GLM 5.3 Flash | 2 of 5 | 64/75 | 95 s | $0.01 |
+| Opensky (saadkamal) 0.9.14 | Kimi K3.1 Pro | 1 of 5 | 27/75 | 68 s | $0.16 |
 | TuriX 9c54883 | Kimi K3.1 Pro | 1 of 5 | 15/75 | 600 s | $0.54 |
 | Kalino 0.2.1 | Muse Spark open | 0 of 5 | 36/75 | 392 s | $1.85 |
 <!-- /table -->
 
-OpenSky here is the project by [Abhishek764](https://github.com/Abhishek764/opensky), not the more popular one by saadkamal. This is not a ranking. Five runs cannot separate 5 of 5 from 4 of 5.
+Two projects share a name: OpenSky by [Abhishek764](https://github.com/Abhishek764/opensky) and the more popular Opensky by [saadkamal](https://github.com/saadkamal/opensky). With Opus, the second one ran out of its built-in 20 steps in practice, so it has no official Opus runs. This is not a ranking. Five runs cannot separate 5 of 5 from 4 of 5.
 
 ## The main challenge: The Job Application
 

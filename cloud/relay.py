@@ -3,6 +3,7 @@
   - it refuses any model except the one being tested, so an agent cannot quietly use another
   - it writes every call to calls.jsonl: the tokens, the time, and the model name the service answered with
   - it saves what the agent sent, without the pictures, to conversation.jsonl
+  - it saves the model's whole answers to replies.jsonl, unless they are streamed
   - when the service says it is too busy, it waits and asks again for up to 90 seconds, the same for every agent.
     The run's clock keeps going, and the wait is recorded
 It changes two things in a request: it asks a streamed OpenAI-style reply to report its token count, and for
@@ -108,7 +109,9 @@ class Relay(BaseHTTPRequestHandler):
                         except ValueError: pass
             else:
                 reply = r.read(); self.wfile.write(reply)
-                if r.status == 200: read_usage(row, json.loads(reply))
+                if r.status == 200:
+                    read_usage(row, json.loads(reply))
+                    with LOCK, open(os.path.join(os.path.dirname(OUT), 'replies.jsonl'), 'a') as f: f.write(reply.decode().replace('\n', ' ') + '\n')
                 else: row['error'] = reply[:300].decode(errors='replace')
         except (BrokenPipeError, ConnectionResetError): row['cut_off'] = True
         except (OSError, ValueError, http.client.HTTPException) as e: row['error'] = str(e)[:200]
