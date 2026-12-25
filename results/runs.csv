@@ -167,6 +167,8 @@ mac,official,job-application,turix,88c777b,Qwen/Qwen3.8-27B,2,submitted,7,15,23.
 mac,official,job-application,turix,88c777b,claude-opus-5-6,2,submitted,15,15,100.0,207.08,1.2578,,,2026-12-25T08:00:41Z,TurixAI/TuriX-CUA,results/mac/official/turix-claude-opus-5-6-2-20261225T080041Z.json
 mac,official,job-application,turix,88c777b,claude-opus-5-6,4,submitted,15,15,100.0,198.95,1.3135,,,2026-12-25T08:05:50Z,TurixAI/TuriX-CUA,results/mac/official/turix-claude-opus-5-6-4-20261225T080550Z.json
 mac,official,job-application,turix,88c777b,claude-opus-5-6,5,submitted,15,15,100.0,216.24,1.3899,,,2026-12-25T08:09:52Z,TurixAI/TuriX-CUA,results/mac/official/turix-claude-opus-5-6-5-20261225T080952Z.json
+mac,old,jump-desk,freefall,0.3.0,openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017,1,stopped,0,6,0.0,96.77,0.017,,,2026-12-23T08:50:53Z,walidboulanouar/freefall,results/mac/old/freefall-DeepSeek-V4.1-Flash-1017-1-20261223T085053Z.json
+mac,old,jump-desk,skydive,26.1217.1002610,default,1,submitted,6,6,100.0,11.22,,,,2026-12-23T07:24:51Z,OpenAI,results/mac/old/skydive-default-1-20261223T072451Z.json
 mac,practice,job-application,freefall,0.3.0,anthropic:claude-haiku-5-5,1,stopped,0,15,0.0,138.82,0.0087,,,2026-12-23T09:27:25Z,walidboulanouar/freefall,results/mac/practice/freefall-claude-haiku-5-5-1-20261223T092725Z.json
 mac,practice,job-application,freefall,0.3.0,anthropic:claude-opus-5-6,1,stopped,0,15,0.0,140.72,0.0581,,,2026-12-23T09:32:58Z,walidboulanouar/freefall,results/mac/practice/freefall-claude-opus-5-6-1-20261223T093258Z.json
 mac,practice,job-application,freefall,0.3.0,anthropic:claude-opus-5-6,1,submitted,12,15,40.0,35.35,0.2019,,,2026-12-23T09:34:55Z,walidboulanouar/freefall,results/mac/practice/freefall-claude-opus-5-6-1-20261223T093455Z.json
@@ -181,7 +183,6 @@ mac,practice,job-application,freefall,0.3.0,openai-compatible:zai-org/GLM-5.4,1,
 mac,practice,job-application,freefall,0.3.0,openai-compatible:zai-org/GLM-5.4,1,agent_ended,0,15,0.0,40.25,0.1071,,,2026-12-23T09:04:39Z,walidboulanouar/freefall,results/mac/practice/freefall-GLM-5.4-1-20261223T090439Z.json
 mac,practice,job-application,freefall,0.3.0,openai-compatible:zai-org/GLM-5.4,1,stopped,0,15,0.0,157.08,0.1442,,,2026-12-23T09:08:27Z,walidboulanouar/freefall,results/mac/practice/freefall-GLM-5.4-1-20261223T090827Z.json
 mac,practice,job-application,freefall,0.3.0,openai-compatible:zai-org/GLM-5.4,1,agent_ended,0,15,0.0,135.3,0.2707,,,2026-12-25T05:42:20Z,walidboulanouar/freefall,results/mac/practice/freefall-GLM-5.4-1-20261225T054220Z.json
-mac,practice,jump-desk,skydive,26.1217.1002610,default,1,submitted,6,6,100.0,11.22,,,,2026-12-23T07:24:51Z,OpenAI,results/mac/practice/skydive-default-1-20261223T072451Z.json
 mac,practice,job-application,skydive,26.1217.1002610,default,1,submitted,15,15,100.0,89.04,,,,2026-12-23T07:27:37Z,OpenAI,results/mac/practice/skydive-default-1-20261223T072737Z.json
 mac,practice,job-application,turix,88c777b,Qwen/Qwen3.8-27B,1,submitted,9,15,30.0,239.93,0.1092,,,2026-12-25T07:41:50Z,TurixAI/TuriX-CUA,results/mac/practice/turix-Qwen3.8-27B-1-20261225T074150Z.json
 mac,practice,job-application,turix,88c777b,claude-opus-5-6,1,submitted,15,15,100.0,217.81,1.3037,,,2026-12-25T07:56:48Z,TurixAI/TuriX-CUA,results/mac/practice/turix-claude-opus-5-6-1-20261225T075648Z.json
@@ -190,7 +191,6 @@ mac,void,job-application,freefall,0.3.0,openai-compatible:Qwen/Qwen3.8-27B,1,age
 mac,void,job-application,freefall,0.3.0,openai-compatible:Qwen/Qwen3.8-27B,2,stopped,0,15,0.0,30.9,,,,2026-12-25T07:04:52Z,walidboulanouar/freefall,results/mac/void/freefall-Qwen3.8-27B-2-20261225T070452Z.json
 mac,void,job-application,freefall,0.3.0,openai-compatible:Qwen/Qwen3.8-27B,2,stopped,0,15,0.0,94.63,0.0678,,,2026-12-25T07:09:41Z,walidboulanouar/freefall,results/mac/void/freefall-Qwen3.8-27B-2-20261225T070941Z.json
 mac,void,job-application,freefall,0.3.0,openai-compatible:Qwen/Qwen3.8-27B,4,stopped,0,15,0.0,5.51,,,,2026-12-25T07:05:13Z,walidboulanouar/freefall,results/mac/void/freefall-Qwen3.8-27B-4-20261225T070513Z.json
-mac,void,jump-desk,freefall,0.3.0,openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017,1,stopped,0,6,0.0,96.77,0.017,,,2026-12-23T08:50:53Z,walidboulanouar/freefall,results/mac/void/freefall-DeepSeek-V4.1-Flash-1017-1-20261223T085053Z.json
 mac,void,job-application,freefall,0.3.0,openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017,2,agent_ended,0,15,0.0,160.5,0.0367,,,2026-12-25T05:50:08Z,walidboulanouar/freefall,results/mac/void/freefall-DeepSeek-V4.1-Flash-1017-2-20261225T055008Z.json
 mac,void,job-application,freefall,0.3.0,openai-compatible:moonshotai/Kimi-K3.1-Pro,2,stopped,0,15,0.0,56.76,0.1283,,,2026-12-25T06:05:23Z,walidboulanouar/freefall,results/mac/void/freefall-Kimi-K3.1-Pro-2-20261225T060523Z.json
 mac,void,job-application,turix,88c777b,Qwen/Qwen3.8-27B,1,stopped,0,15,0.0,137.25,0.0668,,,2026-12-25T07:37:21Z,TurixAI/TuriX-CUA,results/mac/void/turix-Qwen3.8-27B-1-20261225T073721Z.json

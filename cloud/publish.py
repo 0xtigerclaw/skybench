@@ -43,7 +43,7 @@ def table(gs):
 rows = list(csv.DictReader(open(HERE / 'results/runs.csv')))
 pick = lambda where, kind: [r for r in rows if r['where'] == where and r['kind'] == kind and r['challenge'] == 'job-application']
 linux, mac = groups(pick('linux', 'official')), groups(pick('mac', 'official'))
-passed = {(r['agent'], model(r['model'])) for r in rows if r['where'] == 'linux' and r['fields_right'] == r['fields']}
+passed = {(r['agent'], model(r['model'])) for r in rows if r['where'] == 'linux' and r['challenge'] == 'job-application' and r['fields_right'] == r['fields']}
 best, tries = defaultdict(float), Counter()
 for r in pick('linux', 'practice'):
     key = r['agent'], model(r['model'])

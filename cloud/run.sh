@@ -1,8 +1,8 @@
 #!/bin/bash
-# One run on the Linux desktop. Usage: run.sh AGENT MODEL SEED
+# One run on the Linux desktop. Usage: run.sh AGENT MODEL SEED [CHALLENGE]
 # Every agent talks to its model through relay.py, so none of them ever holds a real key.
 set -u
-AGENT=$1; MODEL=$2; SEED=$3
+AGENT=$1; MODEL=$2; SEED=$3; CHALLENGE=${4:-job-application}
 cd /bench
 export BROWSER='/bench/cloud/browser.sh %s &' TURIX_SRC=/turix
 python cloud/relay.py "$MODEL" /out/calls.jsonl 2>/out/relay.log &
@@ -17,6 +17,6 @@ esac
 # 200 steps, so that the 600 seconds are the real limit. One agent's step is a single click, another's is twelve
 # actions, so the usual 40 would be unfair to the first.
 python skybench.py run --agent "$AGENT" --agent-version $VERSION --model "$MODEL" --where cloud --billing api \
-  --challenge job-application --seed "$SEED" --helped 0 --out /out \
+  --challenge "$CHALLENGE" --seed "$SEED" --helped 0 --out /out \
   --cmd "/bench/cloud/agents.sh $AGENT {model} 200 {prompt}" 2>&1 | tee /out/terminal.log
 chromium --version > /out/browser.txt

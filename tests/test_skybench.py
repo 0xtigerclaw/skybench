@@ -186,7 +186,7 @@ class Runs(unittest.TestCase):
 
     def test_edited_results_are_caught(self):
         good = self.go(SEED_ONE)
-        good['limit_seconds'] = 180
+        good['limit_seconds'] = 600
         self.assertEqual(sb.problems(good), [])
         for change in ({'seed': 2}, {'passed': False}, {'answer': None}, {'video': 'javascript:x'},
                        {'challenge_sha256': 'x'}, {'seconds': 999}, {'agent': '../x'}, {'machine': None},

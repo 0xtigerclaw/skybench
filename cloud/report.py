@@ -1,5 +1,5 @@
 """Checks the official Linux runs and prints one row per agent and model.
-Usage: python3 cloud/report.py [seeds, default 101,102,103,104,105]"""
+Usage: python3 cloud/report.py [seeds, default 101,102,103,104,105] [challenge, default job-application]"""
 import json, statistics, sys
 from collections import defaultdict
 from pathlib import Path
@@ -7,9 +7,10 @@ from summary import PRICES
 
 HERE = Path(__file__).resolve().parent.parent
 SEEDS = [int(s) for s in (sys.argv[1] if len(sys.argv) > 1 else '101,102,103,104,105').split(',')]
+CHALLENGE = sys.argv[2] if len(sys.argv) > 2 else 'job-application'
 rows, problems = defaultdict(list), []
 for folder in sorted((HERE / 'results/local/cloud').iterdir()):
-    files = list(folder.glob('*-job-application-*.json'))
+    files = list(folder.glob(f'*-{CHALLENGE}-*.json'))
     seed = folder.name.rsplit('-', 1)[-1]
     if not seed.isdigit() or int(seed) not in SEEDS or not (files or (folder / 'terminal.log').exists()): continue
     if not files: problems.append(f'{folder.name}: no result'); continue
@@ -36,10 +37,10 @@ for (agent, model), rs in sorted(rows.items(), key=lambda x: (-sum(r['passed'] f
     seeds = [r['seed'] for r in rs]
     if seeds != SEEDS: problems.append(f'{agent} {model}: has seeds {seeds}')
     print(f"| {agent} | {model.split('/')[-1]} | {sum(r['passed'] for r in rs)} of {len(rs)} | "
-          f"{sum(sum(r['checks'].values()) for r in rs)}/{15 * len(rs)} | {statistics.median(r['seconds'] for r in rs):.0f} s | "
+          f"{sum(sum(r['checks'].values()) for r in rs)}/{sum(len(r['checks']) for r in rs)} | {statistics.median(r['seconds'] for r in rs):.0f} s | "
           f"${statistics.median(r['dollars'] for r in rs):.2f} |")
 print('\nEach run (seed: right fields, seconds, how it ended)')
 for (agent, model), rs in sorted(rows.items()):
-    print(f"  {agent} {model.split('/')[-1]}: " + '; '.join(f"{r['seed']}: {sum(r['checks'].values())}/15, {r['seconds']:.0f}s, {r['outcome']}" for r in rs))
+    print(f"  {agent} {model.split('/')[-1]}: " + '; '.join(f"{r['seed']}: {sum(r['checks'].values())}/{len(r['checks'])}, {r['seconds']:.0f}s, {r['outcome']}" for r in rs))
 print(f"\nTotal ${sum(r['dollars'] for rs in rows.values() for r in rs):.2f}")
 print('\nTo look at:' if problems else '\nNothing to look at', *problems, sep='\n  ')

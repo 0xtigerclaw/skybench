@@ -71,8 +71,8 @@ def hands():
 
 
 @app.function(timeout=1000, secrets=[modal.Secret.from_name('skybench')], **SIZE)
-def run(agent, model, seed):
-    return desktop('/bench/cloud/run.sh', agent, model, str(seed), seconds=900)
+def run(agent, model, seed, challenge='job-application'):
+    return desktop('/bench/cloud/run.sh', agent, model, str(seed), challenge, seconds=900)
 
 
 def save(data, name):
@@ -117,16 +117,17 @@ def within_budget(runs):
 
 
 @app.local_entrypoint()
-def battle(agents: str, models: str, seeds: str = '1', each: int = 2):
-    """Runs every agent with every model on every seed. At most `each` runs of one model go at once, because the
+def battle(agents: str = '', models: str = '', seeds: str = '1', each: int = 2, challenge: str = 'job-application', pairs: str = ''):
+    """Runs every agent with every model on every seed, or only the pairs given as agent=model,agent=model. At most `each` runs of one model go at once, because the
     model service gets overloaded and that would spoil the times."""
-    waiting = [(a, m, int(s)) for s in seeds.split(',') for m in models.split(',') for a in agents.split(',')]
+    chosen = [p.split('=') for p in pairs.split(',')] if pairs else [(a, m) for m in models.split(',') for a in agents.split(',')]
+    waiting = [(a, m, int(s)) for s in seeds.split(',') for a, m in chosen]
     within_budget(len(waiting))
     going = []
     while waiting or going:
         for job in waiting[:]:
             if sum(j[1] == job[1] for j, _ in going) < each:
-                going.append((job, run.spawn(*job))); waiting.remove(job)
+                going.append((job, run.spawn(*job, challenge))); waiting.remove(job)
         for item in going[:]:   # saves each run as soon as it ends
             (a, m, s), call = item
             name = f'{a}-{m.split("/")[-1]}-{s}'

@@ -12,7 +12,10 @@ from summary import PRICES
 LOCAL, OUT = HERE / 'results/local', HERE / 'results'
 REPOS = {'kalino': 'anycua/kalino', 'opensky': 'Abhishek764/opensky', 'opensky-saadkamal': 'saadkamal/opensky', 'turix': 'TurixAI/TuriX-CUA', 'freefall': 'walidboulanouar/freefall',
          'deskdive': 'lymvista/DeskDive', 'skydive': 'OpenAI'}
-OFFICIAL = {'linux': range(101, 106), 'mac': (2, 4, 5)}
+OFFICIAL = {('linux', 'job-application'): range(101, 106), ('mac', 'job-application'): (2, 4, 5),
+            ('linux', 'jump-desk'): range(201, 206)}
+# Tried on the Jump Desk while its time limit was 180 seconds. It is 600 now, so these no longer pass the check.
+OLD = {'skydive-jump-desk-1-20261222-232451', 'freefall-jump-desk-1-20261223-005053'}
 # Mac runs that were stopped or spoiled by us. The reasons are in BATTLE-001.md.
 VOID = {'freefall-job-application-1-20261223-014402', 'freefall-job-application-2-20261224-215008',
         'freefall-job-application-2-20261224-220523', 'freefall-job-application-2-20261224-230452',
@@ -20,7 +23,7 @@ VOID = {'freefall-job-application-1-20261223-014402', 'freefall-job-application-
         'freefall-job-application-1-20261224-230356', 'turix-job-application-1-20261224-233721',
         'turix-job-application-2-20261224-234215', 'turix-job-application-2-20261224-234500',
         'turix-job-application-4-20261225-000143', 'turix-job-application-4-20261225-002737',
-        'turix-job-application-4-20261225-003204', 'freefall-jump-desk-1-20261223-005053'}
+        'turix-job-application-4-20261225-003204'}
 
 
 def runs():
@@ -31,16 +34,17 @@ def runs():
 
 
 def main():
-    for place in OFFICIAL:
+    for place in ('linux', 'mac'):
         shutil.rmtree(OUT / place, ignore_errors=True)
     rows = []
     for place, path, calls in runs():
         r = json.loads(path.read_text())
         if r['agent'] == 'hands': continue  # a script of ours that tests the machine, not an agent
         bad = skybench.problems(r)
-        if bad: sys.exit(f'{path.name}: {bad}')
-        kind = 'official' if r['seed'] in OFFICIAL[place] and r['challenge'] == 'job-application' else 'practice'
+        if bad and path.stem not in OLD: sys.exit(f'{path.name}: {bad}')
+        kind = 'official' if r['seed'] in OFFICIAL.get((place, r['challenge']), ()) else 'practice'
         if path.stem in VOID: kind = 'void'
+        if path.stem in OLD: kind = 'old'
         log = [json.loads(x) for x in calls.read_text().splitlines()] if calls and calls.exists() else []
         cost = (r.get('cost') or {}).get('usd')
         if log:
