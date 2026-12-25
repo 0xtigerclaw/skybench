@@ -82,7 +82,7 @@ def made_up(run):
     return any(not run['checks'][k] and run['answer'].get(k) and str(run['answer'][k]).lower() not in text for k in typed)
 
 
-def skills():
+def skill_rows():
     pairs = defaultdict(list)
     for r in pick('linux', 'official') + pick('linux', 'official', 'jump-desk'):
         pairs[r['agent'], model(r['model'])].append(json.loads((HERE / r['file']).read_text()))
@@ -91,12 +91,17 @@ def skills():
         saved = [r for r in runs if r['answer'] is not None]
         def right(fields):
             marks = [r['checks'][f] for r in saved for f in fields if f in r['checks']]
-            return f'{sum(marks)}/{len(marks)}'
+            return [sum(marks), len(marks)]
         full = sum(all(r['checks'].values()) for r in saved)
-        lines.append((-full, -len(saved), f"| {AGENTS[agent]} | {name} | {len(saved)}/{len(runs)} | {right(COPY)} | {right(END)} | {right(['degree', 'school'])} | "
-                      f"{right(['years_full_time'])} | {right(['jump'])} | {right(['referral_code'])} | {sum(map(made_up, saved))} |"))
+        lines.append((-full, -len(saved), AGENTS[agent], {'agent': AGENTS[agent], 'model': name, 'made_up': sum(map(made_up, saved)), 'skills': [
+            [len(saved), len(runs)], right(COPY), right(END), right(['degree', 'school']), right(['years_full_time']), right(['jump']), right(['referral_code'])]}))
+    return [row for *_, row in sorted(lines, key=lambda x: x[:3])]
+
+
+def skills():
+    lines = [f"| {r['agent']} | {r['model']} | " + ' | '.join(f'{a}/{b}' for a, b in r['skills']) + f" | {r['made_up']} |" for r in skill_rows()]
     return '\n'.join(['| Agent | Model | Forms saved | Carry facts over | Reach the end of the CV | Pick the higher degree | Work out the years | Find the right jump | Leave the missing answer blank | Forms with text that is not on the page |',
-                      '|---|---|---|---|---|---|---|---|---|---|'] + [l for *_, l in sorted(lines)])
+                      '|---|---|---|---|---|---|---|---|---|---|'] + lines)
 
 
 def fill(path, name, text):
@@ -113,5 +118,5 @@ fill(HERE / 'README.md', 'mac', table(mac)); fill(HERE / 'README.md', 'small', t
 page = HERE / 'docs/index.html'
 if page.exists():
     s = page.read_text(); a = s.index('/*DATA*/') + 8; b = s.index('/*END*/')
-    page.write_text(s[:a] + json.dumps({'linux': linux, 'jump': jump, 'mac': mac}) + s[b:])
+    page.write_text(s[:a] + json.dumps({'linux': linux, 'jump': jump, 'mac': mac, 'small': small, 'skills': skill_rows()}) + s[b:])
 runpy.run_path(str(HERE / 'cloud/readme_page.py'))   # README.md as a web page

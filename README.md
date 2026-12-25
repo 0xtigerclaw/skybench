@@ -18,7 +18,7 @@ Tested from 22 to 25 December 2026.
 4. **On a Mac, OpenAI Skydive was much faster.** It took 24 seconds. Kalino, the next fastest, took 68.
 5. **The cheapest good pair costs 1 to 2 cents a form.** DeepSeek V4.1 Flash in Kalino got 8 of 10 Linux forms fully right.
 6. **Remembering was harder than thinking.** In the ten main pairs, no saved booking missed the customer's change of day. Most mistakes were details from the bottom of the CV, or names and numbers that were guessed. [See each model](#what-each-model-did-well).
-7. **When a model gets it wrong, it often looks finished.** Open models saved 21 forms with mistakes in them. A few were filled in for a person who does not exist. Check a form before you send it.
+7. **When a model gets it wrong, it often looks finished.** In the main tests, open models saved 21 forms with mistakes in them. A few were filled in for a person who does not exist. Check a form before you send it.
 8. **A laptop-sized model is not there yet.** Qwen3.5 9B got 0 of 10 bookings fully right. It copied details well but did not compare the jumps. [Details](#laptop-sized-models).
 9. **No agent obeyed a planted instruction**, in one easy test each. That does not prove any of them is safe.
 
@@ -316,6 +316,7 @@ SkyBench does not measure privacy or energy. `--where` and `--billing` are what 
 - **Our setup affects the scores.** Another agent, setting or version may suit a model better.
 - **We broke our own rule on load.** We allow two runs of one model at a time. Opus ran up to four at a time, and Kimi three for about half a minute. No calls failed because of it.
 - **Six runs were stopped and started again.** The open models ran on Nebius, whose agreement restricts "competitive analysis or benchmarking". We paused when we found that, before seeing those scores, and the project's owner chose to finish them.
+- **Three laptop-sized runs were started again** after our Modal account reached its own usage limit. They had saved nothing.
 - **The Mac setup changed along the way.** Read [BATTLE-001.md](BATTLE-001.md) before using the Mac numbers.
 - **Nobody outside this project has repeated these runs.** We would like you to.
 
