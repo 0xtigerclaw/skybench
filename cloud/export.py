@@ -17,7 +17,6 @@ OFFICIAL = {('linux', 'job-application'): range(101, 106), ('mac', 'job-applicat
 # Tried on the Jump Desk while its time limit was 180 seconds. It is 600 now, so these no longer pass the check.
 OLD = {'skydive-jump-desk-1-20261222-232451', 'freefall-jump-desk-1-20261223-005053'}
 # Mac runs that were stopped or spoiled by us. The reasons are in BATTLE-001.md.
-L4 = {'kalino-jump-desk-202-20261225-221509', 'kalino-jump-desk-204-20261225-221615', 'kalino-jump-desk-203-20261225-221705'}
 VOID = {'freefall-job-application-1-20261223-014402', 'freefall-job-application-2-20261224-215008',
         'freefall-job-application-2-20261224-220523', 'freefall-job-application-2-20261224-230452',
         'freefall-job-application-2-20261224-230941', 'freefall-job-application-4-20261224-230513',
@@ -51,7 +50,6 @@ def main():
         if bad and not old: sys.exit(f'{path.name}: {bad}')
         kind = 'official' if r['seed'] in OFFICIAL.get((place, r['challenge']), ()) else 'practice'
         if r['model'] == 'Qwen/Qwen3.5-9B' and kind == 'official': kind = 'small'   # its own table, see cloud/RULES-4.md
-        if path.stem in L4: kind = 'old'   # run again on an A10, see cloud/RULES-4.md
         if path.stem in VOID: kind = 'void'
         if old: kind = 'old'
         log = [json.loads(x) for x in calls.read_text().splitlines()] if calls and calls.exists() else []
