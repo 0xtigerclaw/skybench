@@ -60,11 +60,13 @@ def clean(value):
     return ' '.join(str(value).split()).casefold()
 
 
-def grade(expected, answer):
-    """One true/false check per expected field. Spacing and case do not matter."""
+def grade(expected, answer, sentences=()):
+    """One true/false check per expected field. Spacing and case do not matter.
+    In the fields named in sentences, neither does a full stop at the end."""
     if not isinstance(answer, dict):
         return {k: False for k in expected}  # nothing was saved, so nothing is right
-    return {k: clean(answer.get(k, '')) == clean(v) for k, v in expected.items()}
+    given = {k: clean(answer.get(k, '')) for k in expected}
+    return {k: (given[k].removesuffix('.') if k in sentences else given[k]) == clean(v) for k, v in expected.items()}
 
 
 # ---------- scoring (see SCORING.md for where each rule comes from) ----------
@@ -352,7 +354,7 @@ def run_once(opts):
     server.shutdown()
     server.server_close()
 
-    checks = grade(expected, run.answer)
+    checks = grade(expected, run.answer, info.get('sentence_fields', ()))
     result = {
         'format': FORMAT,
         'challenge': opts.challenge, 'challenge_sha256': digest, 'seed': seed,
@@ -504,7 +506,7 @@ def problems(r):
         bad.append(f'standard step limit is {info["max_steps"]}')
     if (r.get('answer') is not None) != (r.get('outcome') == 'submitted'):
         bad.append('answer and outcome disagree')
-    checks = grade(make(r['seed'])[1], r.get('answer'))
+    checks = grade(make(r['seed'])[1], r.get('answer'), info.get('sentence_fields', ()))
     if r.get('checks') != checks or r.get('passed') is not all(checks.values()) or r.get('score') != score(checks):
         bad.append('score does not match the recorded answer')
     return bad

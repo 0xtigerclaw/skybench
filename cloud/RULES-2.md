@@ -33,3 +33,7 @@ The same as in Battle 1, in a table of its own. The two tasks are not added up i
 ## What we expect, written down in advance
 
 The form is shorter, but one wrong choice of jump fails it. We do not know who will do well. If the order of the pairs changes a lot, that says Battle 1 was mostly about one form.
+
+## Changed after practice, before the official runs
+
+A full stop at the end of the note to the instructor no longer makes it wrong. In practice Kimi wrote “First time jumper.” for “First time jumper”, which nobody would call a mistake. This holds for the note only, for every pair. The practice runs were graded before this change. The page and the task did not change.

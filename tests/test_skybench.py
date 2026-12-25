@@ -48,6 +48,11 @@ class Challenges(unittest.TestCase):
             self.assertEqual(expected['referral_code'], '')
             self.assertNotIn(expected['email'], data['reference'])
 
+    def test_full_stop_only_forgiven_in_sentences(self):
+        said = {'note': 'Left  knee brace.', 'email': 'a@b.c.'}
+        self.assertEqual(sb.grade({'note': 'left knee brace', 'email': 'a@b.c'}, said, ['note']), {'note': True, 'email': False})
+        self.assertFalse(sb.grade({'note': 'left knee brace'}, said)['note'])
+
     def test_every_challenge_is_complete(self):
         for folder in sb.CHALLENGES.iterdir():
             info, make, page, _ = sb.load(folder.name)

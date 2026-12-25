@@ -41,10 +41,12 @@ def main():
         r = json.loads(path.read_text())
         if r['agent'] == 'hands': continue  # a script of ours that tests the machine, not an agent
         bad = skybench.problems(r)
-        if bad and path.stem not in OLD: sys.exit(f'{path.name}: {bad}')
+        # The first Jump Desk practice ran before a full stop at the end of the note was forgiven. The page was the same.
+        old = path.stem in OLD or (r['challenge'] == 'jump-desk' and r['seed'] == 1 and 'run on a different version of the challenge' in bad)
+        if bad and not old: sys.exit(f'{path.name}: {bad}')
         kind = 'official' if r['seed'] in OFFICIAL.get((place, r['challenge']), ()) else 'practice'
         if path.stem in VOID: kind = 'void'
-        if path.stem in OLD: kind = 'old'
+        if old: kind = 'old'
         log = [json.loads(x) for x in calls.read_text().splitlines()] if calls and calls.exists() else []
         cost = (r.get('cost') or {}).get('usd')
         if log:
