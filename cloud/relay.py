@@ -8,6 +8,7 @@
     The run's clock keeps going, and the wait is recorded
 It changes two things in a request: it asks a streamed OpenAI-style reply to report its token count, and for
 Qwen it drops the oldest pictures past the 16 that Nebius allows.
+A model listed in LOCAL runs on the test machine itself (llama-server, started by run.sh), so nothing is sent out.
 Usage: relay.py MODEL OUTFILE    (keys come from NEBIUS_API_KEY and ANTHROPIC_API_KEY)"""
 import http.client, json, os, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -15,8 +16,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 MODEL, OUT, PORT, LOCK = sys.argv[1], sys.argv[2], 8099, threading.Lock()
 CLAUDE = MODEL.startswith('claude-')
 HOST = 'api.anthropic.com' if CLAUDE else 'api.tokenfactory.nebius.com'
+LOCAL = os.environ.get('LOCAL_MODEL')   # the address of llama-server, when the model runs here
 BUSY, PATIENCE = (429, 503, 529), 90   # answers that mean the service is too busy, and how long to keep trying
-KEY = os.environ['ANTHROPIC_API_KEY' if CLAUDE else 'NEBIUS_API_KEY']
+KEY = 'none' if LOCAL else os.environ['ANTHROPIC_API_KEY' if CLAUDE else 'NEBIUS_API_KEY']
 
 
 def note(**row):
@@ -74,7 +76,7 @@ class Relay(BaseHTTPRequestHandler):
             note(**row, status=403); return self.refuse(403, f'Only {MODEL} is available')
         if body.get('stream') and self.path.endswith('/chat/completions'):
             body['stream_options'] = {**(body.get('stream_options') or {}), 'include_usage': True}
-        if MODEL.startswith('Qwen/'): row['pictures_dropped'] = keep_newest(body.get('messages') or [], 16)
+        if MODEL.startswith('Qwen/') and not LOCAL: row['pictures_dropped'] = keep_newest(body.get('messages') or [], 16)
         row['settings'] = {k: v for k, v in body.items() if k not in ('messages', 'system', 'tools', 'model', 'input') and len(json.dumps(v)) < 400}
         data = json.dumps(body).encode()
         with LOCK, open(os.path.join(os.path.dirname(OUT), 'conversation.jsonl'), 'a') as f:
@@ -87,7 +89,7 @@ class Relay(BaseHTTPRequestHandler):
         began = time.time()
         try:
             while True:
-                c = http.client.HTTPSConnection(HOST, timeout=180)
+                c = http.client.HTTPConnection(LOCAL, timeout=180) if LOCAL else http.client.HTTPSConnection(HOST, timeout=180)
                 c.request('POST', self.path, data, headers); r = c.getresponse()
                 if r.status not in BUSY or time.time() - began > PATIENCE: break
                 r.read(); c.close(); row['busy'] = row.get('busy', 0) + 1

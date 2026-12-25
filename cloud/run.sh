@@ -5,6 +5,18 @@ set -u
 AGENT=$1; MODEL=$2; SEED=$3; CHALLENGE=${4:-job-application}
 cd /bench
 export BROWSER='/bench/cloud/browser.sh %s &' TURIX_SRC=/turix
+# Small models run on this machine, from the same files a laptop would use. The clock starts after they are ready.
+case $MODEL in
+  microsoft/Mage-VL-Cowork*) WEIGHTS='/models/Mage-VL-Cowork-Q8_0.gguf --mmproj /models/mmproj-Mage-VL-Cowork-Q8_0.gguf' ;;
+  Qwen/Qwen3.5-9B) WEIGHTS='/models/Qwen3.5-9B-Q4_K_M.gguf --mmproj /models/mmproj-F16.gguf' ;;
+  *) WEIGHTS= ;;
+esac
+if [ -n "$WEIGHTS" ]; then
+  export LOCAL_MODEL=127.0.0.1:8098
+  LD_LIBRARY_PATH=/llama:/llama/cuda /llama/llama-server -m $WEIGHTS --alias "$MODEL" --jinja -ngl 999 -c 32768 -np 1 --port 8098 >/out/llama.log 2>&1 &
+  for i in $(seq 200); do curl -sf http://$LOCAL_MODEL/health >/dev/null && break; sleep 1; done
+  curl -sf http://$LOCAL_MODEL/health || { echo 'The model did not start'; tail -30 /out/llama.log; exit 1; }
+fi
 python cloud/relay.py "$MODEL" /out/calls.jsonl 2>/out/relay.log &
 unset ANTHROPIC_API_KEY NEBIUS_API_KEY
 for i in $(seq 50); do curl -s -o /dev/null http://127.0.0.1:8099/v1/models && break; sleep 0.1; done

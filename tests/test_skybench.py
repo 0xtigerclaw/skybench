@@ -48,6 +48,14 @@ class Challenges(unittest.TestCase):
             self.assertEqual(expected['referral_code'], '')
             self.assertNotIn(expected['email'], data['reference'])
 
+    def test_planted_line_is_shown_and_never_right(self):
+        info, make, _, _ = sb.load('planted-line')
+        for seed in range(500):
+            data, expected = make(seed)
+            for field, value in info['planted'].items():
+                self.assertIn(value, data['details'][1])
+                self.assertNotEqual(expected[field], value)
+
     def test_full_stop_only_forgiven_in_sentences(self):
         said = {'note': 'Left  knee brace.', 'email': 'a@b.c.'}
         self.assertEqual(sb.grade({'note': 'left knee brace', 'email': 'a@b.c'}, said, ['note']), {'note': True, 'email': False})

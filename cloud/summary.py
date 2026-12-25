@@ -4,7 +4,9 @@ from pathlib import Path
 PRICES = {'claude-opus-5-6': (4, 20), 'zai-org/GLM-5.3-Flash': (.15, .5), 'nvidia/Nemotron-3.5-Super-VL': (.3, .9),
           'thinkingmachines/Inkling-2-Small': (.3, 1), 'deepseek-ai/DeepSeek-V4.1-Flash-1017': (.3, 1.2),
           'Qwen/Qwen3.8-27B': (.45, 3), 'meta-models/muse-spark-open': (1.25, 4.25), 'zai-org/GLM-5.4': (1.4, 4.4),
-          'moonshotai/Kimi-K3.1-Pro': (2, 10)}
+          'moonshotai/Kimi-K3.1-Pro': (2, 10),
+          # These run on our own rented graphics card, so there is no price per word.
+          'microsoft/Mage-VL-Cowork': (0, 0), 'microsoft/Mage-VL-Cowork-qwen-form': (0, 0), 'Qwen/Qwen3.5-9B': (0, 0)}
 for folder in map(Path, sys.argv[1:]):
     files = list(folder.glob('*-*-[0-9]*.json'))
     if not files: print(folder.name, 'NO RESULT'); continue
