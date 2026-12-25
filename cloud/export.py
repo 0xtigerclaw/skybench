@@ -49,6 +49,7 @@ def main():
         old = path.stem in OLD or (r['challenge'] == 'jump-desk' and r['seed'] == 1 and 'run on a different version of the challenge' in bad)
         if bad and not old: sys.exit(f'{path.name}: {bad}')
         kind = 'official' if r['seed'] in OFFICIAL.get((place, r['challenge']), ()) else 'practice'
+        if r['model'] == 'Qwen/Qwen3.5-9B' and kind == 'official': kind = 'small'   # its own table, see cloud/RULES-4.md
         if path.stem in VOID: kind = 'void'
         if old: kind = 'old'
         log = [json.loads(x) for x in calls.read_text().splitlines()] if calls and calls.exists() else []
