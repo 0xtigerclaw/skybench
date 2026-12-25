@@ -35,6 +35,14 @@ image = (
         ' && chmod -R a+rX /agents && rm -rf /tmp/dl',
     )
     .apt_install('libpipewire-0.3-0t64', 'dbus', 'at-spi2-core')
+    # The two Python packages are optional for Opensky. It uses them to read buttons and fields by name.
+    .apt_install('python3-dbus', 'python3-xlib', 'libnss3', 'libgtk-3-0t64', 'libsecret-1-0')
+    .run_commands(
+        'mkdir -p /agents/opensky-saadkamal /tmp/dl && cd /tmp/dl'
+        ' && curl -fsSLO https://github.com/saadkamal/opensky/releases/download/v0.9.14/Opensky-0.9.14-linux-x64.tar.gz'
+        ' && curl -fsSL -o o.sums https://github.com/saadkamal/opensky/releases/download/v0.9.14/SHA256SUMS'
+        ' && sha256sum -c --ignore-missing o.sums && tar xzf Opensky-0.9.14-linux-x64.tar.gz --strip-components=1 -C /agents/opensky-saadkamal'
+        ' && chmod -R a+rX /agents/opensky-saadkamal && rm -rf /tmp/dl')
 )
 if modal.is_local():
     for name in ('skybench.py', 'bench.js'):

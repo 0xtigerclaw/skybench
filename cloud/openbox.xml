@@ -4,5 +4,7 @@
   <focus><focusNew>yes</focusNew></focus>
   <keyboard></keyboard>
   <mouse><context name="Client"><mousebind button="Left" action="Press"><action name="Focus"/><action name="Raise"/></mousebind></context></mouse>
-  <applications><application class="*"><maximized>yes</maximized><decor>no</decor></application></applications>
+  <applications><application class="*"><maximized>yes</maximized><decor>no</decor></application>
+    <!-- Opensky's own small bar must not fill the screen. -->
+    <application title="Opensky"><maximized>no</maximized></application></applications>
 </openbox_config>

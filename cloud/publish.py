@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-AGENTS = {'kalino': 'Kalino', 'opensky': 'OpenSky (Abhishek764)', 'turix': 'TuriX', 'freefall': 'Freefall', 'skydive': 'OpenAI Skydive', 'deskdive': 'DeskDive'}
+AGENTS = {'kalino': 'Kalino', 'opensky': 'OpenSky (Abhishek764)', 'opensky-saadkamal': 'Opensky (saadkamal)', 'turix': 'TuriX', 'freefall': 'Freefall', 'skydive': 'OpenAI Skydive', 'deskdive': 'DeskDive'}
 MODELS = {'claude-opus-5-6': 'Claude Opus 5.6', 'claude-sonnet-5-6': 'Claude Sonnet 5.6', 'claude-haiku-5-5': 'Claude Haiku 5.5',
           'DeepSeek-V4.1-Flash-1017': 'DeepSeek V4.1 Flash', 'GLM-5.4': 'GLM 5.4', 'GLM-5.3-Flash': 'GLM 5.3 Flash',
           'muse-spark-open': 'Muse Spark open', 'Inkling-2-Small': 'Inkling 2 Small', 'Kimi-K3.1-Pro': 'Kimi K3.1 Pro',

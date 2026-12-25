@@ -10,7 +10,7 @@ import skybench
 from summary import PRICES
 
 LOCAL, OUT = HERE / 'results/local', HERE / 'results'
-REPOS = {'kalino': 'anycua/kalino', 'opensky': 'Abhishek764/opensky', 'turix': 'TurixAI/TuriX-CUA', 'freefall': 'walidboulanouar/freefall',
+REPOS = {'kalino': 'anycua/kalino', 'opensky': 'Abhishek764/opensky', 'opensky-saadkamal': 'saadkamal/opensky', 'turix': 'TurixAI/TuriX-CUA', 'freefall': 'walidboulanouar/freefall',
          'deskdive': 'lymvista/DeskDive', 'skydive': 'OpenAI'}
 OFFICIAL = {'linux': range(101, 106), 'mac': (2, 4, 5)}
 # Mac runs that were stopped or spoiled by us. The reasons are in BATTLE-001.md.

@@ -15,6 +15,7 @@ opensky)
   printf '{"provider":"bench","base_url":"%s","model":"%s","max_steps":%s,"coordinates":"%s"}' \
     "$MODEL_URL" "$MODEL" "$STEPS" $SPACE > "$OPENSKY_HOME/config.json"
   OPENSKY_API_KEY=none exec /agents/opensky/bin/opensky run -y "$TASK" ;;
+opensky-saadkamal) exec python cloud/opensky_app.py "$MODEL" "$TASK" ;;
 kalino)
   case $MODEL in
     claude-*) export ANTHROPIC_BASE_URL="${MODEL_URL%/v1}"

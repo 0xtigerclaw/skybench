@@ -11,6 +11,7 @@ for i in $(seq 50); do curl -s -o /dev/null http://127.0.0.1:8099/v1/models && b
 export MODEL_URL=http://127.0.0.1:8099/v1 API_KEY=none
 case $AGENT in
   turix) VERSION=9c54883 ;; opensky) VERSION=75002a0 ;; freefall) VERSION=0.3.1 ;;
+  opensky-saadkamal) VERSION=0.9.14 ;;
   kalino) VERSION=0.2.1 ;; deskdive) VERSION=0.4.2 ;; *) echo "Unknown agent $AGENT"; exit 1 ;;
 esac
 # 200 steps, so that the 600 seconds are the real limit. One agent's step is a single click, another's is twelve
