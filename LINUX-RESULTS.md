@@ -12,22 +12,23 @@ Each pair of agent and model got the same five new people (seeds 101 to 105), on
 | TuriX 9c54883 | Claude Opus 5.6 | 5 of 5 | 75/75 | 137 s | $0.81 |
 | Kalino 0.2.1 | DeepSeek V4.1 Flash | 4 of 5 | 71/75 | 44 s | $0.02 |
 | OpenSky (Abhishek764) 75002a0 | GLM 5.4 | 3 of 5 | 55/75 | 157 s | $0.63 |
+| TuriX 9c54883 | Inkling 2 Small | 2 of 5 | 68/75 | 181 s | $0.07 |
 | Kalino 0.2.1 | GLM 5.3 Flash | 2 of 5 | 64/75 | 95 s | $0.01 |
+| TuriX 9c54883 | Kimi K3.1 Pro | 1 of 5 | 15/75 | 600 s | $0.54 |
+| Kalino 0.2.1 | Muse Spark open | 0 of 5 | 36/75 | 392 s | $1.85 |
 <!-- /table -->
 
 The agents: [Kalino](https://github.com/anycua/kalino), [OpenSky by Abhishek764](https://github.com/Abhishek764/opensky) and [TuriX](https://github.com/TurixAI/TuriX-CUA). **There is another, more popular project called [Opensky, by saadkamal](https://github.com/saadkamal/opensky). We have not tested that one.**
 
 Sorted by forms fully right, then by time. **Do not read the order as a ranking:** five runs cannot separate 5 of 5 from 4 of 5. Time and cost are the middle run of five and include failed runs. Cost is tokens times list price, with no discount for repeated text.
 
-Not finished, so not in the table: Kalino with Muse Spark open (2 of 5 run, neither saved a form) and TuriX with Inkling 2 Small (2 of 5 run, 11 and 14 of 15 fields right). TuriX with Kimi K3.1 Pro passed practice and has no official runs yet. We stopped these ourselves; see [Limits](#limits).
-
 ## What went wrong when models missed
 
-In the 15 finished open-model runs, 9 forms were fully right. The other 6 were all saved with mistakes. Those 6 forms had 35 wrong fields: **28 held a wrong answer and only 7 were left blank.** Some of the answers are nowhere on the CV:
+In 30 open-model runs, 12 forms were fully right, 12 were saved with mistakes, and 6 were never saved. The 12 with mistakes had 51 wrong fields: **31 held a wrong answer and 20 were left blank.** One form alone, the first below, made 13 of those 31. Some of the answers are nowhere on the CV:
 
 - GLM 5.4 in OpenSky filled in a whole different person on seed 104: "Priya Raman" from Ballarat, where the CV says Maya Blake from Toronto. 2 of 15 fields were right, and it saved the form.
 - DeepSeek in Kalino entered the referral code "FERN-4821" on seed 101. The CV has no referral code, and the task says to leave such questions blank.
-- Skills and the start date, at the bottom of the CV, were missed most: 6 times each.
+- The start date was wrong or blank on all 12 of those forms, and skills on 9. Both are at the bottom of the CV.
 
 Check a form before you send it, even if the agent says it is done.
 
@@ -91,8 +92,9 @@ OpenAI Skydive, Freefall and TuriX were run on a Mac with Safari, on three other
 - One task: read a CV, fill in a form in a browser. It says nothing about other work.
 - Five runs per pair is a small sample.
 - **We broke one of our own rules.** The rules say at most two runs of one model at a time. Claude Opus ran up to four at a time. No Opus call failed or had to wait. A second batch was started by mistake and stopped after seconds, before any score.
-- **Six runs never finished.** The open models ran on Nebius, whose agreement says the service may not be used for "competitive analysis or benchmarking". We found that while the last runs were going, and stopped before seeing their scores.
-- Kalino asks Opus for low effort and also asks the open models for low effort. The other two agents use each model's own default, except that TuriX turns thinking off for Inkling.
+- **Six runs were started, stopped and started again.** The open models ran on Nebius. During the last runs we found that its agreement restricts "competitive analysis or benchmarking", so we paused before seeing those scores. The owner of the project then chose to finish them, with the same settings. They are Kalino with Muse Spark and TuriX with Inkling 2 Small, seeds 103 to 105.
+- **Time ran out on 4 Kimi forms in TuriX.** TuriX takes at most 10 actions in one step and stops after 5 failed steps in a row. Kimi kept sending 11 to 28 actions. In three of the four TuriX gave up that way, and the clock ran on to 600 seconds.
+- Kalino asks Opus for low effort and also asks the open models for low effort. The other two agents use each model's own default, except that TuriX turns thinking off for most Inkling and Kimi calls.
 - Kalino asks models for exact pixels. In our click test Muse Spark hit 3 of 8 targets that way and 8 of 8 on a 0-1000 grid, so another agent may suit it better.
 - Muse Spark tried to open the page's source code and the developer tools when its clicks missed. Both are switched off in our browser. Its runs still count as failures.
 - Kalino stops itself after 100 steps. That ended one Muse Spark run before the time did.

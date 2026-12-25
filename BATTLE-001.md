@@ -122,6 +122,8 @@ Three runs is a quick match, not a ranking. A gap of one pass can easily be luck
 - **Official Linux runs, 25 December, seeds 101 to 105.** Rules saved in commit 01cf393, before the first run. Results are in LINUX-RESULTS.md. Every score was worked out again from the saved answers.
 - **Mistake: Opus ran four at a time.** The rules say two. A second batch was started at two before we saw that the first was still running. The second was stopped after seconds, with no score. No Opus call failed or waited.
 - **Runs on Nebius stopped.** Its agreement (section 4.1.10) says the service may not be used for "competitive analysis or benchmarking". We found this during the last runs and stopped them before seeing their scores. Not finished: Kalino with Muse Spark and TuriX with Inkling 2 Small, seeds 103 to 105. Not started: TuriX with Kimi, which had passed practice.
+- **The missing Nebius runs were finished, 2026-12-25.** The owner of the project knew about the clause above and decided to go on. Same settings, no code changed that a run uses. Muse Spark and Inkling seeds 103 to 105 are second starts. Kimi in TuriX ran seeds 101 to 105 for the first time.
+- **Kimi in TuriX, 1 of 5.** TuriX's own limit of 10 actions a step refused Kimi's answers, which had 11 to 28. That is how this agent works with this model, not a setup fault, so the runs stand.
 - **Muse Spark in Kalino.** Its clicks landed beside the Application button. Kalino asks for pixels, and Muse Spark hit 3 of 8 that way in the click test. It then tried the developer tools and the page source, which are switched off, and kept reloading the page.
 - OpenClaw's local gateway was looked at and not used. It runs each request through its own assistant, with its own instructions and tools, so it would not be a clean test of Freefall.
 - This is more than the two practice runs allowed. The extra runs were needed to find the setup fault. One last practice run follows a restart, with only Claude and Safari open. After it, nothing changes.
@@ -130,6 +132,6 @@ Three runs is a quick match, not a ranking. A gap of one pass can easily be luck
 ## Before publishing
 
 - [x] Read OpenAI's terms, 2026-12-25. Its usage policies allow model evaluation and benchmarking, and nothing we found bars publishing scores. Its logo may not be used, and nothing may suggest that it endorses this. This is our reading, not legal advice.
-- [ ] Settle the Nebius clause above.
+- [ ] Nebius clause above: the owner decides whether to publish without a written OK.
 - [x] No recordings were made, so there are none to check.
 - [ ] Let each project's maintainers see their result and correct the setup.

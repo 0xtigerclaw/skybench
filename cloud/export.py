@@ -21,7 +21,6 @@ VOID = {'freefall-job-application-1-20261223-014402', 'freefall-job-application-
         'turix-job-application-2-20261224-234215', 'turix-job-application-2-20261224-234500',
         'turix-job-application-4-20261225-000143', 'turix-job-application-4-20261225-002737',
         'turix-job-application-4-20261225-003204', 'freefall-jump-desk-1-20261223-005053'}
-UNFINISHED = {('kalino', 'meta-models/muse-spark-open'), ('turix', 'thinkingmachines/Inkling-2-Small')}
 
 
 def runs():
@@ -42,7 +41,6 @@ def main():
         if bad: sys.exit(f'{path.name}: {bad}')
         kind = 'official' if r['seed'] in OFFICIAL[place] and r['challenge'] == 'job-application' else 'practice'
         if path.stem in VOID: kind = 'void'
-        elif kind == 'official' and place == 'linux' and (r['agent'], r['model']) in UNFINISHED: kind = 'unfinished pair'
         log = [json.loads(x) for x in calls.read_text().splitlines()] if calls and calls.exists() else []
         cost = (r.get('cost') or {}).get('usd')
         if log:

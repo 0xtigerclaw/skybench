@@ -57,6 +57,7 @@ wrong, blank = Counter(), Counter()
 for r in pick('linux', 'official'):
     if 'claude' in r['model']: continue
     run = json.loads((HERE / r['file']).read_text())
+    if run['answer'] is None: continue  # nothing was saved, so there is nothing to compare
     for field, ok in run['checks'].items():
         if not ok: (wrong if run['answer'].get(field) else blank)[field] += 1
 print('wrong value', sum(wrong.values()), wrong.most_common(4), '| left blank', sum(blank.values()), dict(blank))
