@@ -8,11 +8,11 @@
 # Add --now after practice, 2, 4 or 5 to start by itself after 5 seconds, with no Return key.
 # Test runs have Freefall's safety questions off: it can send, delete or pay without asking. Close everything else.
 # Pick the model with BRAIN= in front: opus (the default), haiku (Freefall's own first choice), sonnet,
-# luna, luna-plan and astra-plan (your ChatGPT plan, no key), glm, kimi, deepseek or deepseek-fast. The rest use one key: anthropic, openai or nebius. Save it with agents/save-key.sh NAME
+# luna, luna-plan and astra-plan (your ChatGPT plan, no key), glm, kimi or deepseek. The rest use one key: anthropic, openai or nebius. Save it with agents/save-key.sh NAME
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/freefall-env/bin:/opt/homebrew/bin:$PATH"
-BILLING=api; KEY=nebius; KEYVAR=OPENAI_COMPATIBLE_API_KEY; THINK=""; SPACE=auto
+BILLING=api; KEY=nebius; KEYVAR=OPENAI_COMPATIBLE_API_KEY; THINK=""
 case "${BRAIN:-opus}" in
   # These four keep Freefall's own picture size and the model's own thinking level.
   haiku) MODEL=anthropic:claude-haiku-5-5; EDGE=1280; KEY=anthropic; KEYVAR=ANTHROPIC_API_KEY ;;
@@ -25,12 +25,10 @@ case "${BRAIN:-opus}" in
   glm) MODEL=openai-compatible:zai-org/GLM-5.4; EDGE=1920; THINK=low ;;   # at 2560 it kept clicking left of small buttons
   kimi) MODEL=openai-compatible:moonshotai/Kimi-K3.1-Pro; EDGE=2560; THINK=low ;;
   # Bigger pictures made DeepSeek miss its clicks, so it keeps Freefall's own size.
-  # Freefall's own DeepSeek route asks for clicks on a 0-1000 grid, because in pixels DeepSeek often misses, and
-  # keeps thinking off. Nebius goes through another route that does neither, so set the grid here.
-  # deepseek thinks first. deepseek-fast matches Freefall's own settings.
-  deepseek) MODEL=openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017; EDGE=1280; THINK=high; SPACE=norm1000 ;;
-  deepseek-fast) MODEL=openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017; EDGE=1280; THINK=none; SPACE=norm1000 ;;
-  *) echo "BRAIN must be haiku, sonnet, opus, luna, luna-plan, astra-plan, glm, kimi, deepseek or deepseek-fast"; exit 1 ;;
+  # Freefall's own DeepSeek route uses a 0-1000 grid for clicks. On Nebius the grid landed too high and pixels hit
+  # the target, so this stays on pixels. Bigger pictures made it miss, so it keeps Freefall's own size.
+  deepseek) MODEL=openai-compatible:deepseek-ai/DeepSeek-V4.1-Flash-1017; EDGE=1280; THINK=high ;;
+  *) echo "BRAIN must be haiku, sonnet, opus, luna, luna-plan, astra-plan, glm, kimi or deepseek"; exit 1 ;;
 esac
 # Hide every saved API key and token, so Freefall can only use the model named here.
 while IFS= read -r name; do unset "$name"; done < <(env | grep -oE '^[A-Za-z0-9_]*(API_KEY|TOKEN|SECRET)[A-Za-z0-9_]*' || true)
@@ -42,7 +40,6 @@ export FREEFALL_PROVIDER="$MODEL" FREEFALL_DECIDER=local
 export FREEFALL_OPENAI_COMPATIBLE_BASE_URL=https://api.tokenfactory.nebius.com/v1
 [ -z "$THINK" ] || export FREEFALL_REASONING_EFFORT=$THINK
 export FREEFALL_MAX_TOKENS=4000         # room for that thinking. The default is 600
-export FREEFALL_COORDINATE_SPACE=$SPACE   # how the model writes click positions
 export FREEFALL_MAX_EDGE=$EDGE            # width of the pictures it gets
 # Freefall keeps an old picture until enough of the whole screen changes. On a wide screen a page change in
 # one window did not count, so the model was shown the page from before its own click. Notice small changes too.
