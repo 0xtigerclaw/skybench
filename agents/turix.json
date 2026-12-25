@@ -6,5 +6,5 @@
   "step_limit": "steps. One step can hold up to 5 actions and uses two model calls",
   "notes": "Start it with agents/turix.sh, from the skybench folder. agents/turix.py lists what differs from TuriX's own settings. Command-Shift-2 stops it.",
   "command_ends_with_task": true,
-  "tested": false
+  "tested": true
 }
