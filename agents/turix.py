@@ -3,6 +3,7 @@
   - the model is told about Safari only, not every app installed on this Mac
   - scrolling works when the model leaves out dx or dy. TuriX tells the model both are optional, then refuses the
     scroll without them. The missing values are the ones TuriX's own scroll functions use
+  - Claude models go through turix_claude.py, because TuriX's own Claude route is out of date
   - tokens of every model call are written to usage.jsonl, so the cost can be worked out
 Usage: turix.py --task TEXT --steps N --model NAME --out DIR [--dry PICTURE]
 --dry shows the model a saved picture and prints its actions. It touches nothing.
@@ -37,13 +38,23 @@ class Usage(BaseCallbackHandler):
     def __init__(self, role): self.role = role; self.began = time.time()
     def on_chat_model_start(self, *args, **kw): self.began = time.time()
     def on_llm_end(self, response, **kw):
-        u = getattr(response.generations[0][0].message, 'usage_metadata', None) or {}
+        self.save(getattr(response.generations[0][0].message, 'usage_metadata', None) or {})
+    def save(self, u, began=None):
         with open(out / 'usage.jsonl', 'a') as f:
-            f.write(json.dumps({'role': self.role, 'seconds': round(time.time() - self.began, 1),
+            f.write(json.dumps({'role': self.role, 'seconds': round(time.time() - (began or self.began), 1),
                                 'in': u.get('input_tokens'), 'out': u.get('output_tokens')}) + '\n')
 
+CLAUDE = a.model.startswith('claude-')
+if CLAUDE:
+    sys.path.insert(0, str(Path(__file__).parent))
+    from turix_claude import Claude
+    import src.agent.service as service
+    plain = service.to_structured
+    service.to_structured = lambda llm, schema, output: (
+        llm.with_schema(schema) if isinstance(llm, Claude) else plain(llm, schema, output))
 build = turix.build_llm
 def build_llm(cfg, **kw):
+    if CLAUDE: return Claude(a.model, os.environ['API_KEY'], Usage(cfg['role']).save)
     llm = build(cfg, **kw)
     llm.callbacks = [Usage(cfg['role'])]
     return llm
@@ -71,7 +82,7 @@ if a.dry:
 cfg = json.loads((SRC / 'examples/config.json').read_text())
 for role in ('brain_llm', 'actor_llm', 'planner_llm', 'memory_llm'):
     cfg[role] = {'provider': 'turix', 'model_name': a.model, 'role': role,   # the key comes from API_KEY
-                 'base_url': 'https://api.tokenfactory.nebius.com/v1'}
+                 'base_url': 'https://api.anthropic.com' if CLAUDE else 'https://api.tokenfactory.nebius.com/v1'}
 cfg['logging_level'] = 'INFO'
 cfg['output_dir'] = str(out)
 cfg['agent'].update(task=a.task, max_steps=a.steps)
