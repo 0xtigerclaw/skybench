@@ -6,6 +6,8 @@ A computer-use agent looks at your screen and works the mouse and keyboard for y
 
 It is a companion to [SkyIndex](https://0xtigerclaw.github.io/skydive-alternatives/), the directory of open-source alternatives to OpenAI Skydive.
 
+[**Explore the results**](https://0xtigerclaw.github.io/skybench/) · [Read the full report](https://0xtigerclaw.github.io/skybench/readme.html) · [Download the run data](https://raw.githubusercontent.com/0xtigerclaw/skybench/main/results/runs.csv)
+
 **Contents:** [The task](#the-task-and-why-we-chose-it) · [What we found](#what-we-found) · [Which one to use](#which-one-to-use) · [Inside the task](#inside-the-task) · [Results](#results) · [Each model](#what-each-model-did-well) · [Why Skydive is fast](#why-is-skydive-so-fast) · [Test your own agent](#test-your-own-agent) · [Run it on Modal](#run-it-on-modal) · [Scoring](#how-it-is-scored) · [Limits](#limits) · [Check our work](#check-our-work) · [What is in this folder](#what-is-in-this-folder)
 
 ## The task, and why we chose it
@@ -262,6 +264,15 @@ You need Python 3.9 or newer. Nothing else to install. It works with any agent t
 
 **Be careful first.** These agents can see and click everything on your screen. Use a separate user account on your computer, with nothing private open.
 
+Download [SkyBench](https://github.com/0xtigerclaw/skybench) and open the project folder in a terminal. With Git, you can do this in two steps.
+
+```bash
+git clone https://github.com/0xtigerclaw/skybench.git
+cd skybench
+```
+
+Start a practice run with your agent and model names.
+
 ```bash
 python3 skybench.py run --seed 1 --agent my-agent --agent-version 1.0 --model my-model --where cloud --billing api
 ```
@@ -373,6 +384,8 @@ The full list is in [LINUX-RESULTS.md](LINUX-RESULTS.md#limits).
 ## Check our work
 
 Every run is in [results/runs.csv](results/runs.csv), with a file for each: practice, failures and the runs we spoiled ourselves.
+
+The 12 archived Jump Desk runs in the two `old` folders use earlier rules. GitHub checks them against their original [Linux](https://github.com/0xtigerclaw/skybench/tree/7bca3487ab7cfaa15de63b0083ce07c7fb1eb70b) and [Mac](https://github.com/0xtigerclaw/skybench/tree/9a805a3588a299e9665537acddaa1157a4bf2cab) versions. They do not count toward the official results.
 
 Work out the scores again from the saved answers:
 

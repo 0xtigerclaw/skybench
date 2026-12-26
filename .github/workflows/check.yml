@@ -9,11 +9,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python -m unittest discover tests
-      - run: find results/community results/reproduced results/linux results/mac -name '*.json' -exec python skybench.py check {} +
+      - name: Regrade current challenges
+        run: |
+          find results/community results/reproduced results/linux results/mac -name '*.json' \
+            ! -path 'results/linux/old/*' ! -path 'results/mac/old/*' -exec python skybench.py check {} +
+      - name: Regrade archived Jump Desk runs with their original rules
+        run: |
+          check_archive() {
+            local archive
+            archive=$(mktemp -d)
+            git archive "$1" skybench.py challenges bench.js | tar -x -C "$archive"
+            find "results/$2/old" -name '*.json' -exec python "$archive/skybench.py" check {} +
+          }
+          check_archive 7bca3487ab7cfaa15de63b0083ce07c7fb1eb70b linux
+          check_archive 9a805a3588a299e9665537acddaa1157a4bf2cab mac
       - name: The Linux tables are up to date
         run: python cloud/publish.py && git diff --exit-code LINUX-RESULTS.md README.md docs
       - name: RESULTS.md is up to date

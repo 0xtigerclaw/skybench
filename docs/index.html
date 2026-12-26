@@ -1,6 +1,11 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>SkyBench results</title>
-<meta name="claude:search" content="Results of SkyBench, a small open benchmark of computer-use agents that read a CV and fill in a job application. Shows how many of five forms each agent and model got fully right, with time and cost, plus an earlier Mac table with OpenAI Skydive. Laid out like a newspaper graphic, with each form drawn as a sheet of 15 boxes.">
+<html lang="en"><head><meta charset="utf-8"><title>SkyBench | Computer-use agent benchmark</title>
+<link rel="canonical" href="https://0xtigerclaw.github.io/skybench/">
+<meta property="og:title" content="SkyBench | Which computer-use agents get the whole form right?">
+<meta property="og:description" content="DeepSeek in Kalino got 4 of 5 fictional job applications right at 3¢ per correct form. Compare accuracy, time and model cost across ten Linux setups.">
+<meta property="og:url" content="https://0xtigerclaw.github.io/skybench/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="An open-source agent with DeepSeek got 4 of 5 job applications right, at 3 cents per correct form. Results for ten pairs of computer-use agent and model.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
@@ -11,6 +16,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
 .deep{background:var(--paper)}
+nav{display:flex;align-items:center;gap:clamp(12px,2vw,26px);flex-wrap:wrap;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:clamp(13px,2vw,15px);font-weight:600}
+nav strong{margin-right:auto;font-size:1.25em;font-weight:800}nav a{text-underline-offset:3px}
 h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin-block:0 14px;text-wrap:balance}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin-block:0 12px}
 p,ul{max-width:68ch}.band>p,.band>ul{margin-inline:max(0px,calc((100% - 1160px)/2)) auto}
@@ -33,6 +40,7 @@ h3{font-size:21px;font-weight:800;margin:34px 0 8px}.band>h3{margin-inline:max(0
 @media(max-width:640px){.grid td:first-child,.grid th:first-child{width:8.4em;min-width:8.4em;max-width:8.4em;overflow-wrap:anywhere}.grid td b{font-size:15px}.grid td{white-space:nowrap}.grid td:first-child{white-space:normal}#value{min-width:0}#value th,#value td{padding-right:9px}.row{grid-template-columns:minmax(0,1fr) auto}.forms{grid-column:1/-1;grid-row:2}.big{text-align:end}.form{padding:4px}}
 </style></head><body>
 <header class="band">
+<nav aria-label="Main"><strong>SkyBench</strong><a href="readme.html">Report</a><a href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex</a><a href="https://github.com/0xtigerclaw/skybench">GitHub</a></nav>
 <h1>An open-source agent with an open model got 4 of 5 job applications right, at 3 cents per correct form</h1>
 <p><strong>The task:</strong> read a made-up person’s CV in a browser, fill in a job application for them, and save it, alone, in 10 minutes. The form has 15 boxes. If the CV does not answer a question, the agent must leave it blank. A form counts only if every box is right.</p>
 <p><strong>Why this one:</strong> it is ordinary office work that people would really hand over. It makes an agent remember, choose, work things out and notice what is missing. And a saved form with a mistake looks just like a correct one, so mistakes are easy to miss. Every box has one right answer, so a program can mark it.</p>

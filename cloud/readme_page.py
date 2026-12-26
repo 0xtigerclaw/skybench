@@ -9,7 +9,7 @@ slug = lambda h: re.sub(r'[^\w\- ]', '', h.lower()).replace(' ', '-')
 
 def link(m):
     text, to = m.groups()
-    if not to.startswith(('http', '#')): to = '../' + to
+    if not to.startswith(('http', '#')): to = 'https://github.com/0xtigerclaw/skybench/blob/main/' + to
     return f'<a href="{to}">{text}</a>'
 
 
@@ -40,10 +40,10 @@ def table(rows):
             + ''.join('<tr>' + ''.join(cell(c, h) for c, h in zip(r, head)) + '</tr>' for r in body) + '</tbody></table></div>')
 
 
-out, nav, lines, i = [], ['<a href="index.html"><strong>See the results drawn out</strong></a>'], (HERE / 'README.md').read_text().splitlines(), 0
+out, nav, lines, i = [], ['<a href="index.html"><strong>Explore the results</strong></a>', '<a href="https://github.com/0xtigerclaw/skybench">SkyBench on GitHub</a>'], (HERE / 'README.md').read_text().splitlines(), 0
 while i < len(lines):
     s = lines[i]
-    if not s.strip() or s.startswith(('<!--', '**Contents:**')): i += 1; continue
+    if not s.strip() or s.startswith(('<!--', '**Contents:**', '[**Explore the results**]')): i += 1; continue
     if s.startswith('```'):
         end = lines.index('```', i + 1); out.append(f'<pre tabindex="0"><code>{html.escape(chr(10).join(lines[i + 1:end]))}</code></pre>'); i = end + 1; continue
     if m := re.match(r'(#+) (.*)', s):
@@ -90,7 +90,9 @@ table{font-size:15px}.data{min-width:440px}.data td:first-child,.data th:first-c
 .pips{display:none}.full b{width:auto}th,td{padding-right:12px}}
 @media print{nav,details{display:none}.page{display:block}}'''
 (HERE / 'docs/readme.html').write_text(f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>SkyBench README</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><title>SkyBench | Full report and methodology</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://0xtigerclaw.github.io/skybench/readme.html">
+<meta name="description" content="How SkyBench scores computer-use agents on fictional job applications. Compare results, inspect the runs and test your own agent.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
 <style>{STYLE}</style></head><body><div class="page"><nav aria-label="Contents">{"".join(nav)}</nav><details><summary>Contents</summary>{"".join(nav)}</details><main>
 {chr(10).join(out)}
