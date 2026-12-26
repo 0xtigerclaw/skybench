@@ -47,11 +47,11 @@ select{appearance:none;width:207px;padding:0 32px 0 40px;height:39px}
 .switch button{height:100%;width:79px;border-radius:6px;color:var(--grey);border:1px solid transparent}
 .switch [aria-pressed=true]{background:white;box-shadow:0 1px 3px #18325216;border-color:#d7e0ec;color:var(--ink)}
 .switch button:disabled{opacity:.5;cursor:default}
-.meta,.context,.caption,.limit,#caveat{color:var(--grey);font-size:14px}
+.meta,.context,.caption,.limit{color:var(--grey);font-size:14px}
 .meta{margin:10px 0 17px}
 .meta span{gap:7px;font-size:13px}
 .meta svg{width:15px}
-#caveat{margin:-5px 0 16px}
+#takeaway{margin:0 0 20px;max-width:95ch;font-size:clamp(15px,1.23vw,18px);line-height:1.5;color:#2d415c}
 .frame{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 table{width:100%;border-spacing:0;font-size:15px;font-variant-numeric:tabular-nums;text-align:left}
 th,td{padding:12px 15px;border-bottom:1px solid #e4eaf1}
@@ -95,6 +95,7 @@ details[open] summary svg{transform:rotate(180deg)}
 .section{border-top:1px solid var(--line);margin-top:50px;padding-top:40px}
 .story,.case,.methods{display:grid;gap:6%;grid-template-columns:1fr 1fr;margin-top:30px}
 h3{font-size:clamp(21px,1.8vw,27px);line-height:1.22;letter-spacing:-.022em;text-wrap:balance}
+.section p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .section p{margin:12px 0 16px;color:#44556b;line-height:1.62;max-width:63ch}
 .story{align-items:center}
 .story p{margin-bottom:0}
@@ -160,7 +161,7 @@ h1{font-size:49px}
 .controls{width:100%;justify-content:space-between;gap:8px;font-size:13px}
 .switch button{width:66px}
 select{width:191px;padding:0 19px 0 33px}.picker svg{left:9px;width:16px}.picker svg:last-child{right:7px}
-.meta,.caption,.limit,#caveat,.context{font-size:13px}.meta{margin:13px 0}
+.meta,.caption,.limit,.context{font-size:13px}.meta{margin:13px 0}
 .meta span,.num,#scores th:first-child:not([scope=row]),.time{display:none}
 #scores td,#scores th{padding:11px 5px}#scores tr>:nth-child(2){padding-left:12px}
 #scores thead button{font-size:12px;gap:3px}

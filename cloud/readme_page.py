@@ -79,7 +79,7 @@ footer = index[index.index('<footer>'):]
 <link rel="canonical" href="https://0xtigerclaw.github.io/skybench/readme.html">
 <meta name="description" content="How SkyBench scores computer-use agents on fictional job applications. Compare results, inspect the runs and test your own agent.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
 <link rel="stylesheet" href="report.css">
 </head><body>{masthead}
 <main>

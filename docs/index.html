@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SkyBench · Computer-use agent benchmark</title>
-<meta name="description" content="Compare computer-use agents on fictional job applications and parachute bookings. Explore success rates, timing, model costs and individual runs.">
+<meta name="description" content="SkyBench is an open benchmark for computer-use agents. Compare OpenAI Skydive and its alternatives on accuracy, time and cost per correct application.">
 <link rel="canonical" href="https://0xtigerclaw.github.io/skybench/">
 <meta property="og:title" content="SkyBench · Computer-use agent benchmark">
-<meta property="og:description" content="Which agents get the whole form right? Compare ten agent and model combinations on the same five fictional job applications.">
+<meta property="og:description" content="We gave ten agent and model combinations the same five CVs on Linux. Explore every run and see how OpenAI Skydive performed in a separate Mac test.">
 <meta property="og:url" content="https://0xtigerclaw.github.io/skybench/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://0xtigerclaw.github.io/skybench/skybench-results.png">
@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://0xtigerclaw.github.io/skybench/skybench-results.png">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 <script defer src="data.js"></script>
-<script defer src="board.js?v=2"></script>
+<script defer src="board.js?v=3"></script>
 </head>
 <body>
 <!-- masthead -->
@@ -50,7 +50,7 @@
 <main>
 <section class="hero"><div class="wrap">
 <h1>SkyBench<span>.</span></h1>
-<p>An open benchmark for computer-use agents. Compare accuracy, speed and cost on everyday browser tasks.</p>
+<p>How well can OpenAI Skydive and its alternatives turn a CV into a completed job application?</p>
 <div class="actions">
 <a class="button primary" href="readme.html"><svg><use href="#book"/></svg>Full report</a>
 <a class="button" href="readme.html#test-your-own-agent"><svg><use href="#code"/></svg>Run benchmark</a>
@@ -65,7 +65,7 @@
 <div class="switch" role="group" aria-label="Operating system"><button id="linux" aria-pressed="true">Linux</button><button id="mac" aria-pressed="false">macOS</button></div>
 </div></div>
 <div class="meta"><p id="summary" aria-live="polite">10 setups · 50 runs · 15 fields per form · 10 min limit</p><span><svg><use href="#calendar"/></svg>Dec 22–25, 2026</span></div>
-<p id="caveat" hidden></p>
+<p id="takeaway" aria-live="polite"></p>
 <noscript><a href="readme.html#results">View the static results tables in the report.</a></noscript>
 <div class="frame">
 <table id="scores">
@@ -82,18 +82,18 @@
 </tr></thead>
 <tbody></tbody>
 </table></div>
-<div class="caption"><p>Success requires a saved form with every field correct. Cost per success includes model charges for failed attempts. <a href="readme.html#how-it-is-scored">Scoring rules</a></p></div>
+<div class="caption"><p>A form counts only if the agent saves it with every field correct. Cost per success includes all attempts, including failures. <a href="readme.html#how-it-is-scored">Scoring rules</a></p></div>
 <p class="limit" id="limit"></p>
 </section>
 <section id="findings" class="wrap section">
 <div class="toolbar"><h2>Key findings</h2><span class="context">Job application · Linux</span></div>
-<article class="story"><div><h3>Opus got one more form right at 12× the cost per success</h3>
-<p>In Kalino, DeepSeek V4.1 Flash got four of five applications right. Claude Opus 5.6 got all five. Each correct form cost about $0.03 with DeepSeek and $0.35 with Opus.</p></div>
+<article class="story"><div><h3>What changed when we switched models?</h3>
+<p>We ran Kalino on the same five CVs with two models. DeepSeek V4.1 Flash got four applications right and Claude Opus 5.6 got all five. Median time differed by just three seconds. A correct application cost about 12 times as much with Opus.</p></div>
 <figure id="compare"></figure>
 </article>
 <div class="case">
-<div><div class="kicker">Failure case · Seed 101</div><h3>The CV had no referral code. The agent added one.</h3>
-<p>DeepSeek in Kalino got 11 fields right. It got three details at the end of the CV wrong and added a referral code that appeared nowhere in the document.</p>
+<div><div class="kicker">Inside a run · CV 101</div><h3>Where did FERN-4821 come from?</h3>
+<p>DeepSeek correctly calculated 12 years of full-time work, excluding a year of part-time work. Yet it entered a referral code that appeared nowhere on the CV. Three other errors changed the applicant’s skills, willingness to relocate and start date.</p>
 <a id="evidence" class="textlink" href="https://github.com/0xtigerclaw/skybench/tree/main/results/linux/official">Inspect the run <svg><use href="#arrow"/></svg></a></div>
 <div class="frame"><table class="errors"><caption class="sr">The four incorrect fields in the draft</caption>
 <thead><tr><th>Field</th><th>Expected</th><th>Saved</th></tr></thead>
@@ -102,17 +102,22 @@
 <tr><th>Start date</th><td>18 Mar 2027</td><td>15 Feb 2027</td></tr>
 <tr><th>Referral code</th><td>Leave blank</td><td>FERN-4821</td></tr></tbody>
 </table></div></div>
-<section class="skills"><h3>Field accuracy by skill</h3>
-<p>Only saved drafts are scored here. Each cell shows correct answers out of the fields tested. Darker blue means higher accuracy.</p>
+<section class="skills"><h3>Which fields were hardest?</h3>
+<p>On the 26 applications that open models saved, they calculated work experience correctly 23 times. They missed 30 of the 78 answers at the end of the CV (38%). Those fields cover skills, relocation and availability.</p>
+<p class="context">Each cell shows correct answers out of the fields checked on saved drafts. Darker blue indicates higher accuracy.</p>
 <div class="frame scroll" tabindex="0" role="region" aria-label="Scrollable skill breakdown"><table><thead><tr><th>Agent and model</th><th>Saved</th><th>Copy facts</th><th>End of CV</th><th>Education</th><th>Work years</th><th>Missing code</th></tr></thead><tbody id="skills"></tbody></table></div></section>
 </section>
 <section class="wrap section" id="method">
-<h2>How the benchmark works</h2>
+<h2>How we tested the agents</h2>
 <div class="methods">
-<article><h3>Task</h3><p>Read a fictional CV in one tab and fill 15 fields in another. Leave missing answers blank and save the draft within ten minutes. Nothing goes to an employer.</p><a href="readme.html#inside-the-task">Task design →</a></article>
-<article><h3>Evaluation</h3><p>Each Linux setup sees the same five CVs on fresh machines. A script checks saved answers. A wrong field fails the whole form. Unsaved forms earn zero.</p><a href="readme.html#how-it-is-scored">Evaluation rules →</a></article>
-<article><h3>Limits</h3><p>These small samples cover two tasks. Machine setup, restarts and service load can affect results. A separate test with one planted instruction per setup cannot establish safety.</p><a href="readme.html#limits">Limitations and disclosures →</a></article>
+<article><h3>Task</h3><p>We gave each agent ten minutes to read a fictional CV, switch tabs and save a 15-field application. When the CV omitted an answer, the agent had to leave the field blank. No application went to an employer.</p><a href="readme.html#inside-the-task">Task design →</a></article>
+<article><h3>Evaluation</h3><p>Each Linux run started on a fresh machine. We checked the saved draft against an answer key and recorded the time and model cost. We tested Skydive separately in Safari on a Mac with three different CVs.</p><a href="readme.html#how-it-is-scored">Evaluation rules →</a></article>
+<article><h3>Limits</h3><p>One additional correct form changes a five-run success rate by 20 percentage points. The results describe two short browser tasks. Longer workflows and different hardware may change which setup works best.</p><a href="readme.html#limits">Limitations and disclosures →</a></article>
 </div></section>
+<section class="wrap section">
+<h2>Test another Skydive variant</h2>
+<p>SkyBench is open source. Run your agent on three fictional CVs and <a href="https://github.com/0xtigerclaw/skybench/blob/main/CONTRIBUTING.md">open a pull request</a> with all three results. A timeout or a single wrong field can tell us where to look next.</p>
+</section>
 </main>
 <footer><div class="wrap"><span>SkyBench · Independent computer-use benchmark</span><a href="skybench-results.png">Results graphic</a><a href="https://github.com/0xtigerclaw/skybench/blob/main/CONTRIBUTING.md">Test a variant ↗</a><a href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex ↗</a><a href="https://github.com/0xtigerclaw/skybench">GitHub ↗</a></div></footer>
 </body></html>

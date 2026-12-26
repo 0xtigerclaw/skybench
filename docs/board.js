@@ -70,15 +70,19 @@ function draw(){
   const count=groups.reduce((n,g)=>n+g.n,0);
   $('summary').textContent=groups.length+' setups  ·  '+count+' runs  ·  '+groups[0].of/groups[0].n+' fields per form  ·  10 min limit';
   $('limit').textContent={
-    linux:'Five fictional CVs per setup in Chromium. A one-form difference is too small to establish which setup is more reliable.',
-    mac:'Skydive ran on a subscription. Qwen3.8 had one attempt and GPT-6 Luna had four, including one repeat. Other setups had three.',
+    linux:'Each setup saw the same five fictional CVs in Chromium. Five attempts are too few to establish a reliable ranking.',
+    mac:'“Plan” indicates subscription pricing. Qwen3.8 had one attempt and GPT-6 Luna had four, including one repeat. All other setups had three attempts.',
     jump:'Five bookings per setup. Agents read messages and choose the cheapest qualifying jump, including gear fees.',
     small:'Qwen3.5 9B ran locally on the test machine. No form was fully correct, so cost per success is undefined.'
   }[view];
   if(view==='linux') $('limit').insertAdjacentHTML('beforeend',
     ' <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>');
-  $('caveat').textContent={mac:'Safari on a Mac used different CVs and hardware. Compare times only within this table.',jump:'Linux only. OpenAI Skydive did not attempt the booking task.',small:'Linux only. This local model test used the parachute booking task.'}[view]||'';
-  $('caveat').hidden=view==='linux';
+  $('takeaway').textContent={
+    linux:'Claude Opus 5.6 got all 225 fields right across Kalino, OpenSky and TuriX. In Kalino, DeepSeek V4.1 Flash completed four of five applications correctly at $0.03 per correct form, compared with $0.35 for Opus.',
+    mac:'OpenAI Skydive completed all three applications correctly with a median time of 24 seconds. Kalino and Freefall with Claude Opus 5.6 also got all three right, in 68 and 71 seconds respectively. We used different CVs and hardware on Linux, so compare times within this table.',
+    jump:'TuriX with Kimi K3.1 Pro got all five bookings right after completing just one of five job applications correctly. We ran this task on Linux only. OpenAI Skydive did not participate.',
+    small:'Qwen3.5 9B ran on the same machine as the browser. In Kalino, it saved four bookings and chose the first jump listed each time. In TuriX, it timed out on all five attempts.'
+  }[view];
   $('linux').setAttribute('aria-pressed',view!=='mac');
   $('mac').setAttribute('aria-pressed',view==='mac');
   $('mac').disabled=!['linux','mac'].includes(view);
