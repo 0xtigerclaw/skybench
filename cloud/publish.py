@@ -27,6 +27,7 @@ def groups(rows):
                 'full': sum(r['fields_right'] == r['fields'] for r in rs), 'n': len(rs),
                 'fields': sum(int(r['fields_right']) for r in rs), 'of': sum(int(r['fields']) for r in rs),
                 'seconds': round(statistics.median(float(r['seconds']) for r in rs)),
+                'total': sum(cost) if len(cost) == len(rs) else None,
                 'cost': statistics.median(cost) if len(cost) == len(rs) else None}
     return sorted((line(k, v) for k, v in out.items()), key=lambda g: (-g['full'] / g['n'], -g['fields'] / g['of'], g['seconds']))
 
@@ -44,7 +45,7 @@ rows = list(csv.DictReader(open(HERE / 'results/runs.csv')))
 pick = lambda where, kind, challenge='job-application': [r for r in rows if r['where'] == where and r['kind'] == kind and r['challenge'] == challenge]
 linux, mac = groups(pick('linux', 'official')), groups(pick('mac', 'official'))
 jump = groups(pick('linux', 'official', 'jump-desk'))
-small = groups(pick('linux', 'small', 'jump-desk'))   # a model that fits on a laptop, see cloud/RULES-4.md
+small = groups(pick('linux', 'small', 'jump-desk'))   # a small model on the test machine itself, see cloud/RULES-4.md
 passed = {(r['agent'], model(r['model'])) for r in rows if r['where'] == 'linux' and r['challenge'] == 'job-application' and r['fields_right'] == r['fields']}
 best, tries = defaultdict(float), Counter()
 for r in pick('linux', 'practice'):
@@ -104,6 +105,18 @@ def skills():
                       '|---|---|---|---|---|---|---|---|---|---|'] + lines)
 
 
+def per_correct():
+    """What the model cost over both Linux tasks, failed runs included, for each form it got fully right."""
+    out = [{'agent': g['agent'], 'model': g['model'], 'open': g['open'], 'full': g['full'], 'n': g['n'], 'total': g['total'], 'each': g['total'] / g['full'] if g['full'] else None}
+           for g in groups(pick('linux', 'official') + pick('linux', 'official', 'jump-desk'))]
+    return sorted(out, key=lambda g: g['each'] or 1e9)
+
+
+def value():
+    return '\n'.join(['| Agent | Model | Forms fully right | Cost of all runs | Cost per correct form |', '|---|---|---|---|---|'] + [
+        f"| {g['agent']} | {g['model']} | {g['full']} of {g['n']} | ${g['total']:.2f} | {'none right' if g['each'] is None else '$%.2f' % g['each']} |" for g in per_correct()])
+
+
 def fill(path, name, text):
     s = path.read_text(); start, end = f'<!-- {name} -->', f'<!-- /{name} -->'
     if end not in s: s = s.replace(start, start + '\n' + end)
@@ -112,11 +125,12 @@ def fill(path, name, text):
 
 
 md = HERE / 'LINUX-RESULTS.md'
-fill(md, 'table', table(linux)); fill(md, 'practice', practice); fill(md, 'mac', table(mac)); fill(md, 'jump', table(jump)); fill(md, 'small', table(small))
+fill(md, 'table', table(linux)); fill(md, 'practice', practice); fill(md, 'mac', table(mac)); fill(md, 'jump', table(jump)); fill(md, 'small', table(small)); fill(md, 'value', value())
 fill(HERE / 'README.md', 'table', table(linux)); fill(HERE / 'README.md', 'jump', table(jump))
 fill(HERE / 'README.md', 'mac', table(mac)); fill(HERE / 'README.md', 'small', table(small)); fill(HERE / 'README.md', 'skills', skills())
+fill(HERE / 'README.md', 'value', value())
 page = HERE / 'docs/index.html'
 if page.exists():
     s = page.read_text(); a = s.index('/*DATA*/') + 8; b = s.index('/*END*/')
-    page.write_text(s[:a] + json.dumps({'linux': linux, 'jump': jump, 'mac': mac, 'small': small, 'skills': skill_rows()}) + s[b:])
+    page.write_text(s[:a] + json.dumps({'linux': linux, 'jump': jump, 'mac': mac, 'small': small, 'skills': skill_rows(), 'value': per_correct()}) + s[b:])
 runpy.run_path(str(HERE / 'cloud/readme_page.py'))   # README.md as a web page

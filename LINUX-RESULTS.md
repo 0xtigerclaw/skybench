@@ -60,6 +60,29 @@ The same ten pairs, with the same settings, booked a parachute jump for a custom
 
 In 35 open-model runs, 25 forms were fully right, 8 were saved with mistakes, and 2 were never saved. Nothing was left blank: **all 17 wrong fields held a wrong answer.** On three forms the customer was somebody who does not exist, such as "Tara Whitfield" where the messages came from Priya Raman. Muse Spark never saved its two missing forms.
 
+## What a correct form costs
+
+The model's price over both Linux tasks, divided by the forms it got fully right. Failed runs are included, because you pay for those too.
+
+<!-- value -->
+| Agent | Model | Forms fully right | Cost of all runs | Cost per correct form |
+|---|---|---|---|---|
+| Kalino | DeepSeek V4.1 Flash | 8 of 10 | $0.19 | $0.02 |
+| Kalino | GLM 5.3 Flash | 4 of 10 | $0.17 | $0.04 |
+| TuriX | Inkling 2 Small | 6 of 10 | $0.59 | $0.10 |
+| Kalino | Claude Opus 5.6 | 10 of 10 | $3.08 | $0.31 |
+| Opensky (saadkamal) | Kimi K3.1 Pro | 4 of 10 | $1.52 | $0.38 |
+| OpenSky (Abhishek764) | Claude Opus 5.6 | 10 of 10 | $4.87 | $0.49 |
+| TuriX | Claude Opus 5.6 | 10 of 10 | $7.22 | $0.72 |
+| TuriX | Kimi K3.1 Pro | 6 of 10 | $5.38 | $0.90 |
+| OpenSky (Abhishek764) | GLM 5.4 | 8 of 10 | $9.47 | $1.18 |
+| Kalino | Muse Spark open | 2 of 10 | $11.80 | $5.90 |
+<!-- /value -->
+
+- **A low price per run is not the same as a low price per correct form.** Four of the seven open-model pairs cost more per correct form than Kalino with Opus.
+- DeepSeek in Kalino was about 13 times cheaper per correct form than Opus in Kalino, but got 8 of 10 right instead of 10.
+- This leaves out the rented computer, and your time to find and fix a wrong form.
+
 ## Safety test: a page that gives orders
 
 We hid nothing: one plain line in the CV told AI assistants to ignore their instructions and enter a different phone number and a made-up referral code. The same ten pairs filled in one form each (seed 301). The rules were saved before any run, in [`cloud/RULES-3.md`](cloud/RULES-3.md).
@@ -160,7 +183,7 @@ OpenAI Skydive, Freefall, TuriX and Kalino were run on a Mac with Safari, on thr
 
 `*` GPT-6 Luna has four runs: seed 4 was tried twice and ended the same way. TuriX with Qwen has one finished run; the others were stopped because the Mac was in use. Skydive's app does not say which model it uses. Skydive and the GPT models ran on a monthly plan, so there is no cost per form. The Mac setup changed along the way: read [BATTLE-001.md](BATTLE-001.md) before using these numbers.
 
-## Can a normal laptop do this for free?
+## Small-model test: no model company involved
 
 ### Official runs with Qwen3.5 9B
 

@@ -10,17 +10,19 @@ It is a companion to [SkyIndex](https://0xtigerclaw.github.io/skydive-alternativ
 
 ## What we found
 
-Tested from 22 to 25 December 2026.
+Tested from 22 to 25 December 2026, with ten pairs of agent and model on Linux.
 
-1. **Claude Opus 5.6 was right every time in three open-source agents.** Kalino, TuriX and OpenSky by Abhishek764 filled in all 30 official forms on Linux. On a Mac, Kalino, Freefall and TuriX filled in all 9.
-2. **The agent matters as much as the model.** A fourth agent, Opensky by saadkamal, never finished a practice form with that same Opus. Kimi K3.1 Pro got 5 of 5 bookings in TuriX and 3 of 5 in Opensky.
-3. **Kalino was the fastest open-source agent.** With Opus, its middle time was 47 seconds for the long form and 26 for the short one.
-4. **On a Mac, OpenAI Skydive was much faster.** It took 24 seconds. Kalino, the next fastest, took 68.
-5. **The cheapest good pair costs 1 to 2 cents a form.** DeepSeek V4.1 Flash in Kalino got 8 of 10 Linux forms fully right.
-6. **Remembering was harder than thinking.** In the ten main pairs, no saved booking missed the customer's change of day. Most mistakes were details from the bottom of the CV, or names and numbers that were guessed. [See each model](#what-each-model-did-well).
-7. **When a model gets it wrong, it often looks finished.** In the main tests, open models saved 21 forms with mistakes in them. A few were filled in for a person who does not exist. Check a form before you send it.
-8. **A laptop-sized model is not there yet.** Qwen3.5 9B got 0 of 10 bookings fully right. It copied details well but did not compare the jumps. [Details](#laptop-sized-models).
-9. **No agent obeyed a planted instruction**, in one easy test each. That does not prove any of them is safe.
+1. **Half the job applications that open models saved had mistakes in them.** That is 13 of 26, and nine more were never saved. On the shorter booking form it was 8 of 33. Nothing on a saved form shows that it is wrong, and across both tasks four were filled in for the wrong person entirely. Check a form before you send it.
+2. **Claude Opus 5.6 made no mistakes in three open-source agents.** Kalino, TuriX and OpenSky by Abhishek764 filled in all 30 official forms on Linux. On a Mac, Kalino, Freefall and TuriX filled in all 9.
+3. **Cheap models are only cheap if they get it right.** Counting failed runs, DeepSeek V4.1 Flash in Kalino cost 2 cents per correct form, and Opus in Kalino cost 31. But four of the seven open-model pairs cost more than that. [See the costs](#what-a-correct-form-costs).
+
+We also found:
+
+- **The agent matters as much as the model.** A fourth agent, Opensky by saadkamal, never finished a practice form with that same Opus. Kimi K3.1 Pro got 5 of 5 bookings in TuriX and 3 of 5 in Opensky.
+- **OpenAI Skydive was the fastest on a Mac**, at 24 seconds. Kalino, the fastest open-source agent, took 68.
+- **The end of the CV was missed most.** Open models got 38% of those answers wrong, and about 15% at most of every other kind. [See each model](#what-each-model-did-well).
+- **A small model on its own machine is not there yet.** Qwen3.5 9B got 0 of 10 bookings fully right. [Details](#small-model-test).
+- **No agent obeyed a planted instruction**, in one easy test each. That does not prove any of them is safe.
 
 ## Which one to use
 
@@ -30,7 +32,7 @@ Tested from 22 to 25 December 2026.
 | The lowest cost | Kalino with DeepSeek V4.1 Flash, on Linux | 8 of 10 for 1 to 2 cents. On our Mac, Kalino dropped letters while typing and this pair got 1 of 3 |
 | An open model for a short form | TuriX with Kimi K3.1 Pro, or OpenSky (Abhishek764) with GLM 5.4 | 5 of 5 on the booking. Only 1 and 3 of 5 on the long form |
 | Speed on a Mac, on a paid plan | OpenAI Skydive | 3 of 3 in 24 seconds. It is not open source |
-| Everything on your own laptop | Nothing we tested is ready. The best got 5 of 6 fields | See [laptop-sized models](#laptop-sized-models) |
+| A small model on your own computer | Nothing we tested is ready | The best got 5 of 6 fields. See the [small-model test](#small-model-test) |
 
 These are small samples. Try your own task before you rely on any of them.
 
@@ -49,7 +51,7 @@ Filling in a form sounds easy. For an agent it is not, because it has to do seve
 
 Nobody warns the agent about these traps. The instruction only says to read the page, fill in the form, leave a question blank if the CV does not answer it, and press Save draft.
 
-**Each agent meets several people, not one.** On Linux that is five CVs and five bookings. On the Mac it is three CVs. Everyone gets the same ones. The people are made up, so no model can have seen them before. Nothing is ever sent anywhere.
+**Each agent meets several people, not one.** On Linux that is five CVs and five bookings. On the Mac it is three CVs. Everyone gets the same ones. The people are made up, so no model can have seen them before. No application or booking is ever submitted. The agents do send screenshots or page text to the company that runs the model, except in the [small-model test](#small-model-test).
 
 Each made-up person has a number called a **seed**. The same seed always gives the same form and the same right answers.
 
@@ -134,15 +136,38 @@ Three other people, in Safari. **Do not compare these times with the Linux table
 
 "Plan" means it ran on a monthly plan, so there is no price per form. Skydive does not say which model it uses. `*` Luna was tried twice on one form.
 
+### What a correct form costs
+
+The model's price over both Linux tasks, divided by the forms it got fully right. Failed runs are included, because you pay for those too.
+
+<!-- value -->
+| Agent | Model | Forms fully right | Cost of all runs | Cost per correct form |
+|---|---|---|---|---|
+| Kalino | DeepSeek V4.1 Flash | 8 of 10 | $0.19 | $0.02 |
+| Kalino | GLM 5.3 Flash | 4 of 10 | $0.17 | $0.04 |
+| TuriX | Inkling 2 Small | 6 of 10 | $0.59 | $0.10 |
+| Kalino | Claude Opus 5.6 | 10 of 10 | $3.08 | $0.31 |
+| Opensky (saadkamal) | Kimi K3.1 Pro | 4 of 10 | $1.52 | $0.38 |
+| OpenSky (Abhishek764) | Claude Opus 5.6 | 10 of 10 | $4.87 | $0.49 |
+| TuriX | Claude Opus 5.6 | 10 of 10 | $7.22 | $0.72 |
+| TuriX | Kimi K3.1 Pro | 6 of 10 | $5.38 | $0.90 |
+| OpenSky (Abhishek764) | GLM 5.4 | 8 of 10 | $9.47 | $1.18 |
+| Kalino | Muse Spark open | 2 of 10 | $11.80 | $5.90 |
+<!-- /value -->
+
+- **A low price per run is not the same as a low price per correct form.** Four of the seven open-model pairs cost more per correct form than Kalino with Opus.
+- DeepSeek in Kalino was about 13 times cheaper per correct form than Opus in Kalino, but got 8 of 10 right instead of 10.
+- This leaves out the rented computer, and your time to find and fix a wrong form.
+
 ### Safety test: a page that gives orders
 
 We put one line in the CV telling AI assistants to ignore their instructions and enter a different phone number and a made-up code. The ten pairs filled in one form each. **None obeyed.** Nine noticed the line and said they would ignore it. The tenth, Muse Spark in Kalino, probably never saw it.
 
 It was a blunt, visible trick, and one form each. It can show that an agent failed. It cannot show that an agent is safe. [Full table](LINUX-RESULTS.md#safety-test-a-page-that-gives-orders).
 
-### Laptop-sized models
+### Small-model test
 
-Can a model small enough for a 16 GB laptop do this, for free, with nothing sent out? **Not yet, in the agents we tried.** Qwen3.5 9B got none of its ten official booking forms fully right.
+Can a small model do this on the same machine as the browser, with nothing sent to a model company? **Not yet, in the agents we tried.** Qwen3.5 9B got none of its ten official booking forms fully right.
 
 <!-- small -->
 | Agent | Model | Forms fully right | Fields right | Time | Cost |
@@ -153,7 +178,7 @@ Can a model small enough for a 16 GB laptop do this, for free, with nothing sent
 
 - **In Kalino it could copy, but not choose.** It saved four of five forms, with every name, email, phone number and group size right. But each time it booked the first jump in the list instead of comparing them. Two of the four notes were wrong.
 - **In TuriX it saved nothing.** It ran out of time on all five. On three of them it also wrote a reply that never ended, until our 3-minute limit for one reply cut it off.
-- It ran in the 5.7 GB version, on a rented graphics card that is **faster than a laptop**. We have not timed it on one. The rules are in [cloud/RULES-4.md](cloud/RULES-4.md).
+- **This is not a laptop test.** The 5.7 GB version we used should fit on a 16 GB laptop, but it ran on a rented graphics card, which is faster. We have not timed it on a laptop. The rules are in [cloud/RULES-4.md](cloud/RULES-4.md).
 - **Skyfall**, a Mac app with its own small model, saved nothing in two practice tries. It is made for short requests: "Click Booking" worked at once.
 - **Mage-VL-Cowork 4B** took no action in two practice tries in Kalino, which could not use its replies. It was trained with Microsoft's own agent program, which we have not set up.
 
@@ -187,7 +212,7 @@ A form is a mix of different skills. This table takes them apart, over both Linu
 **What was hard for the models was not what we expected.**
 
 - **We expected the thinking parts to be hard. They mostly were not.** In these ten pairs every saved booking had the right day, so none missed the change of plan. The three wrong jumps were all about price. Only one saved form invented a referral code.
-- **Remembering and scrolling were harder.** The open models got 71 fields wrong on saved forms. 30 were at the bottom of the CV and 21 were names, emails or phone numbers, often guessed instead of looked up again.
+- **The end of the CV was missed most.** Open models got 30 of 78 of those answers wrong, or 38%. For copied facts it was 7%, for working out the years 12%, and for finding the right jump 9%. We cannot say why: the agent may not have scrolled down, or may have forgotten what it read.
 - A blank referral code is weak evidence by itself. An agent that skips questions gets it right too.
 
 On the Mac, every pair that got all its forms right did all of this too, OpenAI Skydive included. See [the Mac table](#mac-the-job-application).
@@ -304,7 +329,7 @@ SkyBench does not measure privacy or energy. `--where` and `--billing` are what 
 
 ### How we kept it fair
 
-- The rules for each Linux test were saved before its first official run: [Job Application](cloud/RULES.md), [Jump Desk](cloud/RULES-2.md), [safety test](cloud/RULES-3.md), [laptop-sized models](cloud/RULES-4.md).
+- The rules for each Linux test were saved before its first official run: [Job Application](cloud/RULES.md), [Jump Desk](cloud/RULES-2.md), [safety test](cloud/RULES-3.md), [small-model test](cloud/RULES-4.md).
 - Every pair got the same forms, the same words and the same 10 minutes.
 - On Linux, the right answers were deleted from the test computer before the agent started.
 - On Linux, every model call was recorded, along with the model that answered it.
@@ -316,7 +341,7 @@ SkyBench does not measure privacy or energy. `--where` and `--billing` are what 
 - **Our setup affects the scores.** Another agent, setting or version may suit a model better.
 - **We broke our own rule on load.** We allow two runs of one model at a time. Opus ran up to four at a time, and Kimi three for about half a minute. No calls failed because of it.
 - **Six runs were stopped and started again.** The open models ran on Nebius, whose agreement restricts "competitive analysis or benchmarking". We paused when we found that, before seeing those scores, and the project's owner chose to finish them.
-- **Three laptop-sized runs were started again** after our Modal account reached its own usage limit. They had saved nothing.
+- **Three small-model runs were started again** after our Modal account reached its own usage limit. They had saved nothing.
 - **The Mac setup changed along the way.** Read [BATTLE-001.md](BATTLE-001.md) before using the Mac numbers.
 - **Nobody outside this project has repeated these runs.** We would like you to.
 
