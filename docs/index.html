@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://0xtigerclaw.github.io/skybench/skybench-results.png">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 <script defer src="data.js"></script>
-<script defer src="board.js"></script>
+<script defer src="board.js?v=2"></script>
 </head>
 <body>
 <!-- masthead -->
@@ -69,7 +69,7 @@
 <noscript><a href="readme.html#results">View the static results tables in the report.</a></noscript>
 <div class="frame">
 <table id="scores">
-<caption class="sr">Computer-use results. Expand any setup to inspect each attempt.</caption>
+<caption class="sr">Computer-use results. Each setup is followed by links to its individual runs.</caption>
 <thead><tr>
 <th scope="col">#</th>
 <th scope="col"><button data-sort="agent">Agent</button></th>
@@ -79,25 +79,18 @@
 <th scope="col" class="fields"><button data-sort="fields">Fields correct</button></th>
 <th scope="col" class="time"><button data-sort="seconds">Median time</button></th>
 <th scope="col" class="cost"><button data-sort="price">Cost / success</button></th>
-<th scope="col"><span class="sr">Inspect</span></th>
 </tr></thead>
 <tbody></tbody>
 </table></div>
-<div class="caption"><p>Success requires a saved form with every field correct. Cost per success includes model charges for failed attempts. <a href="readme.html#how-it-is-scored">Scoring rules</a></p><button id="expand">Expand all runs <svg><use href="#down"/></svg></button></div>
+<div class="caption"><p>Success requires a saved form with every field correct. Cost per success includes model charges for failed attempts. <a href="readme.html#how-it-is-scored">Scoring rules</a></p></div>
 <p class="limit" id="limit"></p>
 </section>
 <section id="findings" class="wrap section">
 <div class="toolbar"><h2>Key findings</h2><span class="context">Job application · Linux</span></div>
-<div class="story">
-<article><h3>Opus got one more form right at 12× the cost per success</h3>
-<p>In Kalino, DeepSeek V4.1 Flash got four of five applications right. Claude Opus 5.6 got all five. Each correct form cost about $0.03 with DeepSeek and $0.35 with Opus.</p>
+<article class="story"><div><h3>Opus got one more form right at 12× the cost per success</h3>
+<p>In Kalino, DeepSeek V4.1 Flash got four of five applications right. Claude Opus 5.6 got all five. Each correct form cost about $0.03 with DeepSeek and $0.35 with Opus.</p></div>
 <figure id="compare"></figure>
 </article>
-<article><h3>Half the drafts saved by open models contained errors</h3>
-<p>Seven setups with open models tried 35 applications. They saved 26 drafts, but only 13 passed every check. Nine runs ended without a saved draft.</p>
-<figure id="outcomes"></figure>
-</article>
-</div>
 <div class="case">
 <div><div class="kicker">Failure case · Seed 101</div><h3>The CV had no referral code. The agent added one.</h3>
 <p>DeepSeek in Kalino got 11 fields right. It got three details at the end of the CV wrong and added a referral code that appeared nowhere in the document.</p>
@@ -109,9 +102,9 @@
 <tr><th>Start date</th><td>18 Mar 2027</td><td>15 Feb 2027</td></tr>
 <tr><th>Referral code</th><td>Leave blank</td><td>FERN-4821</td></tr></tbody>
 </table></div></div>
-<details class="skills"><summary>Field accuracy by skill <svg><use href="#down"/></svg></summary>
+<section class="skills"><h3>Field accuracy by skill</h3>
 <p>Only saved drafts are scored here. Each cell shows correct answers out of the fields tested. Darker blue means higher accuracy.</p>
-<div class="frame scroll" tabindex="0" role="region" aria-label="Scrollable skill breakdown"><table><thead><tr><th>Agent and model</th><th>Saved</th><th>Copy facts</th><th>End of CV</th><th>Education</th><th>Work years</th><th>Missing code</th></tr></thead><tbody id="skills"></tbody></table></div></details>
+<div class="frame scroll" tabindex="0" role="region" aria-label="Scrollable skill breakdown"><table><thead><tr><th>Agent and model</th><th>Saved</th><th>Copy facts</th><th>End of CV</th><th>Education</th><th>Work years</th><th>Missing code</th></tr></thead><tbody id="skills"></tbody></table></div></section>
 </section>
 <section class="wrap section" id="method">
 <h2>How the benchmark works</h2>

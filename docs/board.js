@@ -25,7 +25,6 @@ const label = g => g.model === 'not stated' ? 'Undisclosed' : safe(g.model);
 const metric = {success:rate,fields:g=>g.fields/g.of,price,seconds:g=>g.seconds,agent:g=>g.agent,model:g=>g.model};
 const ascending = key => ['success','fields'].includes(key) ? -1 : 1;
 let view = 'linux', sort = 'success', direction = -1;
-const opened = new Set();
 const outcomes = {submitted:'Saved',timeout:'Timed out',agent_ended:'Agent stopped',stopped:'Stopped'};
 
 function compare(a,b) {
@@ -42,19 +41,20 @@ function details(g) {
       <span>${status} · ${g.runs[i]}/${g.of/g.n} fields</span>
       <span>${Math.round(+r.seconds)} s · ${cost}</span></a>`;
   }).join('');
-  return `<div class="detail"><strong>${safe(g.agent)} ${safe(g.version)} · ${label(g)}</strong>
-    <p>${g.full} of ${g.n} correct · ${g.fields}/${g.of} fields · ${g.seconds} s median · ${g.total==null?'Subscription plan':money(g.total)+' total model cost'}</p>
-    <div class="attempts">${links}</div></div>`;
+  const total=g.total==null?'Subscription plan':money(g.total)+' total model cost';
+  return `<div class="detail">
+    <div class="attempts">${links}</div>
+    <div class="totals"><span class="${g.agent.includes('(')?'revision':'mobile-version'}">${safe(g.version)} · </span><span class="mobile-summary">${g.fields}/${g.of} fields · ${g.seconds} s median · </span>${total}</div>
+  </div>`;
 }
 
 function row(g,index) {
-  const id=boards[view].indexOf(g);
   const percent=Math.round(rate(g)*100);
   const cost=!g.full?'—':money(price(g));
   const [agent,owner]=g.agent.split(' (');
   const version=owner ? owner.slice(0,-1) : g.version;
   const mobileValue={price:cost,seconds:g.seconds+' s',fields:g.fields+'/'+g.of}[$('metric').value];
-  return `<tr class="entry" data-id="${id}">
+  return `<tr class="entry">
     <td class="num">${index+1}</td>
     <th scope="row"><div class="agent">${tile(marks[g.key])}<div>${safe(agent)}<small class="version">${safe(version)}</small><small class="compact">${label(g)}${owner?" · "+safe(version):""}</small></div></div></th>
     <td class="model">${label(g)}</td>
@@ -62,14 +62,8 @@ function row(g,index) {
     <td class="fields">${g.fields}/${g.of}</td>
     <td class="time">${g.seconds} s</td>
     <td class="cost">${cost}</td>
-    <td><button class="toggle" aria-label="Runs for ${safe(g.agent)} with ${label(g)}" aria-controls="runs-${id}" aria-expanded="${opened.has(id)}">${icon('down')}</button></td>
   </tr>
-  <tr class="extra" id="runs-${id}" ${opened.has(id)?'':'hidden'}><td colspan="8">${details(g)}</td></tr>`;
-}
-function updateExpand(){
-  const all=opened.size===boards[view].length;
-  $('expand').innerHTML=(all?'Collapse all runs':'Expand all runs')+icon('down');
-  $('expand').setAttribute('aria-expanded',all);
+  <tr class="extra"><td colspan="7">${details(g)}</td></tr>`;
 }
 function draw(){
   const groups=[...boards[view]].sort(compare);
@@ -97,11 +91,10 @@ function draw(){
   // Equal success rates share a place. The stored order breaks display ties by fields and time.
   $('scores').tBodies[0].innerHTML=groups.map((g,i)=>row(g,sort==='success' ?
     groups.findIndex(other=>rate(other)===rate(g)) : i)).join('');
-  updateExpand();
 }
 function change(next){
   view=next;
-  sort='success'; direction=-1; opened.clear(); $('metric').value='success';
+  sort='success'; direction=-1; $('metric').value='success';
   $('task').value=['mac','linux'].includes(view)?'cv':view;
   draw();
 }
@@ -118,30 +111,10 @@ document.querySelectorAll('[data-sort]').forEach(button=>button.onclick=()=>{
 $('metric').onchange=e=>{
   sort=e.target.value; direction=ascending(sort); draw();
 };
-$('scores').tBodies[0].onclick=e=>{
-  const tr=e.target.closest('.entry');
-  if(!tr || (!e.target.closest('button') && window.getSelection().toString())) return;
-  const id=+tr.dataset.id;
-  if(opened.has(id)) opened.delete(id); else opened.add(id);
-  tr.querySelector('button').setAttribute('aria-expanded',opened.has(id));
-  $('runs-'+id).hidden=!opened.has(id);
-  updateExpand();
-};
-$('expand').onclick=()=>{
-  if(opened.size===boards[view].length) opened.clear();
-  else boards[view].forEach((_,i)=>opened.add(i));
-  draw();
-};
 change('linux');
 
 const kalino=name=>boards.linux.find(g=>g.key==='kalino' && g.model.startsWith(name));
 const deep=kalino('DeepSeek'), opus=kalino('Claude');
 $('compare').innerHTML=[deep,opus].map(g=>`<div class="comparison"><span>${label(g)} · ${g.full}/${g.n}</span><b>${money(price(g))}</b></div><div class="stripe"><i style="width:${price(g)/price(opus)*100}%"></i></div>`).join('')+'<figcaption>Model cost per correct application</figcaption>';
 $('evidence').href=github+deep.attempts.find(r=>r.seed==='101').file;
-const totals=[0,0,0];
-for(const g of boards.linux.filter(g=>g.open)){
-  g.attempts.forEach((r,i)=>totals[g.runs[i]===15?0:r.outcome==='submitted'?1:2]++);
-}
-const names=['correct','saved with errors','unsaved'];
-$('outcomes').innerHTML='<div class="blocks" aria-hidden="true">'+totals.map((n,i)=>('<i class="c'+i+'"></i>').repeat(n)).join('')+'</div><div class="legend">'+totals.map((n,i)=>`<span><i class="c${i}"></i>${n} ${names[i]}</span>`).join('')+'</div><figcaption>Each square represents one application.</figcaption>';
 $('skills').innerHTML=boards.skills.map(g=>`<tr><th scope="row">${safe(g.agent)}<small>${label(g)}</small></th>${g.skills.map(([n,d])=>`<td style="background:rgba(34,126,244,${d?n/d*.23:0})">${d?n+'/'+d:'—'}</td>`).join('')}</tr>`).join('');
