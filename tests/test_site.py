@@ -14,8 +14,16 @@ class PublishedBoard(unittest.TestCase):
         page = (DOCS / 'index.html').read_text()
         data = (DOCS / 'data.js').read_text().split(' = ', 1)[1].rstrip(';\n')
         boards = json.loads(data)
-        groups = boards['mac'] + boards['linux']
         log = (DOCS / 'runs.html').read_text()
+        report_only = {'Kimi K3.1 Pro', 'GLM 5.4', 'GPT-6 Luna', 'DeepSeek V4.1 Flash'}
+        omitted = [g for g in boards['mac'] if g['key'] == 'freefall' and g['model'] in report_only]
+        self.assertEqual(len(omitted), 4)
+        for group in omitted:
+            for run in group['attempts']:
+                self.assertIn(run['file'], log)
+        boards['mac'] = [g for g in boards['mac'] if g not in omitted]
+        groups = boards['mac'] + boards['linux']
+        self.assertIn(f"{len(groups)} setups  ·  {sum(g['n'] for g in groups)} runs", page)
         scores = page.split('<table id="scores">')[1].split('</table>')[0]
         rows = scores.split('<tr class="entry">')[1:]
         self.assertIn('Freefall', scores)

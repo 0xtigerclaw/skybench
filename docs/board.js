@@ -78,21 +78,29 @@ function row(key,g,index,selected) {
     <td class="cost">${cost}</td>
   </tr>`;
 }
+// Keep the complete benchmark in the report and individual run log.
+const reportOnly = new Set([
+  'mac-freefall-kimi-k3-1-pro', 'mac-freefall-glm-5-4',
+  'mac-freefall-gpt-6-luna', 'mac-freefall-deepseek-v4-1-flash'
+]);
+
 // Shared by the static publication and the interactive leaderboard.
 function results(data, selected='success'){
   const keys=view==='all'?['mac','linux']:[view];
   const runs=groups=>groups.reduce((n,g)=>n+g.n,0);
-  const groups=keys.flatMap(key=>data[key]);
+  const sections=keys.map(key=>({
+    key, sorted:data[key].filter(g=>!reportOnly.has(runId(key,g))).sort(compare)
+  }));
+  const groups=sections.flatMap(section=>section.sorted);
   const summary=groups.length+' setups  ·  '+runs(groups)+' runs  ·  '+groups[0].of/groups[0].n+' fields per form  ·  10 min limit';
   const notes=[];
   if(view==='all') notes.push('We ranked macOS and Linux separately because the CVs and hardware differed.');
-  if(keys.includes('mac')) notes.push('“Plan” means subscription pricing. Qwen3.8 had one attempt and GPT-6 Luna had four, including one repeat. Other Mac setups had three.');
+  if(keys.includes('mac')) notes.push('“Plan” means subscription pricing. Qwen3.8 had one attempt. Other Mac setups shown had three. The <a href="readme.html#mac-the-job-application">full Mac results</a> include four more Freefall setups with no correct forms.');
   if(keys.includes('linux')) notes.push('Each Linux setup saw the same five fictional CVs. <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>');
   if(view==='jump') notes.push('Agents read messages and chose the cheapest qualifying jump, including gear fees. Each setup attempted five bookings.');
   if(view==='small') notes.push('Qwen3.5 9B ran locally. Neither setup completed a booking correctly, so cost per success is undefined.');
 
-  const scores=keys.map(key=>{
-    const sorted=[...data[key]].sort(compare);
+  const scores=sections.map(({key,sorted})=>{
     const os=key==='mac'?'mac':'linux';
     // Ties and sort order are local to each test environment.
     const entries=sorted.map((g,i)=>row(key,g,sort==='success' ?
