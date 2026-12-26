@@ -18,6 +18,8 @@
 <meta name="twitter:image" content="https://0xtigerclaw.github.io/skybench/skybench-results.png">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="site.css?v=877027f20b88">
+<link rel="stylesheet" href="analytics.css?v=3a391888c2ce">
+<script defer src="analytics.js?v=9f4b51f6b9a3"></script>
 <script defer src="data.js?v=bd084952b929"></script>
 <script defer src="board.js?v=74677abedf5b"></script>
 </head>
@@ -43,8 +45,8 @@
 <a href="index.html#findings">Key findings</a>
 <a href="readme.html#how-it-is-scored">Methodology</a>
 </nav>
-<a class="directory" href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex <svg><use href="#arrow"/></svg></a>
-<a class="button git" href="https://github.com/0xtigerclaw/skybench"><svg><use href="#github"/></svg> GitHub</a>
+<a class="directory" data-analytics="skyindex_click" href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex <svg><use href="#arrow"/></svg></a>
+<a class="button git" data-analytics="github_click" href="https://github.com/0xtigerclaw/skybench"><svg><use href="#github"/></svg> GitHub</a>
 </div></header>
 <!-- /masthead -->
 <main>
@@ -52,9 +54,9 @@
 <h1>SkyBench<span>.</span></h1>
 <p>How well can OpenAI Skydive and its alternatives turn a CV into a completed job application?</p>
 <div class="actions">
-<a class="button primary" href="readme.html"><svg><use href="#book"/></svg>Full report</a>
-<a class="button" href="readme.html#test-your-own-agent"><svg><use href="#code"/></svg>Run benchmark</a>
-<a class="textlink" href="https://raw.githubusercontent.com/0xtigerclaw/skybench/main/results/runs.csv"><svg><use href="#download"/></svg>Data <span>(CSV)</span></a>
+<a class="button primary" data-analytics="report_click" href="readme.html"><svg><use href="#book"/></svg>Full report</a>
+<a class="button" data-analytics="benchmark_instructions_click" href="readme.html#test-your-own-agent"><svg><use href="#code"/></svg>Run benchmark</a>
+<a class="textlink" data-analytics="csv_download" href="https://raw.githubusercontent.com/0xtigerclaw/skybench/main/results/runs.csv"><svg><use href="#download"/></svg>Data <span>(CSV)</span></a>
 </div>
 </div></section>
 <section id="leaderboard" class="wrap static">
@@ -322,5 +324,9 @@ We ranked macOS and Linux separately because the CVs and hardware differed. “P
 <p>SkyBench is open source. Run your agent on three fictional CVs and <a href="https://github.com/0xtigerclaw/skybench/blob/main/CONTRIBUTING.md">open a pull request</a> with all three results. A timeout or a single wrong field can tell us where to look next.</p>
 </section>
 </main>
-<footer><div class="wrap"><span>SkyBench · Independent computer-use benchmark</span><a href="skybench-results.png">Results graphic</a><a href="https://github.com/0xtigerclaw/skybench/blob/main/CONTRIBUTING.md">Test a variant ↗</a><a href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex ↗</a><a href="https://github.com/0xtigerclaw/skybench">GitHub ↗</a></div></footer>
+<footer><div class="wrap"><span>SkyBench · Independent computer-use benchmark</span><a href="skybench-results.png">Results graphic</a><a href="https://github.com/0xtigerclaw/skybench/blob/main/CONTRIBUTING.md">Test a variant ↗</a><a data-analytics="skyindex_click" href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex ↗</a><a data-analytics="github_click" href="https://github.com/0xtigerclaw/skybench">GitHub ↗</a><button type="button" id="analytics-settings" hidden>Analytics preferences</button></div></footer>
+<aside id="analytics-choice" aria-label="Analytics preferences" hidden>
+<p>Allow Google Analytics cookies to measure visits, traffic sources and link clicks? You can change your choice in the footer. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Learn more</a></p>
+<div><button type="button" data-decline>Decline</button><button type="button" data-allow>Allow</button></div>
+</aside>
 </body></html>

@@ -72,6 +72,7 @@ while i < len(lines):
 # Share navigation and links with the interactive results page.
 index = (HERE / 'docs/index.html').read_text()
 stylesheet = re.search(r'<link rel="stylesheet" href="site\.css[^"]*">', index).group()
+analytics = re.search(r'<link rel="stylesheet" href="analytics\.css[^"]*">\n<script defer src="analytics\.js[^"]*"></script>', index).group()
 masthead = index.split('<!-- masthead -->')[1].split('<!-- /masthead -->')[0]
 footer = index[index.index('<footer>'):]
 (HERE / 'docs/readme.html').write_text(f'''<!doctype html>
@@ -81,6 +82,7 @@ footer = index[index.index('<footer>'):]
 <meta name="description" content="How SkyBench scores computer-use agents on fictional job applications. Compare results, inspect the runs and test your own agent.">
 <link rel="icon" href="mark.svg">
 {stylesheet}
+{analytics}
 <link rel="stylesheet" href="report.css">
 </head><body>{masthead}
 <main>
@@ -103,6 +105,7 @@ if 'run_log' in globals():
 <link rel="canonical" href="https://0xtigerclaw.github.io/skybench/runs.html">
 <link rel="icon" href="mark.svg">
 {stylesheet}
+{analytics}
 </head><body>{masthead}
 <main class="wrap runlog">
 <a class="textlink" href="index.html#leaderboard">← Back to leaderboard</a>

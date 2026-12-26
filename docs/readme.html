@@ -5,6 +5,8 @@
 <meta name="description" content="How SkyBench scores computer-use agents on fictional job applications. Compare results, inspect the runs and test your own agent.">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="site.css?v=877027f20b88">
+<link rel="stylesheet" href="analytics.css?v=3a391888c2ce">
+<script defer src="analytics.js?v=9f4b51f6b9a3"></script>
 <link rel="stylesheet" href="report.css">
 </head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -27,8 +29,8 @@
 <a href="index.html#findings">Key findings</a>
 <a href="readme.html#how-it-is-scored">Methodology</a>
 </nav>
-<a class="directory" href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex <svg><use href="#arrow"/></svg></a>
-<a class="button git" href="https://github.com/0xtigerclaw/skybench"><svg><use href="#github"/></svg> GitHub</a>
+<a class="directory" data-analytics="skyindex_click" href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex <svg><use href="#arrow"/></svg></a>
+<a class="button git" data-analytics="github_click" href="https://github.com/0xtigerclaw/skybench"><svg><use href="#github"/></svg> GitHub</a>
 </div></header>
 
 <main>
@@ -168,5 +170,9 @@ cd skybench</code></pre>
 <p>For fast, real-time skills such as reacting to speech and moving objects, see <a href="https://github.com/MiG-NJU/MiniSkydive/tree/main/skydive-arena">Skydive-Arena</a>.</p>
 <h2 id="license">License</h2>
 <p>MIT. SkyBench is an independent project. It is not affiliated with OpenAI, Anthropic, Nebius, Modal or any agent listed here.</p>
-</article></div></main><footer><div class="wrap"><span>SkyBench · Independent computer-use benchmark</span><a href="skybench-results.png">Results graphic</a><a href="https://github.com/0xtigerclaw/skybench/blob/main/CONTRIBUTING.md">Test a variant ↗</a><a href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex ↗</a><a href="https://github.com/0xtigerclaw/skybench">GitHub ↗</a></div></footer>
+</article></div></main><footer><div class="wrap"><span>SkyBench · Independent computer-use benchmark</span><a href="skybench-results.png">Results graphic</a><a href="https://github.com/0xtigerclaw/skybench/blob/main/CONTRIBUTING.md">Test a variant ↗</a><a data-analytics="skyindex_click" href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex ↗</a><a data-analytics="github_click" href="https://github.com/0xtigerclaw/skybench">GitHub ↗</a><button type="button" id="analytics-settings" hidden>Analytics preferences</button></div></footer>
+<aside id="analytics-choice" aria-label="Analytics preferences" hidden>
+<p>Allow Google Analytics cookies to measure visits, traffic sources and link clicks? You can change your choice in the footer. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Learn more</a></p>
+<div><button type="button" data-decline>Decline</button><button type="button" data-allow>Allow</button></div>
+</aside>
 </body></html>
