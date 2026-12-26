@@ -129,8 +129,20 @@ fill(md, 'table', table(linux)); fill(md, 'practice', practice); fill(md, 'mac',
 fill(HERE / 'README.md', 'table', table(linux)); fill(HERE / 'README.md', 'jump', table(jump))
 fill(HERE / 'README.md', 'mac', table(mac)); fill(HERE / 'README.md', 'small', table(small)); fill(HERE / 'README.md', 'skills', skills())
 fill(HERE / 'README.md', 'value', value())
-page = HERE / 'docs/index.html'
-if page.exists():
-    s = page.read_text(); a = s.index('/*DATA*/') + 8; b = s.index('/*END*/')
-    page.write_text(s[:a] + json.dumps({'linux': linux, 'jump': jump, 'mac': mac, 'small': small, 'skills': skill_rows(), 'value': per_correct()}) + s[b:])
-runpy.run_path(str(HERE / 'cloud/readme_page.py'))   # README.md as a web page
+# Each expandable row points back to the individual, already public run records.
+def board(grouped, records):
+    def details(g):
+        runs = sorted((r for r in records if AGENTS[r['agent']] == g['agent'] and model(r['model']) == g['model']),
+                      key=lambda r: (int(r['seed']), r['date']))
+        return dict(g, key=runs[0]['agent'], attempts=[
+            {k: r[k] for k in ('seed', 'outcome', 'seconds', 'cost_usd', 'file')} for r in runs])
+    return [details(g) for g in grouped]
+
+
+boards = dict(linux=board(linux, pick('linux', 'official')),
+              mac=board(mac, pick('mac', 'official')),
+              jump=board(jump, pick('linux', 'official', 'jump-desk')),
+              small=board(small, pick('linux', 'small', 'jump-desk')),
+              skills=skill_rows())
+(HERE / 'docs/data.js').write_text('const boards = ' + json.dumps(boards, indent=2) + ';\n')
+runpy.run_path(str(HERE / 'cloud/readme_page.py'))
