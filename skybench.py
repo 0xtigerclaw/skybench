@@ -22,6 +22,7 @@ import threading
 import time
 import urllib.request
 import webbrowser
+from collections import Counter
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -540,25 +541,43 @@ def cost_cell(runs, billing, won):
 
 def table():
     groups = {}
+    seen = set()
     for status in ('reproduced', 'community'):
-        for path in sorted((RESULTS / status).glob('*.json')):
+        for path in sorted((RESULTS / status).rglob('*.json')):
+            if path.parent != RESULTS / status:
+                raise ValueError(f'Put {path.name} directly in results/{status}/')
             r = json.loads(path.read_text())
             if problems(r):
                 raise ValueError(f'{path.name} does not pass the check')
+            record = hashlib.sha256(json.dumps(r, sort_keys=True).encode()).digest()
+            if record in seen:
+                raise ValueError(f'{path.name} duplicates another run')
+            seen.add(record)
             m = r['machine']
+            platform_name = f'{m.get("os", "?")} {m.get("os_version", "")}'.strip()
             key = (r['challenge'], r['agent'], r['agent_version'], r['model'], r['runs_where'], r['billing'],
+                   f'{platform_name}, '
                    f'{m.get("chip") or m.get("arch")}, {m.get("ram_gb") or "?"} GB', status)
             groups.setdefault(key, []).append(r)
-    lines = ['# Results', '', 'Made by `python3 skybench.py table`. Listed by name, not ranked.', '',
+    lines = ['# Community results', '',
+             '[Official benchmark](https://0xtigerclaw.github.io/skybench/) · [Test a new variant](CONTRIBUTING.md)', '',
+             'These are community reports and independent reproductions. Each set uses seeds 2, 4 and 5.',
+             'The official Linux study uses five different CVs. Keep those results separate.', '',
+             'Made by `python3 skybench.py table`. Listed by name. Median time covers successful runs only.', '',
              'Speed depends on the computer, so only compare times from the same hardware.',
              '[SCORING.md](SCORING.md) explains each column.', '']
     if not groups:
-        return '\n'.join(lines + ['No runs yet.', ''])
+        return '\n'.join(lines + ['No community results yet. [Contribute the first set of runs](CONTRIBUTING.md#add-a-result).', ''])
     head = ['Challenge', 'Agent', 'Model', 'Runs where', 'Computer', 'Completed', 'Score', 'Hard fields',
             '3 in a row', 'Median time', 'Cost per completion', 'Needed help', 'Status']
     lines += ['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)]
     for key, runs in sorted(groups.items()):
         challenge, agent, version, model, where, billing, computer, status = key
+        # Multiple contributors can independently report the same setup.
+        counts = Counter(r['seed'] for r in runs)
+        if set(counts) != {2, 4, 5} or len(set(counts.values())) != 1:
+            raise ValueError(f'{agent} {version} / {model} on {computer}: expected a complete set '
+                             f'of seeds 2, 4 and 5 including failures. Found {dict(counts)}')
         won = [r for r in runs if r['passed']]
         hard = [r['checks'][f] for r in runs for f in load(challenge)[0]['hard_fields']]
         streak = pass_k(len(won), len(runs))

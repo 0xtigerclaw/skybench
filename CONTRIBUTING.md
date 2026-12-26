@@ -1,24 +1,54 @@
-# Contributing
+# Test a Skydive variant
+
+Built a new agent or found a model we missed? Run it on three fictional CVs and open a pull request. A timeout or a wrong answer is useful evidence. You can also [add an agent setup](#add-an-agent) or [propose a task](#add-a-challenge) without sending scores.
+
+[Community results](RESULTS.md) · [Official benchmark](https://0xtigerclaw.github.io/skybench/) · [Scoring](SCORING.md)
+
+## Try it locally
+
+[Fork SkyBench](https://github.com/0xtigerclaw/skybench/fork), clone your fork and open its folder. Use Python 3.9+ and a browser. No extra Python packages or agent integration are required for manual runs.
+
+Use a clean browser profile and a separate desktop account with no personal data visible. Run the local fictional challenge only. A cloud model may receive the screen and may charge for calls. Keep confirmations on.
+
+Start with seed 1 for practice. Replace the example values with your agent’s lowercase name, version, exact model, inference location and billing method. Use `default` if the product hides the model.
+
+```sh
+git switch -c test-my-agent
+python3 skybench.py run --agent my-agent --agent-version 1.0 --model my-model --where cloud --billing api --seed 1
+```
+
+- `--where` accepts `offline`, `hybrid`, `cloud` or `unknown`. It describes where the model runs.
+- `--billing` accepts `local`, `subscription`, `api` or `unknown`.
+- Copy the exact instruction from the terminal to your agent. Click **Start** in the browser and send the instruction on “go”. Let the agent save the draft. Report any help you gave it.
 
 ## Add a result
 
-1. Run the same agent and model on seeds 2, 4 and 5. Add `--seed 2`, then `--seed 4`, then `--seed 5`. Seed 1 is for practice. If you pay per use, add the cost to each one. Everyone then gets the same three versions of the task.
-2. Record your screen if you can. Upload the video anywhere and add it with `--video https://...`.
-3. Open the files in `results/local/` and read them. They hold your answers, input timing and computer model. They do not hold your name, typed keys or file paths.
-4. Copy all three into `results/community/`, including the failures.
-5. Run these, then open a pull request:
+1. Repeat the command above for **seeds 2, 4 and 5**, once each. Add `--out results/local/my-batch` to these three commands. Use a fresh batch folder, the same machine, agent version, model and settings, and the default time limit. Include every outcome. Leave practice out.
+2. For metered runs, record the actual cost for each attempt if available, including failures. See [how to add cost](README.md#add-the-cost). If unknown, leave it unreported.
+3. Read the three JSON files before sharing. They include answers, machine details, timings and any video link. Keep personal data, credentials, signed URLs, private recordings and unrelated logs out of your PR.
+4. Copy just the three reviewed JSON files directly into `results/community/`. Keep their generated filenames. Run the following from the repository root. On shells without wildcard expansion, pass the three filenames explicitly.
 
-```bash
+```sh
 python3 skybench.py check results/community/*.json
 python3 skybench.py table
+git add results/community RESULTS.md
+git diff --cached --stat
 ```
 
-The check works out the right answer again from the seed, so a wrong score is caught. It cannot prove that an agent did the work. That is why there are two labels:
+5. Check that the staged changes include only your three files and the regenerated table. Commit, push to your fork and [open a pull request](https://github.com/0xtigerclaw/skybench/compare) against `0xtigerclaw/skybench:main`. Include the agent link, versions, OS, browser, settings, help and any affiliation.
 
-- **community**: one person reported it.
-- **reproduced**: someone else ran the same agent, version and model and got a similar pass rate. A maintainer then moves the files to `results/reproduced/`.
+```sh
+git commit -m "Benchmark my-agent on three fictional CVs"
+git push -u origin test-my-agent
+```
 
-Please say in the pull request if you work on the agent you tested.
+The checker regrades answers and the table command checks for complete seed sets. Neither proves who did the work. Community runs stay separate from the five-CV Linux benchmark. Only maintainers mark results **reproduced** after an independent repeat. Leave the official results, CSV and site unchanged in a result PR.
+
+## Add an agent
+
+Any agent that takes a typed instruction can run the task above. For an optional launcher, copy a similar JSON file in [agents/](agents/) and name it after your lowercase agent ID. Document the repository, version and installation requirements. Use `{prompt}` once in the command array. SkyBench can also fill `{url}`, `{model}` and `{steps}`.
+
+Keep keys out of the file and safety prompts enabled. Check the launch command before using `--setup`. Mark `tested` true only after a full run works. Include the invocation and what you verified in your PR.
 
 ## Add a challenge
 
@@ -32,18 +62,13 @@ Make a folder in `challenges/` with three files:
 
 Copy `challenges/job-application` to start. Rules for a good one:
 
-- Real websites and public data are welcome. Never use private information, because results are public.
-- On real sites, stop before anything that buys, sends, posts or deletes.
+- Use fictional data and a local page. Never contact real employers, send messages or make purchases.
 - Finish on a harmless button such as Save draft. Words like Confirm, Buy or Submit make many agents stop and ask a person.
-- One right answer that code can check. If a real site can change, use facts that stay fixed, such as a past date or a published figure.
+- One right answer that code can check.
 - The same seed always asks for the same thing. Do not use Python's `random`, which can change between versions.
 - A person can finish it in under a minute.
 
 Changing a published challenge breaks its old results, so make a new folder instead.
-
-## Add an agent
-
-Copy a file in `agents/`. SkyBench fills in `{prompt}`, `{model}` and `{steps}`. Set `tested` to `true` only after a full run works. Do not add options that switch off safety questions.
 
 ## Run the tests
 
