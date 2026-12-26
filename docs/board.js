@@ -93,10 +93,19 @@ function results(data, selected='success'){
 
   const scores=keys.map(key=>{
     const sorted=[...data[key]].sort(compare);
-    const heading=`<tr class="platform"><th colspan="7">${platform[key]} <span>· ${key==='mac'?'Safari':'Chromium'} · ${runs(sorted)} runs</span></th></tr>`;
+    const os=key==='mac'?'mac':'linux';
     // Ties and sort order are local to each test environment.
-    return heading+sorted.map((g,i)=>row(key,g,sort==='success' ?
+    const entries=sorted.map((g,i)=>row(key,g,sort==='success' ?
       sorted.findIndex(other=>rate(other)===rate(g)) : i,selected)).join('\n');
+    return `<tbody data-os="${os}">
+      <tr class="platform"><th scope="rowgroup" colspan="7">
+        <div class="platform-label">${icon(os+'-icon')}<strong>${platform[key]}</strong>
+          <span class="browser">${os==='mac'?'Safari':'Chromium'}</span>
+          <span class="counts">${sorted.length} setups · ${runs(sorted)} runs</span>
+        </div>
+      </th></tr>
+      ${entries}
+    </tbody>`;
   }).join('\n');
   return {summary,limit:notes.join(' '),scores};
 }
@@ -112,7 +121,9 @@ function findings(data){
 
 function draw(){
   const result=results(boards,$('metric').value);
-  $('scores').tBodies[0].innerHTML=result.scores;
+  const table=$('scores');
+  for(const body of Array.from(table.tBodies)) body.remove();
+  table.insertAdjacentHTML('beforeend',result.scores);
   $('summary').textContent=result.summary;
   $('limit').innerHTML=result.limit;
   for(const key of ['all','mac','linux']){

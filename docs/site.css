@@ -44,8 +44,12 @@ h2{font-size:clamp(27px,2.2vw,34px);line-height:1.2;letter-spacing:-.031em}
 .picker svg:last-child{left:auto;right:12px;width:15px}
 select{appearance:none;width:207px;padding:0 32px 0 40px;height:39px}
 .switch{padding:3px;background:#f2f5f9;box-shadow:none;border-color:var(--line);height:41px}
-.switch button{height:100%;width:68px;border-radius:6px;color:var(--grey);border:1px solid transparent}
-.switch [aria-pressed=true]{background:white;box-shadow:0 1px 3px #18325216;border-color:#d7e0ec;color:var(--ink)}
+.switch button{display:flex;align-items:center;justify-content:center;gap:6px;height:100%;width:91px;border-radius:6px;color:var(--grey);border:1px solid transparent}
+.switch svg,.platform-label svg{stroke:none;shape-rendering:crispEdges}
+.switch button:hover{background:#fff;color:var(--ink)}
+.switch [aria-pressed=true],.switch [aria-pressed=true]:hover{background:var(--ink);color:white}
+#mac[aria-pressed=true]{background:#d9ebff;border-color:#8fbef3;color:#124883}
+#linux[aria-pressed=true]{background:#ffead1;border-color:#f3b672;color:#883900}
 #all{width:48px}
 .meta,.context,.caption,.limit{color:var(--grey);font-size:14px}
 .meta{margin:10px 0 17px}
@@ -62,8 +66,16 @@ thead svg{width:14px;height:14px;color:#8290a4}
 [aria-sort=ascending] svg{transform:rotate(180deg)}
 tbody tr:last-child>*{border-bottom:0}
 #scores th:first-child,.num{width:5%;text-align:center;color:#61738a;font-size:14px}
-#scores .platform th{background:#edf5ff;color:#204e84;padding:8px 16px;text-align:left;font-size:14px}
-.platform span{font-size:13px;font-weight:450;color:#4b6682}
+.board-frame{overflow:clip}
+#scores [data-os=mac]{--band:#e5f2ff;--accent:#2475d3;--title:#113f78;--rule:#bfd9f6}
+#scores [data-os=linux]{--band:#fff1de;--accent:#ed7817;--title:#783809;--rule:#f3d2a9}
+#scores .platform th{position:sticky;top:0;z-index:1;background:var(--band);color:var(--title);padding:0;text-align:left;border-block:1px solid var(--rule);box-shadow:inset 4px 0 var(--accent)}
+.platform-label{display:flex;align-items:center;gap:11px;min-height:54px;padding:8px 20px;font-size:14px;font-weight:550}
+.platform-label svg{width:28px;height:28px}
+.platform-label strong{font-size:21px;font-weight:700;letter-spacing:-.025em}
+.platform-label .browser{border-left:1px solid var(--rule);padding-left:12px;line-height:1.25}
+.platform-label .counts{margin-left:auto}
+#scores a{scroll-margin-top:60px}
 .entry:hover{background:#f8fbff}
 .agent div>svg{width:12px;height:12px;color:#778da8;vertical-align:middle}
 .agent:hover div>svg{color:currentColor}
@@ -165,6 +177,11 @@ h1{font-size:49px}
 #leaderboard .jump{top:7px}
 #leaderboard .toolbar{align-items:flex-start;flex-direction:column;gap:15px}
 .controls{width:100%;justify-content:space-between;gap:8px;font-size:13px}
+.switch svg{display:none}
+.platform-label{gap:7px;padding:7px 12px;min-height:46px;font-size:12px}
+.platform-label strong{font-size:18px}
+.platform-label svg{width:24px;height:24px}
+.platform-label .browser{padding-left:7px}
 .switch button{width:55px}#all{width:38px}
 select{width:180px;padding:0 19px 0 33px}.picker svg{left:9px;width:16px}.picker svg:last-child{right:7px}
 .meta,.caption,.limit,.context{font-size:13px}.meta{margin:13px 0}
@@ -219,6 +236,7 @@ select{width:155px;padding-left:12px}.picker svg:first-child{display:none}
 #leaderboard.static .fallback{margin-bottom:14px}
 
 @media(max-width:355px){
+.platform-label .browser{display:none}
 .controls{font-size:12px;gap:4px}
 .switch button{width:45px}#all{width:31px}
 select{width:149px;padding-left:7px}

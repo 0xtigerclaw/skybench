@@ -20,7 +20,16 @@ class PublishedBoard(unittest.TestCase):
         rows = scores.split('<tr class="entry">')[1:]
         self.assertIn('Freefall', scores)
         self.assertIn('OpenAI Skydive', scores)
-        self.assertEqual(scores.count('class="platform"'), 2)
+        sections = re.findall(r'<tbody data-os="(.*?)">(.*?)</tbody>', scores, re.S)
+        self.assertEqual([key for key, _ in sections], ['mac', 'linux'])
+        for key, section in sections:
+            setups = boards[key]
+            runs = sum(group['n'] for group in setups)
+            heading = section.split('</th>', 1)[0]
+            self.assertIn('scope="rowgroup"', heading)
+            self.assertIn('macOS' if key == 'mac' else 'Linux', heading)
+            self.assertIn(f'{len(setups)} setups · {runs} runs', heading)
+            self.assertEqual(section.count('class="entry"'), len(setups))
         self.assertNotIn('class="attempt"', scores)
         self.assertEqual(len(rows), len(groups))
         for row, group in zip(rows, groups):

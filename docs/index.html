@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://0xtigerclaw.github.io/skybench/skybench-results.png">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="site.css?v=483f6dcb9adb">
+<link rel="stylesheet" href="site.css?v=877027f20b88">
 <script defer src="data.js?v=bd084952b929"></script>
-<script defer src="board.js?v=29f64473cdae"></script>
+<script defer src="board.js?v=c460063e4fd3"></script>
 </head>
 <body>
 <!-- masthead -->
@@ -62,13 +62,30 @@
 <h2>Leaderboard</h2><a class="jump" href="#findings">Key findings ↓</a>
 <div class="controls">
 <label class="picker"><svg><use href="#case"/></svg><select id="task" aria-label="Benchmark task"><option value="cv">Job application</option><option value="jump">Parachute booking</option><option value="small">Local model test</option></select><svg><use href="#down"/></svg></label>
-<div class="switch" role="group" aria-label="Operating system"><button id="all" aria-pressed="true">All</button><button id="mac" aria-pressed="false">macOS</button><button id="linux" aria-pressed="false">Linux</button></div>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mac-icon" viewBox="0 0 20 20">
+<path fill="#174580" d="M3 0h14v1h1v15h-1v1h-1v1h1v2H3v-2h1v-1H3v-1H2V1h1z"/>
+<path fill="#8bc5ff" d="M3 1h14v15H3zM5 17h10v1H5zM4 18h12v1H4z"/>
+<path fill="#fff" d="M3 1h13v1H4v13H3z"/>
+<path fill="#174580" d="M5 3h10v9H5zM11 14h4v1h-4z"/>
+<path fill="#f3fbff" d="M6 4h8v7H6z"/>
+<path fill="#174580" d="M8 5h1v2H8zM11 5h1v2h-1zM7 8h1v1H7zM12 8h1v1h-1zM8 9h4v1H8z"/>
+<path fill="#ef5224" d="M5 14h2v1H5z"/>
+</symbol>
+<symbol id="linux-icon" viewBox="0 0 20 20">
+<path fill="#172239" d="M8 0h4v1h2v2h1v5h1v2h1v2h1v4h-2v2h-2v1H6v-1H4v-2H2v-4h1v-2h1V8h1V3h1V1h2z"/>
+<path fill="#fff" d="M6 4h3v4H6zM11 4h3v4h-3zM7 9h6v1h1v2h1v4h-2v1H7v-1H5v-4h1v-2h1z"/>
+<path fill="#172239" d="M8 5h1v2H8zM11 5h1v2h-1z"/>
+<path fill="#f28b12" d="M8 7h4v1h1v1h-2v1H9V9H7V8h1zM3 15h3v1h1v2h1v2H2v-1H0v-2h2v-1h1zM14 15h3v1h1v1h2v2h-2v1h-6v-2h1v-2h1z"/>
+</symbol>
+</svg>
+<div class="switch" role="group" aria-label="Operating system"><button id="all" aria-pressed="true">All</button><button id="mac" aria-pressed="false"><svg aria-hidden="true"><use href="#mac-icon"/></svg>macOS</button><button id="linux" aria-pressed="false"><svg aria-hidden="true"><use href="#linux-icon"/></svg>Linux</button></div>
 </div></div>
 <div class="meta"><p id="summary" aria-live="polite"><!-- summary -->
 22 setups  ·  85 runs  ·  15 fields per form  ·  10 min limit
 <!-- /summary --></p><span><svg><use href="#calendar"/></svg>Dec 22–25, 2026</span></div>
 <p class="fallback limit">Job application · <a href="readme.html#results">See all tasks in the full report →</a></p>
-<div class="frame">
+<div class="frame board-frame">
 <table id="scores">
 <caption class="sr">Computer-use results. Rankings are separate for each platform. Agent names link to individual runs.</caption>
 <thead inert><tr>
@@ -81,8 +98,15 @@
 <th scope="col" class="time"><button data-sort="seconds">Median time</button></th>
 <th scope="col" class="cost"><button data-sort="price">Cost / success</button></th>
 </tr></thead>
-<tbody><!-- scores -->
-<tr class="platform"><th colspan="7">macOS <span>· Safari · 35 runs</span></th></tr><tr class="entry">
+<!-- scores -->
+<tbody data-os="mac">
+      <tr class="platform"><th scope="rowgroup" colspan="7">
+        <div class="platform-label"><svg aria-hidden="true"><use href="#mac-icon"/></svg><strong>macOS</strong>
+          <span class="browser">Safari</span>
+          <span class="counts">12 setups · 35 runs</span>
+        </div>
+      </th></tr>
+      <tr class="entry">
     <td class="num">1</td>
     <th scope="row"><a class="agent" href="runs.html#mac-skydive-not-stated" aria-label="View runs for OpenAI Skydive with Undisclosed on macOS"><span class="tile" style="background:#fff0e5"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="#f05a24" d="M3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1z"/></svg></span><div>OpenAI Skydive <svg aria-hidden="true"><use href="#arrow"/></svg><small class="version">26.1217.1002610</small><small class="compact">Undisclosed</small></div></a></th>
     <td class="model">Undisclosed</td>
@@ -190,7 +214,15 @@
     <td class="time">162 s</td>
     <td class="cost">—</td>
   </tr>
-<tr class="platform"><th colspan="7">Linux <span>· Chromium · 50 runs</span></th></tr><tr class="entry">
+    </tbody>
+<tbody data-os="linux">
+      <tr class="platform"><th scope="rowgroup" colspan="7">
+        <div class="platform-label"><svg aria-hidden="true"><use href="#linux-icon"/></svg><strong>Linux</strong>
+          <span class="browser">Chromium</span>
+          <span class="counts">10 setups · 50 runs</span>
+        </div>
+      </th></tr>
+      <tr class="entry">
     <td class="num">1</td>
     <th scope="row"><a class="agent" href="runs.html#linux-kalino-claude-opus-5-6" aria-label="View runs for Kalino with Claude Opus 5.6 on Linux"><span class="tile" style="background:#e4f1ff"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="#1562d3" d="M7 0h1v1h-1zM8 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1z"/></svg></span><div>Kalino <svg aria-hidden="true"><use href="#arrow"/></svg><small class="version">0.2.1</small><small class="compact">Claude Opus 5.6</small></div></a></th>
     <td class="model">Claude Opus 5.6</td>
@@ -280,7 +312,8 @@
     <td class="time">392 s</td>
     <td class="cost">—</td>
   </tr>
-<!-- /scores --></tbody>
+    </tbody>
+<!-- /scores -->
 </table></div>
 <div class="caption"><p>A correct form must be saved with every field right. Cost per success includes failed attempts. <a href="readme.html#how-it-is-scored">Scoring rules</a></p><a class="textlink" href="runs.html">Individual runs <svg><use href="#arrow"/></svg></a></div>
 <p class="limit" id="limit"><!-- limit -->
