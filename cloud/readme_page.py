@@ -71,6 +71,7 @@ while i < len(lines):
 
 # Share navigation and links with the interactive results page.
 index = (HERE / 'docs/index.html').read_text()
+stylesheet = re.search(r'<link rel="stylesheet" href="site\.css[^"]*">', index).group()
 masthead = index.split('<!-- masthead -->')[1].split('<!-- /masthead -->')[0]
 footer = index[index.index('<footer>'):]
 (HERE / 'docs/readme.html').write_text(f'''<!doctype html>
@@ -79,7 +80,7 @@ footer = index[index.index('<footer>'):]
 <link rel="canonical" href="https://0xtigerclaw.github.io/skybench/readme.html">
 <meta name="description" content="How SkyBench scores computer-use agents on fictional job applications. Compare results, inspect the runs and test your own agent.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="site.css?v=3">
+{stylesheet}
 <link rel="stylesheet" href="report.css">
 </head><body>{masthead}
 <main>

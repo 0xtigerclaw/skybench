@@ -357,7 +357,7 @@ Regrade the official Linux runs from the saved answers.
 python3 skybench.py check results/linux/official/*.json
 ```
 
-Rebuild the tables and the public report from the run index.
+Rebuild the tables and the public report from the run index. This step uses Node.js to render the initial leaderboard.
 
 ```bash
 python3 cloud/publish.py

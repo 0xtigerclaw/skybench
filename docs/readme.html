@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://0xtigerclaw.github.io/skybench/readme.html">
 <meta name="description" content="How SkyBench scores computer-use agents on fictional job applications. Compare results, inspect the runs and test your own agent.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=6c930af5b9b6">
 <link rel="stylesheet" href="report.css">
 </head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -156,7 +156,7 @@ cd skybench</code></pre>
 <p>The 12 archived Jump Desk runs in the two <code>old</code> folders use earlier rules. GitHub checks them against their original <a href="https://github.com/0xtigerclaw/skybench/tree/7bca3487ab7cfaa15de63b0083ce07c7fb1eb70b">Linux</a> and <a href="https://github.com/0xtigerclaw/skybench/tree/9a805a3588a299e9665537acddaa1157a4bf2cab">Mac</a> versions. They do not count toward the official results.</p>
 <p>Regrade the official Linux runs from the saved answers.</p>
 <pre tabindex="0"><code>python3 skybench.py check results/linux/official/*.json</code></pre>
-<p>Rebuild the tables and the public report from the run index.</p>
+<p>Rebuild the tables and the public report from the run index. This step uses Node.js to render the initial leaderboard.</p>
 <pre tabindex="0"><code>python3 cloud/publish.py</code></pre>
 <p>Run the test suite.</p>
 <pre tabindex="0"><code>python3 -m unittest discover tests</code></pre>

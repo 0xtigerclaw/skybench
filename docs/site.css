@@ -205,3 +205,8 @@ select{width:167px;padding-left:12px}.picker svg:first-child{display:none}
 .track{width:29px}.context{max-width:110px;text-align:right}
 .attempt{padding:7px 5px;grid-template-columns:1fr 1.85fr 1.25fr}.attempt svg{display:none}
 }
+
+/* Only offer filters and sorting once the interactive board is ready. */
+#leaderboard.static .controls,#leaderboard.static .metric,#leaderboard:not(.static) .fallback{display:none}
+#leaderboard.static .success button{display:flex}
+#leaderboard.static .fallback{margin-bottom:14px}

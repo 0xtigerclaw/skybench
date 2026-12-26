@@ -48,12 +48,12 @@ function details(g) {
   </div>`;
 }
 
-function row(g,index) {
+function row(g,index,selected) {
   const percent=Math.round(rate(g)*100);
   const cost=!g.full?'—':money(price(g));
   const [agent,owner]=g.agent.split(' (');
   const version=owner ? owner.slice(0,-1) : g.version;
-  const mobileValue={price:cost,seconds:g.seconds+' s',fields:g.fields+'/'+g.of}[$('metric').value];
+  const mobileValue={price:cost,seconds:g.seconds+' s',fields:g.fields+'/'+g.of}[selected];
   return `<tr class="entry">
     <td class="num">${index+1}</td>
     <th scope="row"><div class="agent">${tile(marks[g.key])}<div>${safe(agent)}<small class="version">${safe(version)}</small><small class="compact">${label(g)}${owner?" · "+safe(version):""}</small></div></div></th>
@@ -65,24 +65,50 @@ function row(g,index) {
   </tr>
   <tr class="extra"><td colspan="7">${details(g)}</td></tr>`;
 }
-function draw(){
-  const groups=[...boards[view]].sort(compare);
+// Shared by the static publication and the interactive leaderboard.
+function results(data, selected='success'){
+  const groups=[...data[view]].sort(compare);
   const count=groups.reduce((n,g)=>n+g.n,0);
-  $('summary').textContent=groups.length+' setups  ·  '+count+' runs  ·  '+groups[0].of/groups[0].n+' fields per form  ·  10 min limit';
-  $('limit').textContent={
+  const summary=groups.length+' setups  ·  '+count+' runs  ·  '+groups[0].of/groups[0].n+' fields per form  ·  10 min limit';
+  let limit={
     linux:'Each setup saw the same five fictional CVs in Chromium. Five attempts are too few to establish a reliable ranking.',
     mac:'“Plan” indicates subscription pricing. Qwen3.8 had one attempt and GPT-6 Luna had four, including one repeat. All other setups had three attempts.',
     jump:'Five bookings per setup. Agents read messages and choose the cheapest qualifying jump, including gear fees.',
     small:'Qwen3.5 9B ran locally on the test machine. No form was fully correct, so cost per success is undefined.'
   }[view];
-  if(view==='linux') $('limit').insertAdjacentHTML('beforeend',
-    ' <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>');
-  $('takeaway').textContent={
+  if(view==='linux') limit+=
+    ' <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>';
+  const takeaway={
     linux:'Claude Opus 5.6 got all 225 fields right across Kalino, OpenSky and TuriX. In Kalino, DeepSeek V4.1 Flash completed four of five applications correctly at $0.03 per correct form, compared with $0.35 for Opus.',
     mac:'OpenAI Skydive completed all three applications correctly with a median time of 24 seconds. Kalino and Freefall with Claude Opus 5.6 also got all three right, in 68 and 71 seconds respectively. We used different CVs and hardware on Linux, so compare times within this table.',
     jump:'TuriX with Kimi K3.1 Pro got all five bookings right after completing just one of five job applications correctly. We ran this task on Linux only. OpenAI Skydive did not participate.',
     small:'Qwen3.5 9B ran on the same machine as the browser. In Kalino, it saved four bookings and chose the first jump listed each time. In TuriX, it timed out on all five attempts.'
   }[view];
+  // Equal success rates share a place. The stored order breaks display ties by fields and time.
+  const scores=groups.map((g,i)=>row(g,sort==='success' ?
+    groups.findIndex(other=>rate(other)===rate(g)) : i,selected)).join('\n');
+  return {summary,limit,takeaway,scores};
+}
+
+function findings(data){
+  const kalino=name=>data.linux.find(g=>g.key==='kalino' && g.model.startsWith(name));
+  const deep=kalino('DeepSeek'), opus=kalino('Claude');
+  const compare=[deep,opus].map(g=>`<div class="comparison"><span>${label(g)} · ${g.full}/${g.n}</span><b>${money(price(g))}</b></div><div class="stripe"><i style="width:${price(g)/price(opus)*100}%"></i></div>`).join('')+'<figcaption>Model cost per correct application</figcaption>';
+  const evidence=github+encodeURI(deep.attempts.find(r=>r.seed==='101').file);
+  const skills=data.skills.map(g=>`<tr><th scope="row">${safe(g.agent)}<small>${label(g)}</small></th>${g.skills.map(([n,d])=>`<td style="background:rgba(34,126,244,${d?n/d*.23:0})">${d?n+'/'+d:'—'}</td>`).join('')}</tr>`).join('');
+  return {compare,evidence,skills};
+}
+
+function draw(){
+  const result=results(boards,$('metric').value);
+  $('scores').tBodies[0].innerHTML=result.scores;
+  $('summary').textContent=result.summary;
+  $('limit').innerHTML=result.limit;
+  const takeaway=$('takeaway') || $('caveat');
+  if(takeaway){
+    takeaway.hidden=false;
+    takeaway.textContent=result.takeaway;
+  }
   $('linux').setAttribute('aria-pressed',view!=='mac');
   $('mac').setAttribute('aria-pressed',view==='mac');
   $('mac').disabled=!['linux','mac'].includes(view);
@@ -92,9 +118,6 @@ function draw(){
     button.querySelector('svg')?.remove();
     button.insertAdjacentHTML('beforeend',icon(active?'sortdir':'sort'));
   }
-  // Equal success rates share a place. The stored order breaks display ties by fields and time.
-  $('scores').tBodies[0].innerHTML=groups.map((g,i)=>row(g,sort==='success' ?
-    groups.findIndex(other=>rate(other)===rate(g)) : i)).join('');
 }
 function change(next){
   view=next;
@@ -102,23 +125,52 @@ function change(next){
   $('task').value=['mac','linux'].includes(view)?'cv':view;
   draw();
 }
-$('linux').onclick=()=>{if(view==='mac')change('linux')};
-$('mac').onclick=()=>change('mac');
-$('task').onchange=e=>change(e.target.value==='cv'?'linux':e.target.value);
-document.querySelectorAll('[data-sort]').forEach(button=>button.onclick=()=>{
-  const key=button.dataset.sort;
-  direction=key===sort?-direction:ascending(key);
-  sort=key;
-  if(!['model','agent'].includes(key)) $('metric').value=key;
-  draw();
-});
-$('metric').onchange=e=>{
-  sort=e.target.value; direction=ascending(sort); draw();
-};
-change('linux');
 
-const kalino=name=>boards.linux.find(g=>g.key==='kalino' && g.model.startsWith(name));
-const deep=kalino('DeepSeek'), opus=kalino('Claude');
-$('compare').innerHTML=[deep,opus].map(g=>`<div class="comparison"><span>${label(g)} · ${g.full}/${g.n}</span><b>${money(price(g))}</b></div><div class="stripe"><i style="width:${price(g)/price(opus)*100}%"></i></div>`).join('')+'<figcaption>Model cost per correct application</figcaption>';
-$('evidence').href=github+deep.attempts.find(r=>r.seed==='101').file;
-$('skills').innerHTML=boards.skills.map(g=>`<tr><th scope="row">${safe(g.agent)}<small>${label(g)}</small></th>${g.skills.map(([n,d])=>`<td style="background:rgba(34,126,244,${d?n/d*.23:0})">${d?n+'/'+d:'—'}</td>`).join('')}</tr>`).join('');
+// Older Pages HTML can outlive its unversioned script in browser caches.
+function upgradeLegacyPage(){
+  if(!$('expand')) return;
+  $('expand').remove();
+  $('scores').caption.textContent='Computer-use results and individual runs.';
+  document.querySelector('#scores th:last-child .sr')?.closest('th').remove();
+  $('outcomes')?.closest('article').remove();
+  const old=document.querySelector('details.skills');
+  if(old){
+    const section=document.createElement('section');
+    section.className='skills';
+    section.innerHTML='<h3>Which fields were hardest?</h3>';
+    old.querySelector('summary')?.remove();
+    section.append(...old.children);
+    old.replaceWith(section);
+  }
+}
+
+function activate(){
+  upgradeLegacyPage();
+  $('linux').onclick=()=>{if(view==='mac')change('linux')};
+  $('mac').onclick=()=>change('mac');
+  $('task').onchange=e=>change(e.target.value==='cv'?'linux':e.target.value);
+  document.querySelectorAll('[data-sort]').forEach(button=>button.onclick=()=>{
+    const key=button.dataset.sort;
+    direction=key===sort?-direction:ascending(key);
+    sort=key;
+    if(!['model','agent'].includes(key)) $('metric').value=key;
+    draw();
+  });
+  $('metric').onchange=e=>{
+    sort=e.target.value; direction=ascending(sort); draw();
+  };
+  change('linux');
+  $('leaderboard').classList.remove('static');
+  $('scores').tHead.removeAttribute('inert');
+  const content=findings(boards);
+  $('compare').innerHTML=content.compare;
+  $('evidence').href=content.evidence;
+  $('skills').innerHTML=content.skills;
+}
+
+if(typeof document==='undefined'){
+  const data=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+  process.stdout.write(JSON.stringify({...results(data),...findings(data)}));
+}else if(typeof boards!=='undefined'){
+  activate();
+}

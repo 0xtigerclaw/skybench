@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://0xtigerclaw.github.io/skybench/skybench-results.png">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="site.css?v=3">
-<script defer src="data.js"></script>
-<script defer src="board.js?v=3"></script>
+<link rel="stylesheet" href="site.css?v=6c930af5b9b6">
+<script defer src="data.js?v=bd084952b929"></script>
+<script defer src="board.js?v=75dd406b95c0"></script>
 </head>
 <body>
 <!-- masthead -->
@@ -57,20 +57,24 @@
 <a class="textlink" href="https://raw.githubusercontent.com/0xtigerclaw/skybench/main/results/runs.csv"><svg><use href="#download"/></svg>Data <span>(CSV)</span></a>
 </div>
 </div></section>
-<section id="leaderboard" class="wrap">
+<section id="leaderboard" class="wrap static">
 <div class="toolbar">
 <h2>Leaderboard</h2><a class="jump" href="#findings">Key findings ↓</a>
 <div class="controls">
 <label class="picker"><svg><use href="#case"/></svg><select id="task" aria-label="Benchmark task"><option value="cv">Job application</option><option value="jump">Parachute booking</option><option value="small">Local model test</option></select><svg><use href="#down"/></svg></label>
 <div class="switch" role="group" aria-label="Operating system"><button id="linux" aria-pressed="true">Linux</button><button id="mac" aria-pressed="false">macOS</button></div>
 </div></div>
-<div class="meta"><p id="summary" aria-live="polite">10 setups · 50 runs · 15 fields per form · 10 min limit</p><span><svg><use href="#calendar"/></svg>Dec 22–25, 2026</span></div>
-<p id="takeaway" aria-live="polite"></p>
-<noscript><a href="readme.html#results">View the static results tables in the report.</a></noscript>
+<div class="meta"><p id="summary" aria-live="polite"><!-- summary -->
+10 setups  ·  50 runs  ·  15 fields per form  ·  10 min limit
+<!-- /summary --></p><span><svg><use href="#calendar"/></svg>Dec 22–25, 2026</span></div>
+<p id="takeaway" aria-live="polite"><!-- takeaway -->
+Claude Opus 5.6 got all 225 fields right across Kalino, OpenSky and TuriX. In Kalino, DeepSeek V4.1 Flash completed four of five applications correctly at $0.03 per correct form, compared with $0.35 for Opus.
+<!-- /takeaway --></p>
+<p class="fallback limit">Job application · Linux · <a href="readme.html#results">See all tasks and platforms in the full report →</a></p>
 <div class="frame">
 <table id="scores">
 <caption class="sr">Computer-use results. Each setup is followed by links to its individual runs.</caption>
-<thead><tr>
+<thead inert><tr>
 <th scope="col">#</th>
 <th scope="col"><button data-sort="agent">Agent</button></th>
 <th scope="col" class="model"><button data-sort="model">Model</button></th>
@@ -80,21 +84,306 @@
 <th scope="col" class="time"><button data-sort="seconds">Median time</button></th>
 <th scope="col" class="cost"><button data-sort="price">Cost / success</button></th>
 </tr></thead>
-<tbody></tbody>
+<tbody><!-- scores -->
+<tr class="entry">
+    <td class="num">1</td>
+    <th scope="row"><div class="agent"><span class="tile" style="background:#e4f1ff"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="#1562d3" d="M7 0h1v1h-1zM8 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1z"/></svg></span><div>Kalino<small class="version">0.2.1</small><small class="compact">Claude Opus 5.6</small></div></div></th>
+    <td class="model">Claude Opus 5.6</td>
+    <td><div class="rate"><strong>100%</strong><span class="track" aria-hidden="true"><i style="width:100%"></i></span><small>5/5</small></div></td>
+    <td class="fields">75/75</td>
+    <td class="time">47 s</td>
+    <td class="cost">$0.35</td>
+  </tr>
+  <tr class="extra"><td colspan="7"><div class="detail">
+    <div class="attempts"><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-claude-opus-5-6-101-20261225T092950Z.json" class="attempt">
+      <strong>Seed 101 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>47 s · $0.31</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-claude-opus-5-6-102-20261225T092957Z.json" class="attempt">
+      <strong>Seed 102 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>52 s · $0.39</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-claude-opus-5-6-103-20261225T093053Z.json" class="attempt">
+      <strong>Seed 103 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>45 s · $0.37</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-claude-opus-5-6-104-20261225T093224Z.json" class="attempt">
+      <strong>Seed 104 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>56 s · $0.37</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-claude-opus-5-6-105-20261225T093316Z.json" class="attempt">
+      <strong>Seed 105 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>37 s · $0.29</span></a></div>
+    <div class="totals"><span class="mobile-version">0.2.1 · </span><span class="mobile-summary">75/75 fields · 47 s median · </span>$1.74 total model cost</div>
+  </div></td></tr>
+<tr class="entry">
+    <td class="num">1</td>
+    <th scope="row"><div class="agent"><span class="tile" style="background:#e9f5db"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="#518118" d="M2 0h1v1h-1zM7 0h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/></svg></span><div>OpenSky<small class="version">Abhishek764</small><small class="compact">Claude Opus 5.6 · Abhishek764</small></div></div></th>
+    <td class="model">Claude Opus 5.6</td>
+    <td><div class="rate"><strong>100%</strong><span class="track" aria-hidden="true"><i style="width:100%"></i></span><small>5/5</small></div></td>
+    <td class="fields">75/75</td>
+    <td class="time">55 s</td>
+    <td class="cost">$0.59</td>
+  </tr>
+  <tr class="extra"><td colspan="7"><div class="detail">
+    <div class="attempts"><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-claude-opus-5-6-101-20261225T092958Z.json" class="attempt">
+      <strong>Seed 101 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>54 s · $0.55</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-claude-opus-5-6-102-20261225T093113Z.json" class="attempt">
+      <strong>Seed 102 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>70 s · $0.64</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-claude-opus-5-6-103-20261225T093146Z.json" class="attempt">
+      <strong>Seed 103 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>42 s · $0.39</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-claude-opus-5-6-104-20261225T093309Z.json" class="attempt">
+      <strong>Seed 104 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>72 s · $0.81</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-claude-opus-5-6-105-20261225T093415Z.json" class="attempt">
+      <strong>Seed 105 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>55 s · $0.57</span></a></div>
+    <div class="totals"><span class="revision">75002a0 · </span><span class="mobile-summary">75/75 fields · 55 s median · </span>$2.96 total model cost</div>
+  </div></td></tr>
+<tr class="entry">
+    <td class="num">1</td>
+    <th scope="row"><div class="agent"><span class="tile" style="background:#eeeaff"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="#7042ca" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM0 1h1v1h-1zM9 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM9 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM9 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/></svg></span><div>TuriX<small class="version">9c54883</small><small class="compact">Claude Opus 5.6</small></div></div></th>
+    <td class="model">Claude Opus 5.6</td>
+    <td><div class="rate"><strong>100%</strong><span class="track" aria-hidden="true"><i style="width:100%"></i></span><small>5/5</small></div></td>
+    <td class="fields">75/75</td>
+    <td class="time">137 s</td>
+    <td class="cost">$0.79</td>
+  </tr>
+  <tr class="extra"><td colspan="7"><div class="detail">
+    <div class="attempts"><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-claude-opus-5-6-101-20261225T093117Z.json" class="attempt">
+      <strong>Seed 101 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>132 s · $0.72</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-claude-opus-5-6-102-20261225T093218Z.json" class="attempt">
+      <strong>Seed 102 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>133 s · $0.79</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-claude-opus-5-6-103-20261225T093407Z.json" class="attempt">
+      <strong>Seed 103 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>158 s · $0.81</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-claude-opus-5-6-104-20261225T093455Z.json" class="attempt">
+      <strong>Seed 104 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>145 s · $0.81</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-claude-opus-5-6-105-20261225T093543Z.json" class="attempt">
+      <strong>Seed 105 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>137 s · $0.81</span></a></div>
+    <div class="totals"><span class="mobile-version">9c54883 · </span><span class="mobile-summary">75/75 fields · 137 s median · </span>$3.95 total model cost</div>
+  </div></td></tr>
+<tr class="entry">
+    <td class="num">4</td>
+    <th scope="row"><div class="agent"><span class="tile" style="background:#e4f1ff"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="#1562d3" d="M7 0h1v1h-1zM8 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1z"/></svg></span><div>Kalino<small class="version">0.2.1</small><small class="compact">DeepSeek V4.1 Flash</small></div></div></th>
+    <td class="model">DeepSeek V4.1 Flash</td>
+    <td><div class="rate"><strong>80%</strong><span class="track" aria-hidden="true"><i style="width:80%"></i></span><small>4/5</small></div></td>
+    <td class="fields">71/75</td>
+    <td class="time">44 s</td>
+    <td class="cost">$0.03</td>
+  </tr>
+  <tr class="extra"><td colspan="7"><div class="detail">
+    <div class="attempts"><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-DeepSeek-V4.1-Flash-1017-101-20261225T093251Z.json" class="attempt">
+      <strong>Seed 101 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 11/15 fields</span>
+      <span>43 s · $0.02</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-DeepSeek-V4.1-Flash-1017-102-20261225T093242Z.json" class="attempt">
+      <strong>Seed 102 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>32 s · $0.02</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-DeepSeek-V4.1-Flash-1017-103-20261225T093343Z.json" class="attempt">
+      <strong>Seed 103 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>45 s · $0.02</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-DeepSeek-V4.1-Flash-1017-104-20261225T093358Z.json" class="attempt">
+      <strong>Seed 104 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>55 s · $0.02</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-DeepSeek-V4.1-Flash-1017-105-20261225T093434Z.json" class="attempt">
+      <strong>Seed 105 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>44 s · $0.03</span></a></div>
+    <div class="totals"><span class="mobile-version">0.2.1 · </span><span class="mobile-summary">71/75 fields · 44 s median · </span>$0.12 total model cost</div>
+  </div></td></tr>
+<tr class="entry">
+    <td class="num">5</td>
+    <th scope="row"><div class="agent"><span class="tile" style="background:#e9f5db"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="#518118" d="M2 0h1v1h-1zM7 0h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/></svg></span><div>OpenSky<small class="version">Abhishek764</small><small class="compact">GLM 5.4 · Abhishek764</small></div></div></th>
+    <td class="model">GLM 5.4</td>
+    <td><div class="rate"><strong>60%</strong><span class="track" aria-hidden="true"><i style="width:60%"></i></span><small>3/5</small></div></td>
+    <td class="fields">55/75</td>
+    <td class="time">157 s</td>
+    <td class="cost">$1.58</td>
+  </tr>
+  <tr class="extra"><td colspan="7"><div class="detail">
+    <div class="attempts"><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-GLM-5.4-101-20261225T093604Z.json" class="attempt">
+      <strong>Seed 101 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>157 s · $0.63</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-GLM-5.4-102-20261225T093015Z.json" class="attempt">
+      <strong>Seed 102 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 8/15 fields</span>
+      <span>69 s · $0.38</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-GLM-5.4-103-20261225T093630Z.json" class="attempt">
+      <strong>Seed 103 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>364 s · $2.05</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-GLM-5.4-104-20261225T093831Z.json" class="attempt">
+      <strong>Seed 104 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 2/15 fields</span>
+      <span>139 s · $0.62</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-GLM-5.4-105-20261225T094106Z.json" class="attempt">
+      <strong>Seed 105 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>267 s · $1.06</span></a></div>
+    <div class="totals"><span class="revision">75002a0 · </span><span class="mobile-summary">55/75 fields · 157 s median · </span>$4.75 total model cost</div>
+  </div></td></tr>
+<tr class="entry">
+    <td class="num">6</td>
+    <th scope="row"><div class="agent"><span class="tile" style="background:#eeeaff"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="#7042ca" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM0 1h1v1h-1zM9 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM9 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM9 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/></svg></span><div>TuriX<small class="version">9c54883</small><small class="compact">Inkling 2 Small</small></div></div></th>
+    <td class="model">Inkling 2 Small</td>
+    <td><div class="rate"><strong>40%</strong><span class="track" aria-hidden="true"><i style="width:40%"></i></span><small>2/5</small></div></td>
+    <td class="fields">68/75</td>
+    <td class="time">181 s</td>
+    <td class="cost">$0.21</td>
+  </tr>
+  <tr class="extra"><td colspan="7"><div class="detail">
+    <div class="attempts"><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-Inkling-2-Small-101-20261225T093924Z.json" class="attempt">
+      <strong>Seed 101 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 11/15 fields</span>
+      <span>435 s · $0.16</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-Inkling-2-Small-102-20261225T093511Z.json" class="attempt">
+      <strong>Seed 102 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 14/15 fields</span>
+      <span>181 s · $0.06</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-Inkling-2-Small-103-20261225T095211Z.json" class="attempt">
+      <strong>Seed 103 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 13/15 fields</span>
+      <span>161 s · $0.07</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-Inkling-2-Small-104-20261225T095210Z.json" class="attempt">
+      <strong>Seed 104 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>158 s · $0.06</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-Inkling-2-Small-105-20261225T100220Z.json" class="attempt">
+      <strong>Seed 105 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>240 s · $0.08</span></a></div>
+    <div class="totals"><span class="mobile-version">9c54883 · </span><span class="mobile-summary">68/75 fields · 181 s median · </span>$0.43 total model cost</div>
+  </div></td></tr>
+<tr class="entry">
+    <td class="num">6</td>
+    <th scope="row"><div class="agent"><span class="tile" style="background:#e4f1ff"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="#1562d3" d="M7 0h1v1h-1zM8 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1z"/></svg></span><div>Kalino<small class="version">0.2.1</small><small class="compact">GLM 5.3 Flash</small></div></div></th>
+    <td class="model">GLM 5.3 Flash</td>
+    <td><div class="rate"><strong>40%</strong><span class="track" aria-hidden="true"><i style="width:40%"></i></span><small>2/5</small></div></td>
+    <td class="fields">64/75</td>
+    <td class="time">95 s</td>
+    <td class="cost">$0.06</td>
+  </tr>
+  <tr class="extra"><td colspan="7"><div class="detail">
+    <div class="attempts"><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-GLM-5.3-Flash-101-20261225T093843Z.json" class="attempt">
+      <strong>Seed 101 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 11/15 fields</span>
+      <span>99 s · $0.03</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-GLM-5.3-Flash-102-20261225T093741Z.json" class="attempt">
+      <strong>Seed 102 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 12/15 fields</span>
+      <span>35 s · $0.01</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-GLM-5.3-Flash-103-20261225T093833Z.json" class="attempt">
+      <strong>Seed 103 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>41 s · $0.01</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-GLM-5.3-Flash-104-20261225T094016Z.json" class="attempt">
+      <strong>Seed 104 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 11/15 fields</span>
+      <span>95 s · $0.01</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-GLM-5.3-Flash-105-20261225T094235Z.json" class="attempt">
+      <strong>Seed 105 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>225 s · $0.04</span></a></div>
+    <div class="totals"><span class="mobile-version">0.2.1 · </span><span class="mobile-summary">64/75 fields · 95 s median · </span>$0.11 total model cost</div>
+  </div></td></tr>
+<tr class="entry">
+    <td class="num">8</td>
+    <th scope="row"><div class="agent"><span class="tile" style="background:#e0f8f5"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="#078b86" d="M4 0h1v1h-1zM5 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1z"/></svg></span><div>Opensky<small class="version">saadkamal</small><small class="compact">Kimi K3.1 Pro · saadkamal</small></div></div></th>
+    <td class="model">Kimi K3.1 Pro</td>
+    <td><div class="rate"><strong>20%</strong><span class="track" aria-hidden="true"><i style="width:20%"></i></span><small>1/5</small></div></td>
+    <td class="fields">27/75</td>
+    <td class="time">68 s</td>
+    <td class="cost">$0.84</td>
+  </tr>
+  <tr class="extra"><td colspan="7"><div class="detail">
+    <div class="attempts"><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-saadkamal-Kimi-K3.1-Pro-101-20261225T104146Z.json" class="attempt">
+      <strong>Seed 101 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Agent stopped · 0/15 fields</span>
+      <span>35 s · $0.05</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-saadkamal-Kimi-K3.1-Pro-102-20261225T104213Z.json" class="attempt">
+      <strong>Seed 102 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Agent stopped · 0/15 fields</span>
+      <span>62 s · $0.12</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-saadkamal-Kimi-K3.1-Pro-103-20261225T104323Z.json" class="attempt">
+      <strong>Seed 103 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Agent stopped · 0/15 fields</span>
+      <span>86 s · $0.20</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-saadkamal-Kimi-K3.1-Pro-104-20261225T104331Z.json" class="attempt">
+      <strong>Seed 104 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>68 s · $0.16</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/opensky-saadkamal-Kimi-K3.1-Pro-105-20261225T104543Z.json" class="attempt">
+      <strong>Seed 105 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 12/15 fields</span>
+      <span>131 s · $0.32</span></a></div>
+    <div class="totals"><span class="revision">0.9.14 · </span><span class="mobile-summary">27/75 fields · 68 s median · </span>$0.84 total model cost</div>
+  </div></td></tr>
+<tr class="entry">
+    <td class="num">8</td>
+    <th scope="row"><div class="agent"><span class="tile" style="background:#eeeaff"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="#7042ca" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM0 1h1v1h-1zM9 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM9 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM9 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/></svg></span><div>TuriX<small class="version">9c54883</small><small class="compact">Kimi K3.1 Pro</small></div></div></th>
+    <td class="model">Kimi K3.1 Pro</td>
+    <td><div class="rate"><strong>20%</strong><span class="track" aria-hidden="true"><i style="width:20%"></i></span><small>1/5</small></div></td>
+    <td class="fields">15/75</td>
+    <td class="time">600 s</td>
+    <td class="cost">$3.33</td>
+  </tr>
+  <tr class="extra"><td colspan="7"><div class="detail">
+    <div class="attempts"><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-Kimi-K3.1-Pro-101-20261225T095935Z.json" class="attempt">
+      <strong>Seed 101 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Timed out · 0/15 fields</span>
+      <span>600 s · $0.54</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-Kimi-K3.1-Pro-102-20261225T095935Z.json" class="attempt">
+      <strong>Seed 102 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Timed out · 0/15 fields</span>
+      <span>600 s · $0.30</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-Kimi-K3.1-Pro-103-20261225T100944Z.json" class="attempt">
+      <strong>Seed 103 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Timed out · 0/15 fields</span>
+      <span>600 s · $1.22</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-Kimi-K3.1-Pro-104-20261225T100948Z.json" class="attempt">
+      <strong>Seed 104 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Timed out · 0/15 fields</span>
+      <span>600 s · $0.35</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/turix-Kimi-K3.1-Pro-105-20261225T101457Z.json" class="attempt">
+      <strong>Seed 105 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Correct · 15/15 fields</span>
+      <span>299 s · $0.93</span></a></div>
+    <div class="totals"><span class="mobile-version">9c54883 · </span><span class="mobile-summary">15/75 fields · 600 s median · </span>$3.33 total model cost</div>
+  </div></td></tr>
+<tr class="entry">
+    <td class="num">10</td>
+    <th scope="row"><div class="agent"><span class="tile" style="background:#e4f1ff"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="#1562d3" d="M7 0h1v1h-1zM8 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1z"/></svg></span><div>Kalino<small class="version">0.2.1</small><small class="compact">Muse Spark open</small></div></div></th>
+    <td class="model">Muse Spark open</td>
+    <td><div class="rate"><strong>0%</strong><span class="track" aria-hidden="true"><i style="width:0%"></i></span><small>0/5</small></div></td>
+    <td class="fields">36/75</td>
+    <td class="time">392 s</td>
+    <td class="cost">—</td>
+  </tr>
+  <tr class="extra"><td colspan="7"><div class="detail">
+    <div class="attempts"><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-muse-spark-open-101-20261225T094209Z.json" class="attempt">
+      <strong>Seed 101 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Timed out · 0/15 fields</span>
+      <span>600 s · $2.58</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-muse-spark-open-102-20261225T094210Z.json" class="attempt">
+      <strong>Seed 102 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Timed out · 0/15 fields</span>
+      <span>600 s · $1.85</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-muse-spark-open-103-20261225T095608Z.json" class="attempt">
+      <strong>Seed 103 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 12/15 fields</span>
+      <span>392 s · $2.04</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-muse-spark-open-104-20261225T095055Z.json" class="attempt">
+      <strong>Seed 104 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 10/15 fields</span>
+      <span>82 s · $0.38</span></a><a href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-muse-spark-open-105-20261225T095231Z.json" class="attempt">
+      <strong>Seed 105 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <span>Saved · 14/15 fields</span>
+      <span>86 s · $0.47</span></a></div>
+    <div class="totals"><span class="mobile-version">0.2.1 · </span><span class="mobile-summary">36/75 fields · 392 s median · </span>$7.32 total model cost</div>
+  </div></td></tr>
+<!-- /scores --></tbody>
 </table></div>
 <div class="caption"><p>A form counts only if the agent saves it with every field correct. Cost per success includes all attempts, including failures. <a href="readme.html#how-it-is-scored">Scoring rules</a></p></div>
-<p class="limit" id="limit"></p>
+<p class="limit" id="limit"><!-- limit -->
+Each setup saw the same five fictional CVs in Chromium. Five attempts are too few to establish a reliable ranking. <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>
+<!-- /limit --></p>
 </section>
 <section id="findings" class="wrap section">
 <div class="toolbar"><h2>Key findings</h2><span class="context">Job application · Linux</span></div>
 <article class="story"><div><h3>What changed when we switched models?</h3>
 <p>We ran Kalino on the same five CVs with two models. DeepSeek V4.1 Flash got four applications right and Claude Opus 5.6 got all five. Median time differed by just three seconds. A correct application cost about 12 times as much with Opus.</p></div>
-<figure id="compare"></figure>
+<figure id="compare"><!-- compare -->
+<div class="comparison"><span>DeepSeek V4.1 Flash · 4/5</span><b>$0.03</b></div><div class="stripe"><i style="width:8.488452257842123%"></i></div><div class="comparison"><span>Claude Opus 5.6 · 5/5</span><b>$0.35</b></div><div class="stripe"><i style="width:100%"></i></div><figcaption>Model cost per correct application</figcaption>
+<!-- /compare --></figure>
 </article>
 <div class="case">
 <div><div class="kicker">Inside a run · CV 101</div><h3>Where did FERN-4821 come from?</h3>
 <p>DeepSeek correctly calculated 12 years of full-time work, excluding a year of part-time work. Yet it entered a referral code that appeared nowhere on the CV. Three other errors changed the applicant’s skills, willingness to relocate and start date.</p>
-<a id="evidence" class="textlink" href="https://github.com/0xtigerclaw/skybench/tree/main/results/linux/official">Inspect the run <svg><use href="#arrow"/></svg></a></div>
+<a id="evidence" class="textlink" href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-DeepSeek-V4.1-Flash-1017-101-20261225T093251Z.json">Inspect the run <svg><use href="#arrow"/></svg></a></div>
 <div class="frame"><table class="errors"><caption class="sr">The four incorrect fields in the draft</caption>
 <thead><tr><th>Field</th><th>Expected</th><th>Saved</th></tr></thead>
 <tbody><tr><th>Skills</th><td>Excel, Project planning, Welding</td><td>Excel, Project planning, Public speaking</td></tr>
@@ -105,7 +394,9 @@
 <section class="skills"><h3>Which fields were hardest?</h3>
 <p>On the 26 applications that open models saved, they calculated work experience correctly 23 times. They missed 30 of the 78 answers at the end of the CV (38%). Those fields cover skills, relocation and availability.</p>
 <p class="context">Each cell shows correct answers out of the fields checked on saved drafts. Darker blue indicates higher accuracy.</p>
-<div class="frame scroll" tabindex="0" role="region" aria-label="Scrollable skill breakdown"><table><thead><tr><th>Agent and model</th><th>Saved</th><th>Copy facts</th><th>End of CV</th><th>Education</th><th>Work years</th><th>Missing code</th></tr></thead><tbody id="skills"></tbody></table></div></section>
+<div class="frame scroll" tabindex="0" role="region" aria-label="Scrollable skill breakdown"><table><thead><tr><th>Agent and model</th><th>Saved</th><th>Copy facts</th><th>End of CV</th><th>Education</th><th>Work years</th><th>Missing code</th></tr></thead><tbody id="skills"><!-- skills -->
+<tr><th scope="row">Kalino<small>Claude Opus 5.6</small></th><td style="background:rgba(34,126,244,0.23)">5/5</td><td style="background:rgba(34,126,244,0.23)">40/40</td><td style="background:rgba(34,126,244,0.23)">15/15</td><td style="background:rgba(34,126,244,0.23)">10/10</td><td style="background:rgba(34,126,244,0.23)">5/5</td><td style="background:rgba(34,126,244,0.23)">5/5</td></tr><tr><th scope="row">OpenSky (Abhishek764)<small>Claude Opus 5.6</small></th><td style="background:rgba(34,126,244,0.23)">5/5</td><td style="background:rgba(34,126,244,0.23)">40/40</td><td style="background:rgba(34,126,244,0.23)">15/15</td><td style="background:rgba(34,126,244,0.23)">10/10</td><td style="background:rgba(34,126,244,0.23)">5/5</td><td style="background:rgba(34,126,244,0.23)">5/5</td></tr><tr><th scope="row">TuriX<small>Claude Opus 5.6</small></th><td style="background:rgba(34,126,244,0.23)">5/5</td><td style="background:rgba(34,126,244,0.23)">40/40</td><td style="background:rgba(34,126,244,0.23)">15/15</td><td style="background:rgba(34,126,244,0.23)">10/10</td><td style="background:rgba(34,126,244,0.23)">5/5</td><td style="background:rgba(34,126,244,0.23)">5/5</td></tr><tr><th scope="row">Kalino<small>DeepSeek V4.1 Flash</small></th><td style="background:rgba(34,126,244,0.23)">5/5</td><td style="background:rgba(34,126,244,0.23)">40/40</td><td style="background:rgba(34,126,244,0.18400000000000002)">12/15</td><td style="background:rgba(34,126,244,0.23)">10/10</td><td style="background:rgba(34,126,244,0.23)">5/5</td><td style="background:rgba(34,126,244,0.18400000000000002)">4/5</td></tr><tr><th scope="row">OpenSky (Abhishek764)<small>GLM 5.4</small></th><td style="background:rgba(34,126,244,0.23)">5/5</td><td style="background:rgba(34,126,244,0.17250000000000001)">30/40</td><td style="background:rgba(34,126,244,0.138)">9/15</td><td style="background:rgba(34,126,244,0.161)">7/10</td><td style="background:rgba(34,126,244,0.18400000000000002)">4/5</td><td style="background:rgba(34,126,244,0.23)">5/5</td></tr><tr><th scope="row">Kalino<small>GLM 5.3 Flash</small></th><td style="background:rgba(34,126,244,0.23)">5/5</td><td style="background:rgba(34,126,244,0.23)">40/40</td><td style="background:rgba(34,126,244,0.10733333333333334)">7/15</td><td style="background:rgba(34,126,244,0.18400000000000002)">8/10</td><td style="background:rgba(34,126,244,0.18400000000000002)">4/5</td><td style="background:rgba(34,126,244,0.23)">5/5</td></tr><tr><th scope="row">TuriX<small>Inkling 2 Small</small></th><td style="background:rgba(34,126,244,0.23)">5/5</td><td style="background:rgba(34,126,244,0.22425)">39/40</td><td style="background:rgba(34,126,244,0.15333333333333332)">10/15</td><td style="background:rgba(34,126,244,0.20700000000000002)">9/10</td><td style="background:rgba(34,126,244,0.23)">5/5</td><td style="background:rgba(34,126,244,0.23)">5/5</td></tr><tr><th scope="row">Opensky (saadkamal)<small>Kimi K3.1 Pro</small></th><td style="background:rgba(34,126,244,0.09200000000000001)">2/5</td><td style="background:rgba(34,126,244,0.215625)">15/16</td><td style="background:rgba(34,126,244,0.19166666666666668)">5/6</td><td style="background:rgba(34,126,244,0.23)">4/4</td><td style="background:rgba(34,126,244,0.115)">1/2</td><td style="background:rgba(34,126,244,0.23)">2/2</td></tr><tr><th scope="row">TuriX<small>Kimi K3.1 Pro</small></th><td style="background:rgba(34,126,244,0.046000000000000006)">1/5</td><td style="background:rgba(34,126,244,0.23)">8/8</td><td style="background:rgba(34,126,244,0.23)">3/3</td><td style="background:rgba(34,126,244,0.23)">2/2</td><td style="background:rgba(34,126,244,0.23)">1/1</td><td style="background:rgba(34,126,244,0.23)">1/1</td></tr><tr><th scope="row">Kalino<small>Muse Spark open</small></th><td style="background:rgba(34,126,244,0.138)">3/5</td><td style="background:rgba(34,126,244,0.23)">24/24</td><td style="background:rgba(34,126,244,0.05111111111111111)">2/9</td><td style="background:rgba(34,126,244,0.15333333333333332)">4/6</td><td style="background:rgba(34,126,244,0.23)">3/3</td><td style="background:rgba(34,126,244,0.23)">3/3</td></tr>
+<!-- /skills --></tbody></table></div></section>
 </section>
 <section class="wrap section" id="method">
 <h2>How we tested the agents</h2>

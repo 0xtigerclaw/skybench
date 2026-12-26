@@ -1,6 +1,6 @@
 """Fills in the tables of LINUX-RESULTS.md and docs/index.html from results/runs.csv.
 Usage: python3 cloud/publish.py"""
-import csv, json, re, runpy, statistics
+import csv, hashlib, html, json, re, runpy, statistics, subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -129,7 +129,7 @@ fill(md, 'table', table(linux)); fill(md, 'practice', practice); fill(md, 'mac',
 fill(HERE / 'README.md', 'table', table(linux)); fill(HERE / 'README.md', 'jump', table(jump))
 fill(HERE / 'README.md', 'mac', table(mac)); fill(HERE / 'README.md', 'small', table(small)); fill(HERE / 'README.md', 'skills', skills())
 fill(HERE / 'README.md', 'value', value())
-# Each expandable row points back to the individual, already public run records.
+# Each leaderboard row points back to the individual, already public run records.
 def board(grouped, records):
     def details(g):
         runs = sorted((r for r in records if AGENTS[r['agent']] == g['agent'] and model(r['model']) == g['model']),
@@ -145,4 +145,19 @@ boards = dict(linux=board(linux, pick('linux', 'official')),
               small=board(small, pick('linux', 'small', 'jump-desk')),
               skills=skill_rows())
 (HERE / 'docs/data.js').write_text('const boards = ' + json.dumps(boards, indent=2) + ';\n')
+# Pre-render the initial view with the same renderer as the browser.
+docs = HERE / 'docs'
+index = docs / 'index.html'
+rendered = json.loads(subprocess.check_output(
+    ['node', str(docs / 'board.js')], input=json.dumps(boards), text=True))
+for name in ('summary', 'takeaway', 'limit', 'scores', 'compare', 'skills'):
+    fill(index, name, rendered[name])
+page = re.sub(r'id="evidence" class="textlink" href="[^"]*"',
+              f'id="evidence" class="textlink" href="{html.escape(rendered["evidence"])}"',
+              index.read_text())
+# A changed asset gets a fresh URL even if a previous release is still cached.
+for asset in ('board.js', 'data.js', 'site.css'):
+    version = hashlib.sha256((docs / asset).read_bytes()).hexdigest()[:12]
+    page = re.sub(re.escape(asset) + r'(?:\?v=\w+)?(?=")', f'{asset}?v={version}', page)
+index.write_text(page)
 runpy.run_path(str(HERE / 'cloud/readme_page.py'))
