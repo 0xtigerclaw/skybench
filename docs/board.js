@@ -24,7 +24,7 @@ const price = g => g.total == null || !g.full ? null : g.total/g.full;
 const label = g => g.model === 'not stated' ? 'Undisclosed' : safe(g.model);
 const metric = {success:rate,fields:g=>g.fields/g.of,price,seconds:g=>g.seconds,agent:g=>g.agent,model:g=>g.model};
 const ascending = key => ['success','fields'].includes(key) ? -1 : 1;
-let view = 'linux', sort = 'success', direction = -1;
+let view = 'all', sort = 'success', direction = -1;
 const outcomes = {submitted:'Saved',timeout:'Timed out',agent_ended:'Agent stopped',stopped:'Stopped'};
 
 function compare(a,b) {
@@ -44,11 +44,25 @@ function details(g) {
   const total=g.total==null?'Subscription plan':money(g.total)+' total model cost';
   return `<div class="detail">
     <div class="attempts">${links}</div>
-    <div class="totals"><span class="${g.agent.includes('(')?'revision':'mobile-version'}">${safe(g.version)} · </span><span class="mobile-summary">${g.fields}/${g.of} fields · ${g.seconds} s median · </span>${total}</div>
+    <div class="totals"><span class="revision">${safe(g.version)} · </span>${total}</div>
   </div>`;
 }
 
-function row(g,index,selected) {
+const platform = {mac:'macOS',linux:'Linux',jump:'Linux',small:'Linux'};
+const tasks = {mac:'Job application',linux:'Job application',jump:'Parachute booking',small:'Local model test'};
+const runId = (key,g) => [key,g.key,g.model].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+
+function runLog(data){
+  return Object.keys(tasks).map(key=>{
+    const setups=data[key].map(g=>`<article id="${runId(key,g)}">
+      <h3>${safe(g.agent)} · ${label(g)}</h3>
+      <p>${tasks[key]} · ${platform[key]} · ${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.seconds} s median</p>
+      ${details(g)}</article>`).join('\n');
+    return `<section><h2>${tasks[key]} · ${platform[key]}</h2>${setups}</section>`;
+  }).join('\n');
+}
+
+function row(key,g,index,selected) {
   const percent=Math.round(rate(g)*100);
   const cost=!g.full?'—':money(price(g));
   const [agent,owner]=g.agent.split(' (');
@@ -56,38 +70,35 @@ function row(g,index,selected) {
   const mobileValue={price:cost,seconds:g.seconds+' s',fields:g.fields+'/'+g.of}[selected];
   return `<tr class="entry">
     <td class="num">${index+1}</td>
-    <th scope="row"><div class="agent">${tile(marks[g.key])}<div>${safe(agent)}<small class="version">${safe(version)}</small><small class="compact">${label(g)}${owner?" · "+safe(version):""}</small></div></div></th>
+    <th scope="row"><a class="agent" href="runs.html#${runId(key,g)}" aria-label="View runs for ${safe(g.agent)} with ${label(g)} on ${platform[key]}">${tile(marks[g.key])}<div>${safe(agent)} ${icon("arrow")}<small class="version">${safe(version)}</small><small class="compact">${label(g)}${owner?" · "+safe(version):""}</small></div></a></th>
     <td class="model">${label(g)}</td>
     <td><div class="rate${mobileValue?' large-only':''}"><strong>${percent}%</strong><span class="track" aria-hidden="true"><i style="width:${percent}%"></i></span><small>${g.full}/${g.n}</small></div>${mobileValue?'<strong class="metric">'+mobileValue+'</strong>':''}</td>
     <td class="fields">${g.fields}/${g.of}</td>
     <td class="time">${g.seconds} s</td>
     <td class="cost">${cost}</td>
-  </tr>
-  <tr class="extra"><td colspan="7">${details(g)}</td></tr>`;
+  </tr>`;
 }
 // Shared by the static publication and the interactive leaderboard.
 function results(data, selected='success'){
-  const groups=[...data[view]].sort(compare);
-  const count=groups.reduce((n,g)=>n+g.n,0);
-  const summary=groups.length+' setups  ·  '+count+' runs  ·  '+groups[0].of/groups[0].n+' fields per form  ·  10 min limit';
-  let limit={
-    linux:'Each setup saw the same five fictional CVs in Chromium. Five attempts are too few to establish a reliable ranking.',
-    mac:'“Plan” indicates subscription pricing. Qwen3.8 had one attempt and GPT-6 Luna had four, including one repeat. All other setups had three attempts.',
-    jump:'Five bookings per setup. Agents read messages and choose the cheapest qualifying jump, including gear fees.',
-    small:'Qwen3.5 9B ran locally on the test machine. No form was fully correct, so cost per success is undefined.'
-  }[view];
-  if(view==='linux') limit+=
-    ' <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>';
-  const takeaway={
-    linux:'Claude Opus 5.6 got all 225 fields right across Kalino, OpenSky and TuriX. In Kalino, DeepSeek V4.1 Flash completed four of five applications correctly at $0.03 per correct form, compared with $0.35 for Opus.',
-    mac:'OpenAI Skydive completed all three applications correctly with a median time of 24 seconds. Kalino and Freefall with Claude Opus 5.6 also got all three right, in 68 and 71 seconds respectively. We used different CVs and hardware on Linux, so compare times within this table.',
-    jump:'TuriX with Kimi K3.1 Pro got all five bookings right after completing just one of five job applications correctly. We ran this task on Linux only. OpenAI Skydive did not participate.',
-    small:'Qwen3.5 9B ran on the same machine as the browser. In Kalino, it saved four bookings and chose the first jump listed each time. In TuriX, it timed out on all five attempts.'
-  }[view];
-  // Equal success rates share a place. The stored order breaks display ties by fields and time.
-  const scores=groups.map((g,i)=>row(g,sort==='success' ?
-    groups.findIndex(other=>rate(other)===rate(g)) : i,selected)).join('\n');
-  return {summary,limit,takeaway,scores};
+  const keys=view==='all'?['mac','linux']:[view];
+  const runs=groups=>groups.reduce((n,g)=>n+g.n,0);
+  const groups=keys.flatMap(key=>data[key]);
+  const summary=groups.length+' setups  ·  '+runs(groups)+' runs  ·  '+groups[0].of/groups[0].n+' fields per form  ·  10 min limit';
+  const notes=[];
+  if(view==='all') notes.push('We ranked macOS and Linux separately because the CVs and hardware differed.');
+  if(keys.includes('mac')) notes.push('“Plan” means subscription pricing. Qwen3.8 had one attempt and GPT-6 Luna had four, including one repeat. Other Mac setups had three.');
+  if(keys.includes('linux')) notes.push('Each Linux setup saw the same five fictional CVs. <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>');
+  if(view==='jump') notes.push('Agents read messages and chose the cheapest qualifying jump, including gear fees. Each setup attempted five bookings.');
+  if(view==='small') notes.push('Qwen3.5 9B ran locally. Neither setup completed a booking correctly, so cost per success is undefined.');
+
+  const scores=keys.map(key=>{
+    const sorted=[...data[key]].sort(compare);
+    const heading=`<tr class="platform"><th colspan="7">${platform[key]} <span>· ${key==='mac'?'Safari':'Chromium'} · ${runs(sorted)} runs</span></th></tr>`;
+    // Ties and sort order are local to each test environment.
+    return heading+sorted.map((g,i)=>row(key,g,sort==='success' ?
+      sorted.findIndex(other=>rate(other)===rate(g)) : i,selected)).join('\n');
+  }).join('\n');
+  return {summary,limit:notes.join(' '),scores};
 }
 
 function findings(data){
@@ -104,14 +115,10 @@ function draw(){
   $('scores').tBodies[0].innerHTML=result.scores;
   $('summary').textContent=result.summary;
   $('limit').innerHTML=result.limit;
-  const takeaway=$('takeaway') || $('caveat');
-  if(takeaway){
-    takeaway.hidden=false;
-    takeaway.textContent=result.takeaway;
+  for(const key of ['all','mac','linux']){
+    $(key).setAttribute('aria-pressed',view===key);
   }
-  $('linux').setAttribute('aria-pressed',view!=='mac');
-  $('mac').setAttribute('aria-pressed',view==='mac');
-  $('mac').disabled=!['linux','mac'].includes(view);
+  $('mac').parentElement.hidden=['jump','small'].includes(view);
   for(const button of document.querySelectorAll('[data-sort]')){
     const active=button.dataset.sort===sort;
     button.parentNode.setAttribute('aria-sort',active?(direction===1?'ascending':'descending'):'none');
@@ -122,12 +129,16 @@ function draw(){
 function change(next){
   view=next;
   sort='success'; direction=-1; $('metric').value='success';
-  $('task').value=['mac','linux'].includes(view)?'cv':view;
+  $('task').value=['jump','small'].includes(view)?view:'cv';
   draw();
 }
 
 // Older Pages HTML can outlive its unversioned script in browser caches.
 function upgradeLegacyPage(){
+  if(!$('all')){
+    $('mac').parentElement.insertAdjacentHTML('afterbegin','<button id="all">All</button>');
+  }
+  $('takeaway')?.remove();
   if(!$('expand')) return;
   $('expand').remove();
   $('scores').caption.textContent='Computer-use results and individual runs.';
@@ -146,9 +157,8 @@ function upgradeLegacyPage(){
 
 function activate(){
   upgradeLegacyPage();
-  $('linux').onclick=()=>{if(view==='mac')change('linux')};
-  $('mac').onclick=()=>change('mac');
-  $('task').onchange=e=>change(e.target.value==='cv'?'linux':e.target.value);
+  for(const key of ['all','mac','linux']) $(key).onclick=()=>change(key);
+  $('task').onchange=e=>change(e.target.value==='cv'?'all':e.target.value);
   document.querySelectorAll('[data-sort]').forEach(button=>button.onclick=()=>{
     const key=button.dataset.sort;
     direction=key===sort?-direction:ascending(key);
@@ -159,7 +169,7 @@ function activate(){
   $('metric').onchange=e=>{
     sort=e.target.value; direction=ascending(sort); draw();
   };
-  change('linux');
+  change('all');
   $('leaderboard').classList.remove('static');
   $('scores').tHead.removeAttribute('inert');
   const content=findings(boards);
@@ -170,7 +180,7 @@ function activate(){
 
 if(typeof document==='undefined'){
   const data=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
-  process.stdout.write(JSON.stringify({...results(data),...findings(data)}));
+  process.stdout.write(JSON.stringify({...results(data),...findings(data),runs:runLog(data)}));
 }else if(typeof boards!=='undefined'){
   activate();
 }

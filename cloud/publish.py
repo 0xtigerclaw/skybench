@@ -150,7 +150,7 @@ docs = HERE / 'docs'
 index = docs / 'index.html'
 rendered = json.loads(subprocess.check_output(
     ['node', str(docs / 'board.js')], input=json.dumps(boards), text=True))
-for name in ('summary', 'takeaway', 'limit', 'scores', 'compare', 'skills'):
+for name in ('summary', 'limit', 'scores', 'compare', 'skills'):
     fill(index, name, rendered[name])
 page = re.sub(r'id="evidence" class="textlink" href="[^"]*"',
               f'id="evidence" class="textlink" href="{html.escape(rendered["evidence"])}"',
@@ -160,4 +160,4 @@ for asset in ('board.js', 'data.js', 'site.css'):
     version = hashlib.sha256((docs / asset).read_bytes()).hexdigest()[:12]
     page = re.sub(re.escape(asset) + r'(?:\?v=\w+)?(?=")', f'{asset}?v={version}', page)
 index.write_text(page)
-runpy.run_path(str(HERE / 'cloud/readme_page.py'))
+runpy.run_path(str(HERE / 'cloud/readme_page.py'), init_globals={'run_log': rendered['runs']})

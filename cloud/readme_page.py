@@ -95,3 +95,18 @@ footer = index[index.index('<footer>'):]
 <article>
 {chr(10).join(out)}
 </article></div></main>{footer}''')
+
+if 'run_log' in globals():
+    (HERE / 'docs/runs.html').write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SkyBench · Individual runs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://0xtigerclaw.github.io/skybench/runs.html">
+<link rel="icon" href="mark.svg">
+{stylesheet}
+</head><body>{masthead}
+<main class="wrap runlog">
+<a class="textlink" href="index.html#leaderboard">← Back to leaderboard</a>
+<h1>Individual runs<span>.</span></h1>
+<p>Choose a seed to see the original run record on GitHub.</p>
+{run_log}
+</main>{footer}''')
