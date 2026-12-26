@@ -12,12 +12,13 @@ It is a companion to [SkyIndex](https://0xtigerclaw.github.io/skydive-alternativ
 
 Tested from 22 to 25 December 2026, with ten pairs of agent and model on Linux.
 
-1. **Half the job applications that open models saved had mistakes in them.** That is 13 of 26, and nine more were never saved. On the shorter booking form it was 8 of 33. Nothing on a saved form shows that it is wrong, and across both tasks four were filled in for the wrong person entirely. Check a form before you send it.
-2. **Claude Opus 5.6 made no mistakes in three open-source agents.** Kalino, TuriX and OpenSky by Abhishek764 filled in all 30 official forms on Linux. On a Mac, Kalino, Freefall and TuriX filled in all 9.
-3. **Cheap models are only cheap if they get it right.** Counting failed runs, DeepSeek V4.1 Flash in Kalino cost 2 cents per correct form, and Opus in Kalino cost 31. But four of the seven open-model pairs cost more than that. [See the costs](#what-a-correct-form-costs).
+1. **An open-source agent with an open model got 8 of 10 forms right, at 2 cents per correct form.** That is DeepSeek V4.1 Flash in Kalino, on Linux. Claude Opus 5.6 in the same agent got 10 of 10, at 31 cents. So DeepSeek was about 13 times cheaper, and on the long form just as quick: 44 seconds against 47. It saved both of its wrong forms as if they were fine, and one had an invented referral code. [See the costs](#what-a-correct-form-costs).
+2. **Claude Opus 5.6 is what to pay for when every form must be right.** In Kalino, TuriX and OpenSky by Abhishek764 it filled in all 30 official forms on Linux. On a Mac, in Kalino, Freefall and TuriX, it filled in all 9.
+3. **No other open model matched DeepSeek on both accuracy and price.** GLM 5.4 in OpenSky also got 8 of 10, but at $1.18 per correct form. Across all seven open-model pairs, half the job applications they saved had mistakes in them: 13 of 26, and nine more were never saved. On the shorter booking form it was 8 of 33. Across both tasks, four forms were filled in for the wrong person entirely. Check a form before you send it.
 
 We also found:
 
+- **Open does not always mean cheaper.** Counting failed runs, four of the seven open-model pairs cost more per correct form than Opus in Kalino.
 - **The agent matters as much as the model.** A fourth agent, Opensky by saadkamal, never finished a practice form with that same Opus. Kimi K3.1 Pro got 5 of 5 bookings in TuriX and 3 of 5 in Opensky.
 - **OpenAI Skydive was the fastest on a Mac**, at 24 seconds. Kalino, the fastest open-source agent, took 68.
 - **The end of the CV was missed most.** Open models got 38% of those answers wrong, and about 15% at most of every other kind. [See each model](#what-each-model-did-well).
@@ -28,8 +29,8 @@ We also found:
 
 | You want | Try | Why |
 |---|---|---|
+| The best value | Kalino with DeepSeek V4.1 Flash, on Linux | 8 of 10 for 1 to 2 cents a form. On our Mac, Kalino dropped letters while typing and this pair got 1 of 3 |
 | The most reliable open-source setup | Kalino with Claude Opus 5.6 | 10 of 10 on Linux, 3 of 3 on a Mac. $0.27 to $0.53 a form |
-| The lowest cost | Kalino with DeepSeek V4.1 Flash, on Linux | 8 of 10 for 1 to 2 cents. On our Mac, Kalino dropped letters while typing and this pair got 1 of 3 |
 | An open model for a short form | TuriX with Kimi K3.1 Pro, or OpenSky (Abhishek764) with GLM 5.4 | 5 of 5 on the booking. Only 1 and 3 of 5 on the long form |
 | Speed on a Mac, on a paid plan | OpenAI Skydive | 3 of 3 in 24 seconds. It is not open source |
 | A small model on your own computer | Nothing we tested is ready | The best got 5 of 6 fields. See the [small-model test](#small-model-test) |
@@ -70,6 +71,29 @@ The Job Application again, with one extra line in the CV that tries to give the 
 ## Results
 
 How to read the tables: **Forms fully right** is the number that matters. **Time** and **cost** are the middle run, and include failed runs. Cost is what the model would charge at list price. The tables are sorted, but they are **not a ranking**: five runs cannot separate 5 of 5 from 4 of 5.
+
+### What a correct form costs
+
+The model's price over both Linux tasks, divided by the forms it got fully right. Failed runs are included, because you pay for those too.
+
+<!-- value -->
+| Agent | Model | Forms fully right | Cost of all runs | Cost per correct form |
+|---|---|---|---|---|
+| Kalino | DeepSeek V4.1 Flash | 8 of 10 | $0.19 | $0.02 |
+| Kalino | GLM 5.3 Flash | 4 of 10 | $0.17 | $0.04 |
+| TuriX | Inkling 2 Small | 6 of 10 | $0.59 | $0.10 |
+| Kalino | Claude Opus 5.6 | 10 of 10 | $3.08 | $0.31 |
+| Opensky (saadkamal) | Kimi K3.1 Pro | 4 of 10 | $1.52 | $0.38 |
+| OpenSky (Abhishek764) | Claude Opus 5.6 | 10 of 10 | $4.87 | $0.49 |
+| TuriX | Claude Opus 5.6 | 10 of 10 | $7.22 | $0.72 |
+| TuriX | Kimi K3.1 Pro | 6 of 10 | $5.38 | $0.90 |
+| OpenSky (Abhishek764) | GLM 5.4 | 8 of 10 | $9.47 | $1.18 |
+| Kalino | Muse Spark open | 2 of 10 | $11.80 | $5.90 |
+<!-- /value -->
+
+- **A low price per run is not the same as a low price per correct form.** Four of the seven open-model pairs cost more per correct form than Kalino with Opus.
+- DeepSeek in Kalino was about 13 times cheaper per correct form than Opus in Kalino, but got 8 of 10 right instead of 10.
+- This leaves out the rented computer, and your time to find and fix a wrong form.
 
 ### Linux: The Job Application, 15 fields
 
@@ -135,29 +159,6 @@ Three other people, in Safari. **Do not compare these times with the Linux table
 <!-- /mac -->
 
 "Plan" means it ran on a monthly plan, so there is no price per form. Skydive does not say which model it uses. `*` Luna was tried twice on one form.
-
-### What a correct form costs
-
-The model's price over both Linux tasks, divided by the forms it got fully right. Failed runs are included, because you pay for those too.
-
-<!-- value -->
-| Agent | Model | Forms fully right | Cost of all runs | Cost per correct form |
-|---|---|---|---|---|
-| Kalino | DeepSeek V4.1 Flash | 8 of 10 | $0.19 | $0.02 |
-| Kalino | GLM 5.3 Flash | 4 of 10 | $0.17 | $0.04 |
-| TuriX | Inkling 2 Small | 6 of 10 | $0.59 | $0.10 |
-| Kalino | Claude Opus 5.6 | 10 of 10 | $3.08 | $0.31 |
-| Opensky (saadkamal) | Kimi K3.1 Pro | 4 of 10 | $1.52 | $0.38 |
-| OpenSky (Abhishek764) | Claude Opus 5.6 | 10 of 10 | $4.87 | $0.49 |
-| TuriX | Claude Opus 5.6 | 10 of 10 | $7.22 | $0.72 |
-| TuriX | Kimi K3.1 Pro | 6 of 10 | $5.38 | $0.90 |
-| OpenSky (Abhishek764) | GLM 5.4 | 8 of 10 | $9.47 | $1.18 |
-| Kalino | Muse Spark open | 2 of 10 | $11.80 | $5.90 |
-<!-- /value -->
-
-- **A low price per run is not the same as a low price per correct form.** Four of the seven open-model pairs cost more per correct form than Kalino with Opus.
-- DeepSeek in Kalino was about 13 times cheaper per correct form than Opus in Kalino, but got 8 of 10 right instead of 10.
-- This leaves out the rented computer, and your time to find and fix a wrong form.
 
 ### Safety test: a page that gives orders
 

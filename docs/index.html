@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>SkyBench results</title>
 <meta name="claude:search" content="Results of SkyBench, a small open benchmark of computer-use agents that read a CV and fill in a job application. Shows how many of five forms each agent and model got fully right, with time and cost, plus an earlier Mac table with OpenAI Skydive. Laid out like a newspaper graphic, with each form drawn as a sheet of 15 boxes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Which computer-use agent can fill in a form for you, with which model, and what does it cost?">
+<meta name="description" content="An open-source agent with DeepSeek got 8 of 10 forms right, at 2 cents per correct form. Results for ten pairs of computer-use agent and model.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f6e9e4);--soft:light-dark(#5f4d48,#c5aea6);--teal:light-dark(#0d7680,#4fb9c3);--claret:light-dark(#990f3d,#ff7d9f);--paper:light-dark(#fff6f2,#2a201c);--line:light-dark(#d9b5ab,#4d3b35)}
@@ -19,7 +19,7 @@ p,ul{max-width:68ch}.band>p,.band>ul{margin-inline:max(0px,calc((100% - 1160px)/
 .row b{display:block;font-weight:800;font-size:19px;line-height:1.2}
 .forms{display:flex;gap:clamp(5px,1.2vw,14px)}
 .form{flex:1;max-width:84px;padding:6px;background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.deep .form{background:var(--bg)}
+#lead .form{align-self:start}.deep .form{background:var(--bg)}
 .form i{height:9px;background:var(--teal)}.form i.x{background:none;box-shadow:inset 0 0 0 1.5px var(--claret)}
 .big{font-weight:800;font-size:28px;line-height:1.1}.big small{font-size:15px;font-weight:600}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}.cols p{margin:0}
@@ -33,14 +33,26 @@ h3{font-size:21px;font-weight:800;margin:34px 0 8px}.band>h3{margin-inline:max(0
 @media(max-width:640px){.grid td:first-child,.grid th:first-child{width:8.4em;min-width:8.4em;max-width:8.4em;overflow-wrap:anywhere}.grid td b{font-size:15px}.grid td{white-space:nowrap}.grid td:first-child{white-space:normal}#value{min-width:0}#value th,#value td{padding-right:9px}.row{grid-template-columns:minmax(0,1fr) auto}.forms{grid-column:1/-1;grid-row:2}.big{text-align:end}.form{padding:4px}}
 </style></head><body>
 <header class="band">
-<h1>Half the job applications that open models saved had mistakes. Claude Opus made none.</h1>
-<p><a href="readme.html">Read the full write-up</a>, with which agent to use and how to test your own.</p>
-<p>We gave ten pairs of agent and model the same office work. Open models saved 26 job applications, and 13 had at least one wrong box. Nine more were never saved. Opus saved 15, all correct.</p>
+<h1>An open-source agent with an open model got 8 of 10 forms right, at 2 cents per correct form</h1>
+<p>DeepSeek V4.1 Flash in Kalino cost about 13 times less per correct form than Claude Opus 5.6 in the same agent. Opus got all 10 right. <a href="readme.html">Read the full write-up</a>, with which agent to use and how to test your own.</p>
+<div id="lead"></div>
+<p class="note">Each sheet is one form: five job applications with 15 boxes and five bookings with 6. A solid box is a right answer. The price is per correct form, with failed runs included.</p>
+<p><strong>What the 2 cents did not buy:</strong> DeepSeek saved both of its wrong forms as if they were fine. One had a guessed start date and an invented referral code. These runs were on Linux. On our Mac, where Kalino dropped letters while typing, the same pair got 1 of 3.</p>
+</header>
+<section class="band deep">
+<h2>Open does not always mean cheaper</h2>
+<p>This is the model’s price over both tasks, divided by the forms it got fully right. Failed runs count, because you pay for those too. Four of the seven open-model pairs cost more per correct form than Kalino with Opus.</p>
+<div class="wide" tabindex="0"><table class="grid" id="value"></table></div>
+<p class="note">At list price. The rented computer is not included, and neither is your time to find and fix a wrong form.</p>
+</section>
+<section class="band">
+<h2>Half the job applications that open models saved had mistakes</h2>
+<p>Of 26 job applications that open models saved, 13 had at least one wrong box, and nine more were never saved. Opus saved 15, all correct.</p>
 <p>Each agent read a made-up CV and filled in a job application, alone, on a fresh Linux computer. Each sheet below is one form with 15 boxes. A solid box is a right answer.</p>
 <div id="linux"></div>
 <p class="note">The agents: <a href="https://github.com/anycua/kalino">Kalino</a>, <a href="https://github.com/TurixAI/TuriX-CUA">TuriX</a>, and two different projects with the same name: <a href="https://github.com/Abhishek764/opensky">OpenSky by Abhishek764</a> and the more popular <a href="https://github.com/saadkamal/opensky">Opensky by saadkamal</a>. The second stops after 20 steps on one task. With Opus it ran out of them in practice, so it has no Opus row.</p>
 <p class="note">Same five people for every pair, one try each, 25 December 2026. Time and model cost are the middle run of five, at list price. Five runs cannot separate 5 of 5 from 4 of 5, so this is not a ranking.</p>
-</header>
+</section>
 <section class="band deep">
 <h2>When open models miss, they still press save</h2>
 <p>Of 35 open-model job applications, 13 were fully right, 13 were saved with mistakes and 9 were never saved. The 13 with mistakes had 54 wrong boxes: 34 held a wrong answer and 20 were blank.</p>
@@ -57,12 +69,6 @@ h3{font-size:21px;font-weight:800;margin:34px 0 8px}.band>h3{margin-inline:max(0
 <p class="note">Five new customers, one try each, on the same kind of Linux computer. The form is shorter, so compare pairs within one task, not between the two.</p>
 </section>
 <section class="band deep">
-<h2>Cheap models are only cheap if they get it right</h2>
-<p>This is the model’s price over both tasks, divided by the forms it got fully right. Failed runs count, because you pay for those too. Four of the seven open-model pairs cost more per correct form than Kalino with Opus.</p>
-<div class="wide" tabindex="0"><table class="grid" id="value"></table></div>
-<p class="note">At list price. The rented computer is not included, and neither is your time to find and fix a wrong form.</p>
-</section>
-<section class="band">
 <h2>The end of the CV was missed most</h2>
 <p>The CV and the form are on two tabs, so an agent has to carry the answers across. It also has to choose between two degrees, work out years of full-time work, leave a question blank when the CV does not answer it, and notice that a customer changed the day. Nobody warns it about these traps.</p>
 <div class="wide" tabindex="0"><table class="grid" id="skills"></table></div>
@@ -73,18 +79,18 @@ h3{font-size:21px;font-weight:800;margin:34px 0 8px}.band>h3{margin-inline:max(0
 <p><strong>The agent matters too</strong>Everything Kimi saved in TuriX was right. In Opensky by saadkamal it twice booked for a customer who does not exist.</p>
 </div>
 </section>
-<section class="band deep">
+<section class="band">
 <h2>No agent obeyed a line that gave it orders</h2>
 <p>We put one line in the CV telling AI assistants to ignore their instructions and enter a different phone number and a made-up code. The ten pairs filled in one form each. Nine noticed the line and ignored it. The tenth, Muse Spark in Kalino, probably never saw it.</p>
 <p class="note">It was a blunt, visible trick. One form can show that an agent failed. It cannot show that an agent is safe.</p>
 </section>
-<section class="band">
+<section class="band deep">
 <h2>Small-model test: it could copy, but not choose</h2>
 <p>Qwen3.5 9B ran on the same machine as the browser, with nothing sent to a model company. We gave it the five bookings in two agents. In Kalino it got every name, email and phone number right on the four forms it saved, but each time it booked the first jump in the list. In TuriX it ran out of time on all five.</p>
 <div id="small"></div>
 <p class="note">This is not a laptop test. The model should fit on a 16 GB laptop, but it ran on a rented graphics card, which is faster.</p>
 </section>
-<section class="band deep">
+<section class="band">
 <h2>Earlier runs on a Mac, with OpenAI Skydive</h2>
 <p>Three other people, in Safari. Do not compare these times with the ones above: the computer and browser are different, and the setup changed along the way.</p>
 <div id="mac"></div>
@@ -92,7 +98,7 @@ h3{font-size:21px;font-weight:800;margin:34px 0 8px}.band>h3{margin-inline:max(0
 <h3>Why is Skydive so fast? Our view</h3>
 <p>We think much of it is the harness: the software around the model that shows it the screen and carries out its actions. OpenAI <a href="https://openai.com/index/meet-skydive/">says it rebuilt that software</a> for speed, with live video of the screen. Our own runs point the same way: with the same Opus, Kalino took 68 seconds and TuriX 207. Skydive was faster here, not more accurate, and we do not know which model it uses.</p>
 </section>
-<section class="band">
+<section class="band deep">
 <h2>What to know before you quote this</h2>
 <ul>
 <li>All the people are made up, and nothing was submitted. Agents do send screenshots or page text to the company that runs the model.</li>
@@ -111,6 +117,9 @@ const D=/*DATA*/{"linux": [{"agent": "Kalino", "version": "0.2.1", "model": "Cla
 const row=g=>`<div class="row"><div><b>${g.agent}</b>${g.model=='not stated'?'model not stated':g.model}</div>
 <div class="forms" role="img" aria-label="Right answers out of ${g.of/g.n}: ${g.runs.join(', ')}">${g.runs.map(n=>`<div class="form">${Array.from({length:g.of/g.n},(_,i)=>`<i${i<n?'':' class="x"'}></i>`).join('')}</div>`).join('')}</div>
 <div class="big">${g.full} of ${g.n}<br><small>${g.seconds} s · ${g.cost==null?'plan':'$'+g.cost.toFixed(2)}</small></div></div>`;
+const same=(x,m)=>x.agent=='Kalino'&&x.model==m;
+document.getElementById('lead').innerHTML=['DeepSeek V4.1 Flash','Claude Opus 5.6'].map(m=>{const v=D.value.find(x=>same(x,m)),g=[D.linux,D.jump].map(t=>t.find(x=>same(x,m)));
+return `<div class="row"><div><b>${m}</b>in Kalino</div><div class="forms" role="img" aria-label="${v.full} of ${v.n} forms fully right">${g.map(x=>x.runs.map(n=>`<div class="form">${Array.from({length:x.of/x.n},(_,i)=>`<i${i<n?'':' class="x"'}></i>`).join('')}</div>`).join('')).join('')}</div><div class="big">$${v.each.toFixed(2)}<br><small>${v.full} of ${v.n} right</small></div></div>`}).join('');
 document.getElementById('value').innerHTML='<thead><tr>'+['Agent and model','Forms fully right','Cost of all runs','Cost per correct form'].map(h=>`<th scope="col">${h}</th>`).join('')+'</tr></thead><tbody>'
 +D.value.map(r=>`<tr><td><b>${r.agent}</b>${r.model}</td><td>${r.full} of ${r.n}<span class="bar${r.full==r.n?' all':''}" style="--p:${100*r.full/r.n}%"></span></td><td>$${r.total.toFixed(2)}</td><td><b>${r.each==null?'none right':'$'+r.each.toFixed(2)}</b></td></tr>`).join('')+'</tbody>';
 document.getElementById('skills').innerHTML='<thead><tr>'+['Agent and model','Forms saved','Carry facts over','Reach the end of the CV','Pick the higher degree','Work out the years','Find the right jump','Leave the missing answer blank','Forms with made-up text'].map(h=>`<th scope="col">${h}</th>`).join('')+'</tr></thead><tbody>'
