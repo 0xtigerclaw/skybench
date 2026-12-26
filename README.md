@@ -6,9 +6,15 @@ A computer-use agent looks at your screen and works the mouse and keyboard for y
 
 It is a companion to [SkyIndex](https://0xtigerclaw.github.io/skydive-alternatives/), the directory of open-source alternatives to OpenAI Skydive.
 
-[**Explore the results**](https://0xtigerclaw.github.io/skybench/) · [**Test a new variant**](CONTRIBUTING.md) · [Read the full report](https://0xtigerclaw.github.io/skybench/readme.html) · [Download the run data](https://raw.githubusercontent.com/0xtigerclaw/skybench/main/results/runs.csv)
+<!-- github-preview -->
+[**Test a new variant**](CONTRIBUTING.md) · [Read the full report](https://0xtigerclaw.github.io/skybench/readme.html) · [Download the run data](https://raw.githubusercontent.com/0xtigerclaw/skybench/main/results/runs.csv)
+
+<p align="center">
+  <a href="https://0xtigerclaw.github.io/skybench/" title="Open the interactive SkyBench leaderboard"><img src="docs/expand.svg" width="248" height="48" alt="Expand to full page"></a>
+</p>
 
 [![SkyBench results. In Kalino on Linux, DeepSeek got 4 of 5 forms right at $0.03 per success and Opus got 5 of 5 at $0.35. On Mac, Skydive had a median time of 24 seconds.](docs/skybench-results.png)](https://0xtigerclaw.github.io/skybench/)
+<!-- /github-preview -->
 
 **Contents:** [The task](#the-task-and-why-we-chose-it) · [What we found](#what-we-found) · [Which one to use](#which-one-to-use) · [Inside the task](#inside-the-task) · [Results](#results) · [Each model](#what-each-model-did-well) · [Why Skydive is fast](#why-is-skydive-so-fast) · [Test your own agent](#test-your-own-agent) · [Run it on Modal](#run-it-on-modal) · [Scoring](#how-it-is-scored) · [Limits](#limits) · [Check our work](#check-our-work) · [What is in this folder](#what-is-in-this-folder)
 

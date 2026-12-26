@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="48" viewBox="0 0 248 48">
+  <title>Expand to full page</title>
+  <rect x=".5" y=".5" width="247" height="47" rx="9" fill="#131e30" stroke="#50617a"/>
+  <path d="M25 28v5h5m-5 0 7-7m11-6v-5h-5m5 0-7 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="58" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="white">Expand to full page</text>
+</svg>

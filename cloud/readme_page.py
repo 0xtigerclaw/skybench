@@ -43,8 +43,11 @@ def table(rows):
 out, nav, lines, i = [], [], (HERE / 'README.md').read_text().splitlines(), 0
 while i < len(lines):
     s = lines[i]
-    # The GitHub summary links to the site. The report already has these links in its navigation.
-    if not s.strip() or s.startswith(('<!--', '**Contents:**', '[**Explore the results**]', '[![SkyBench results.')):
+    # The README preview opens the website. Keep it out of the full report.
+    if s == '<!-- github-preview -->':
+        i = lines.index('<!-- /github-preview -->', i + 1) + 1
+        continue
+    if not s.strip() or s.startswith(('<!--', '**Contents:**')):
         i += 1
         continue
     if s.startswith('```'):
