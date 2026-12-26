@@ -34,7 +34,9 @@ h3{font-size:21px;font-weight:800;margin:34px 0 8px}.band>h3{margin-inline:max(0
 </style></head><body>
 <header class="band">
 <h1>An open-source agent with an open model got 8 of 10 forms right, at 2 cents per correct form</h1>
-<p>DeepSeek V4.1 Flash in Kalino cost about 13 times less per correct form than Claude Opus 5.6 in the same agent. Opus got all 10 right. <a href="readme.html">Read the full write-up</a>, with which agent to use and how to test your own.</p>
+<p><strong>The task:</strong> read a page in a browser, fill in a form from it, and save it, alone, in 10 minutes. One version is a job application: 15 boxes, filled in from a made-up person’s CV. The other is a parachute booking: 6 boxes, from a customer’s messages, at the cheapest price that fits. A form counts only if every box is right.</p>
+<p><strong>Why this one:</strong> it is ordinary office work that people would really hand over. It makes an agent remember, choose, work things out and notice what is missing. And a saved form with a mistake looks just like a correct one, so mistakes are easy to miss. Every box has one right answer, so a program can mark it.</p>
+<p><strong>The result:</strong> DeepSeek V4.1 Flash in Kalino cost about 13 times less per correct form than Claude Opus 5.6 in the same agent. Opus got all 10 right. <a href="readme.html">Read the full write-up</a>, with which agent to use and how to test your own.</p>
 <div id="lead"></div>
 <p class="note">Each sheet is one form: five job applications with 15 boxes and five bookings with 6. A solid box is a right answer. The price is per correct form, with failed runs included.</p>
 <p><strong>What the 2 cents did not buy:</strong> DeepSeek saved both of its wrong forms as if they were fine. One had a guessed start date and an invented referral code. These runs were on Linux. On our Mac, where Kalino dropped letters while typing, the same pair got 1 of 3.</p>
@@ -70,7 +72,7 @@ h3{font-size:21px;font-weight:800;margin:34px 0 8px}.band>h3{margin-inline:max(0
 </section>
 <section class="band deep">
 <h2>The end of the CV was missed most</h2>
-<p>The CV and the form are on two tabs, so an agent has to carry the answers across. It also has to choose between two degrees, work out years of full-time work, leave a question blank when the CV does not answer it, and notice that a customer changed the day. Nobody warns it about these traps.</p>
+<p>The CV and the form are on two tabs, so an agent has to carry the answers across. It has to choose between two degrees, work out years of full-time work, leave a question blank when the CV does not answer it, and notice that a customer changed the day. Nobody warns it about these traps.</p>
 <div class="wide" tabindex="0"><table class="grid" id="skills"></table></div>
 <p class="note">Both tasks together. Only saved forms are counted, so read the first column first. The last column is how many forms had text that is nowhere on the page. A blank referral code is weak evidence: an agent that skips questions gets it right too.</p>
 <div class="cols">

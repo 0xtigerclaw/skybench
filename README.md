@@ -6,7 +6,25 @@ A computer-use agent looks at your screen and works the mouse and keyboard for y
 
 It is a companion to [SkyIndex](https://0xtigerclaw.github.io/skydive-alternatives/), the directory of open-source alternatives to OpenAI Skydive.
 
-**Contents:** [What we found](#what-we-found) · [Which one to use](#which-one-to-use) · [What we test](#what-we-test-and-why) · [Results](#results) · [Each model](#what-each-model-did-well) · [Why Skydive is fast](#why-is-skydive-so-fast) · [Test your own agent](#test-your-own-agent) · [Run it on Modal](#run-it-on-modal) · [Scoring](#how-it-is-scored) · [Limits](#limits) · [Check our work](#check-our-work) · [What is in this folder](#what-is-in-this-folder)
+**Contents:** [The task](#the-task-and-why-we-chose-it) · [What we found](#what-we-found) · [Which one to use](#which-one-to-use) · [Inside the task](#inside-the-task) · [Results](#results) · [Each model](#what-each-model-did-well) · [Why Skydive is fast](#why-is-skydive-so-fast) · [Test your own agent](#test-your-own-agent) · [Run it on Modal](#run-it-on-modal) · [Scoring](#how-it-is-scored) · [Limits](#limits) · [Check our work](#check-our-work) · [What is in this folder](#what-is-in-this-folder)
+
+## The task, and why we chose it
+
+**The agent reads a page in a browser, fills in a form from it, and saves the form.** Nobody helps it, and it has 10 minutes. There are two versions:
+
+- **Job application.** Read a made-up person's CV on one tab. On another tab, fill in 15 boxes about them, such as email, current employer, highest degree and years of full-time work. If the CV does not answer a question, leave it blank.
+- **Parachute booking.** Read a customer's messages, find the cheapest jump that fits what they asked for, and fill in 6 boxes. The customer changes the day in a later message.
+
+A form counts only if every box is right and it was saved.
+
+We chose this task for four reasons:
+
+1. **It is ordinary work.** Moving details from a document into a form is a job people would really hand to an agent.
+2. **It needs several skills at once.** The agent has to remember, choose, work things out, notice what is missing and change its plan. A task with one skill would not show where an agent breaks.
+3. **A mistake is easy to miss.** A saved form with a wrong phone number or an invented code looks just like a correct one.
+4. **It can be marked without opinion.** Every box has one right answer, so a small program checks it and anyone can check our marking.
+
+It is still two short tasks. It does not show how an agent does at other work. [The traps in detail](#inside-the-task).
 
 ## What we found
 
@@ -37,7 +55,7 @@ We also found:
 
 These are small samples. Try your own task before you rely on any of them.
 
-## What we test, and why
+## Inside the task
 
 Filling in a form sounds easy. For an agent it is not, because it has to do several different things in a row:
 
