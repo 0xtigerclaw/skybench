@@ -66,8 +66,8 @@ for r in pick('linux', 'official'):
 print('wrong value', sum(wrong.values()), wrong.most_common(4), '| left blank', sum(blank.values()), dict(blank))
 
 
-# How well each pair did each kind of thing, over both Linux tasks. Only saved forms can be judged
-COPY = ['first_name', 'last_name', 'email', 'phone', 'city', 'job_title', 'employer', 'job_start_year', 'name', 'people', 'note']
+# How well each pair did each kind of thing on the CV task. Only saved forms can be judged
+COPY = ['first_name', 'last_name', 'email', 'phone', 'city', 'job_title', 'employer', 'job_start_year']
 END = ['skills', 'relocate', 'start_date']
 
 
@@ -85,7 +85,7 @@ def made_up(run):
 
 def skill_rows():
     pairs = defaultdict(list)
-    for r in pick('linux', 'official') + pick('linux', 'official', 'jump-desk'):
+    for r in pick('linux', 'official'):
         pairs[r['agent'], model(r['model'])].append(json.loads((HERE / r['file']).read_text()))
     lines = []
     for (agent, name), runs in pairs.items():
@@ -95,20 +95,20 @@ def skill_rows():
             return [sum(marks), len(marks)]
         full = sum(all(r['checks'].values()) for r in saved)
         lines.append((-full, -len(saved), AGENTS[agent], {'agent': AGENTS[agent], 'model': name, 'made_up': sum(map(made_up, saved)), 'skills': [
-            [len(saved), len(runs)], right(COPY), right(END), right(['degree', 'school']), right(['years_full_time']), right(['jump']), right(['referral_code'])]}))
+            [len(saved), len(runs)], right(COPY), right(END), right(['degree', 'school']), right(['years_full_time']), right(['referral_code'])]}))
     return [row for *_, row in sorted(lines, key=lambda x: x[:3])]
 
 
 def skills():
     lines = [f"| {r['agent']} | {r['model']} | " + ' | '.join(f'{a}/{b}' for a, b in r['skills']) + f" | {r['made_up']} |" for r in skill_rows()]
-    return '\n'.join(['| Agent | Model | Forms saved | Carry facts over | Reach the end of the CV | Pick the higher degree | Work out the years | Find the right jump | Leave the missing answer blank | Forms with text that is not on the page |',
-                      '|---|---|---|---|---|---|---|---|---|---|'] + lines)
+    return '\n'.join(['| Agent | Model | Forms saved | Carry facts over | Reach the end of the CV | Pick the higher degree | Work out the years | Leave the missing answer blank | Forms with text that is not on the page |',
+                      '|---|---|---|---|---|---|---|---|---|'] + lines)
 
 
 def per_correct():
-    """What the model cost over both Linux tasks, failed runs included, for each form it got fully right."""
+    """What the model cost on the CV task, failed runs included, for each form it got fully right."""
     out = [{'agent': g['agent'], 'model': g['model'], 'open': g['open'], 'full': g['full'], 'n': g['n'], 'total': g['total'], 'each': g['total'] / g['full'] if g['full'] else None}
-           for g in groups(pick('linux', 'official') + pick('linux', 'official', 'jump-desk'))]
+           for g in linux]
     return sorted(out, key=lambda g: g['each'] or 1e9)
 
 

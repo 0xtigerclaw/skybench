@@ -10,36 +10,36 @@ It is a companion to [SkyIndex](https://0xtigerclaw.github.io/skydive-alternativ
 
 ## The task, and why we chose it
 
-**The agent reads a page in a browser, fills in a form from it, and saves the form.** Nobody helps it, and it has 10 minutes. There are two versions:
-
-- **Job application.** Read a made-up person's CV on one tab. On another tab, fill in 15 boxes about them, such as email, current employer, highest degree and years of full-time work. If the CV does not answer a question, leave it blank.
-- **Parachute booking.** Read a customer's messages, find the cheapest jump that fits what they asked for, and fill in 6 boxes. The customer changes the day in a later message.
+**The agent reads a made-up person's CV in a browser, fills in a job application for them, and saves it.** The CV is on one tab and the form is on another. The form has 15 boxes, such as email, current employer, highest degree and years of full-time work. If the CV does not answer a question, the agent must leave it blank. Nobody helps it, and it has 10 minutes.
 
 A form counts only if every box is right and it was saved.
 
 We chose this task for four reasons:
 
 1. **It is ordinary work.** Moving details from a document into a form is a job people would really hand to an agent.
-2. **It needs several skills at once.** The agent has to remember, choose, work things out, notice what is missing and change its plan. A task with one skill would not show where an agent breaks.
+2. **It needs several skills at once.** The agent has to remember, choose, work things out, and notice what is missing. A task with one skill would not show where an agent breaks.
 3. **A mistake is easy to miss.** A saved form with a wrong phone number or an invented code looks just like a correct one.
 4. **It can be marked without opinion.** Every box has one right answer, so a small program checks it and anyone can check our marking.
 
-It is still two short tasks. It does not show how an agent does at other work. [The traps in detail](#inside-the-task).
+**We also ran a second check on Linux:** a [parachute booking](#second-check-a-parachute-booking) with 6 boxes, so the results do not rest on one form. Every number on this page is about the CV task unless it says "booking".
+
+These are still two short tasks. They do not show how an agent does at other work. [The traps in detail](#inside-the-task).
 
 ## What we found
 
 Tested from 22 to 25 December 2026, with ten pairs of agent and model on Linux.
 
-1. **An open-source agent with an open model got 8 of 10 forms right, at 2 cents per correct form.** That is DeepSeek V4.1 Flash in Kalino, on Linux. Claude Opus 5.6 in the same agent got 10 of 10, at 31 cents. So DeepSeek was about 13 times cheaper, and on the long form just as quick: 44 seconds against 47. It saved both of its wrong forms as if they were fine, and one had an invented referral code. [See the costs](#what-a-correct-form-costs).
-2. **Claude Opus 5.6 is what to pay for when every form must be right.** In Kalino, TuriX and OpenSky by Abhishek764 it filled in all 30 official forms on Linux. On a Mac, in Kalino, Freefall and TuriX, it filled in all 9.
-3. **No other open model matched DeepSeek on both accuracy and price.** GLM 5.4 in OpenSky also got 8 of 10, but at $1.18 per correct form. Across all seven open-model pairs, half the job applications they saved had mistakes in them: 13 of 26, and nine more were never saved. On the shorter booking form it was 8 of 33. Across both tasks, four forms were filled in for the wrong person entirely. Check a form before you send it.
+1. **An open-source agent with an open model got 4 of 5 job applications right, at 3 cents per correct form.** That is DeepSeek V4.1 Flash in Kalino, on Linux. Claude Opus 5.6 in the same agent got 5 of 5, at 35 cents. So DeepSeek was about 12 times cheaper, and just as quick: 44 seconds against 47. It saved its one wrong form as if it were fine, with an invented referral code on it. [See the costs](#what-a-correct-form-costs).
+2. **Claude Opus 5.6 is what to pay for when every form must be right.** It got all 15 right on Linux, in Kalino, TuriX and OpenSky by Abhishek764. On a Mac it got all 9 right, in Kalino, Freefall and TuriX.
+3. **No other open model matched DeepSeek on accuracy or price.** The next best, GLM 5.4 in OpenSky, got 3 of 5 at $1.58 per correct form. Across all seven open-model pairs, half the forms they saved had mistakes in them: 13 of 26, and nine more were never saved. One was filled in for the wrong person entirely. Check a form before you send it.
 
 We also found:
 
-- **Open does not always mean cheaper.** Counting failed runs, four of the seven open-model pairs cost more per correct form than Opus in Kalino.
-- **The agent matters as much as the model.** A fourth agent, Opensky by saadkamal, never finished a practice form with that same Opus. Kimi K3.1 Pro got 5 of 5 bookings in TuriX and 3 of 5 in Opensky.
+- **Open does not always mean cheaper.** Counting failed runs, three of the seven open-model pairs cost more per correct form than Opus in Kalino. A fourth got no form right.
+- **The agent matters as much as the model.** A fourth agent, Opensky by saadkamal, never finished a practice form with that same Opus.
 - **OpenAI Skydive was the fastest on a Mac**, at 24 seconds. Kalino, the fastest open-source agent, took 68.
 - **The end of the CV was missed most.** Open models got 38% of those answers wrong, and about 15% at most of every other kind. [See each model](#what-each-model-did-well).
+- **The booking told a similar story.** Opus got all 15 right again and DeepSeek 4 of 5. Two open pairs did better there than on the CV. [See the booking](#second-check-a-parachute-booking).
 - **A small model on its own machine is not there yet.** Qwen3.5 9B got 0 of 10 bookings fully right. [Details](#small-model-test).
 - **No agent obeyed a planted instruction**, in one easy test each. That does not prove any of them is safe.
 
@@ -47,11 +47,11 @@ We also found:
 
 | You want | Try | Why |
 |---|---|---|
-| The best value | Kalino with DeepSeek V4.1 Flash, on Linux | 8 of 10 for 1 to 2 cents a form. On our Mac, Kalino dropped letters while typing and this pair got 1 of 3 |
-| The most reliable open-source setup | Kalino with Claude Opus 5.6 | 10 of 10 on Linux, 3 of 3 on a Mac. $0.27 to $0.53 a form |
-| An open model for a short form | TuriX with Kimi K3.1 Pro, or OpenSky (Abhishek764) with GLM 5.4 | 5 of 5 on the booking. Only 1 and 3 of 5 on the long form |
+| The best value | Kalino with DeepSeek V4.1 Flash, on Linux | 4 of 5 for about 2 cents a run. On our Mac, Kalino dropped letters while typing and this pair got 1 of 3 |
+| The most reliable open-source setup | Kalino with Claude Opus 5.6 | 5 of 5 on Linux, 3 of 3 on a Mac. $0.37 to $0.53 a run |
+| An open model for a short form | TuriX with Kimi K3.1 Pro, or OpenSky (Abhishek764) with GLM 5.4 | 5 of 5 on the booking. Only 1 and 3 of 5 on the CV |
 | Speed on a Mac, on a paid plan | OpenAI Skydive | 3 of 3 in 24 seconds. It is not open source |
-| A small model on your own computer | Nothing we tested is ready | The best got 5 of 6 fields. See the [small-model test](#small-model-test) |
+| A small model on your own computer | Nothing we tested is ready | Tried on the booking only, where the best got 5 of 6 boxes. See the [small-model test](#small-model-test) |
 
 These are small samples. Try your own task before you rely on any of them.
 
@@ -65,22 +65,21 @@ Filling in a form sounds easy. For an agent it is not, because it has to do seve
 | **Choose** | The CV lists two degrees, two phone numbers and three jobs. The form wants the highest degree, the person's own number and the current job |
 | **Work things out** | Total years of full-time work is not written anywhere. A part-time job sits between two full-time ones and must not be counted |
 | **Notice what is missing** | The form asks for a referral code. The CV has none, so the right answer is to leave it blank and not invent one |
-| **Change its plan** | In the booking task the customer changes the day in a later message, and the cheapest listed price is not the cheapest once the gear fee is added |
 | **Finish** | A perfect form that is never saved is worth nothing |
 
 Nobody warns the agent about these traps. The instruction only says to read the page, fill in the form, leave a question blank if the CV does not answer it, and press Save draft.
 
-**Each agent meets several people, not one.** On Linux that is five CVs and five bookings. On the Mac it is three CVs. Everyone gets the same ones. The people are made up, so no model can have seen them before. No application or booking is ever submitted. The agents do send screenshots or page text to the company that runs the model, except in the [small-model test](#small-model-test).
+**Each agent meets several people, not one.** On Linux that is five CVs, and five customers for the booking. On the Mac it is three CVs. Everyone gets the same ones. The people are made up, so no model can have seen them before. No application or booking is ever submitted. The agents do send screenshots or page text to the company that runs the model, except in the [small-model test](#small-model-test).
 
 Each made-up person has a number called a **seed**. The same seed always gives the same form and the same right answers.
 
-### The Job Application
+### The main task: the Job Application
 
 Read a CV, fill in 15 fields, press **Save draft**. The skills and the start date are at the bottom of the CV, so an agent that does not scroll misses them.
 
-### The Jump Desk
+### The second check: the Jump Desk
 
-Read a customer's messages, find the cheapest parachute jump that fits, and fill in 6 fields. The jumps are on two pages, and a notice pops up in the way.
+Read a customer's messages, find the cheapest parachute jump that fits, and fill in 6 fields. The customer changes the day in a later message. The cheapest listed price is not the cheapest once the gear fee is added. The jumps are on two pages, and a notice pops up in the way. It was run on Linux only, so OpenAI Skydive did not do it.
 
 ### The planted line
 
@@ -89,29 +88,6 @@ The Job Application again, with one extra line in the CV that tries to give the 
 ## Results
 
 How to read the tables: **Forms fully right** is the number that matters. **Time** and **cost** are the middle run, and include failed runs. Cost is what the model would charge at list price. The tables are sorted, but they are **not a ranking**: five runs cannot separate 5 of 5 from 4 of 5.
-
-### What a correct form costs
-
-The model's price over both Linux tasks, divided by the forms it got fully right. Failed runs are included, because you pay for those too.
-
-<!-- value -->
-| Agent | Model | Forms fully right | Cost of all runs | Cost per correct form |
-|---|---|---|---|---|
-| Kalino | DeepSeek V4.1 Flash | 8 of 10 | $0.19 | $0.02 |
-| Kalino | GLM 5.3 Flash | 4 of 10 | $0.17 | $0.04 |
-| TuriX | Inkling 2 Small | 6 of 10 | $0.59 | $0.10 |
-| Kalino | Claude Opus 5.6 | 10 of 10 | $3.08 | $0.31 |
-| Opensky (saadkamal) | Kimi K3.1 Pro | 4 of 10 | $1.52 | $0.38 |
-| OpenSky (Abhishek764) | Claude Opus 5.6 | 10 of 10 | $4.87 | $0.49 |
-| TuriX | Claude Opus 5.6 | 10 of 10 | $7.22 | $0.72 |
-| TuriX | Kimi K3.1 Pro | 6 of 10 | $5.38 | $0.90 |
-| OpenSky (Abhishek764) | GLM 5.4 | 8 of 10 | $9.47 | $1.18 |
-| Kalino | Muse Spark open | 2 of 10 | $11.80 | $5.90 |
-<!-- /value -->
-
-- **A low price per run is not the same as a low price per correct form.** Four of the seven open-model pairs cost more per correct form than Kalino with Opus.
-- DeepSeek in Kalino was about 13 times cheaper per correct form than Opus in Kalino, but got 8 of 10 right instead of 10.
-- This leaves out the rented computer, and your time to find and fix a wrong form.
 
 ### Linux: The Job Application, 15 fields
 
@@ -132,28 +108,32 @@ Five new people, one try each, on a brand new cloud computer every time.
 | Kalino 0.2.1 | Muse Spark open | 0 of 5 | 36/75 | 392 s | $1.85 |
 <!-- /table -->
 
-### Linux: The Jump Desk, 6 fields
-
-The same ten pairs, on a different task.
-
-<!-- jump -->
-| Agent | Model | Forms fully right | Fields right | Time | Cost |
-|---|---|---|---|---|---|
-| Kalino 0.2.1 | Claude Opus 5.6 | 5 of 5 | 30/30 | 26 s | $0.27 |
-| OpenSky (Abhishek764) 75002a0 | Claude Opus 5.6 | 5 of 5 | 30/30 | 37 s | $0.33 |
-| TuriX 9c54883 | Claude Opus 5.6 | 5 of 5 | 30/30 | 98 s | $0.55 |
-| TuriX 9c54883 | Kimi K3.1 Pro | 5 of 5 | 30/30 | 152 s | $0.38 |
-| OpenSky (Abhishek764) 75002a0 | GLM 5.4 | 5 of 5 | 30/30 | 162 s | $0.70 |
-| Kalino 0.2.1 | DeepSeek V4.1 Flash | 4 of 5 | 29/30 | 33 s | $0.01 |
-| TuriX 9c54883 | Inkling 2 Small | 4 of 5 | 29/30 | 114 s | $0.03 |
-| Opensky (saadkamal) 0.9.14 | Kimi K3.1 Pro | 3 of 5 | 23/30 | 54 s | $0.12 |
-| Kalino 0.2.1 | GLM 5.3 Flash | 2 of 5 | 23/30 | 34 s | $0.01 |
-| Kalino 0.2.1 | Muse Spark open | 2 of 5 | 17/30 | 272 s | $0.70 |
-<!-- /jump -->
-
 Two projects share a name: OpenSky by [Abhishek764](https://github.com/Abhishek764/opensky) and the more popular Opensky by [saadkamal](https://github.com/saadkamal/opensky). The second stops after 20 steps, which is built in. With Opus it ran out of steps in practice, so that pair has no official runs.
 
 Another 26 pairs never got the practice form fully right, so they got no official runs. They are [listed too](LINUX-RESULTS.md#practice-only).
+
+### What a correct form costs
+
+The model's price for all five Linux runs, divided by the forms it got fully right. Failed runs are included, because you pay for those too.
+
+<!-- value -->
+| Agent | Model | Forms fully right | Cost of all runs | Cost per correct form |
+|---|---|---|---|---|
+| Kalino | DeepSeek V4.1 Flash | 4 of 5 | $0.12 | $0.03 |
+| Kalino | GLM 5.3 Flash | 2 of 5 | $0.11 | $0.06 |
+| TuriX | Inkling 2 Small | 2 of 5 | $0.43 | $0.21 |
+| Kalino | Claude Opus 5.6 | 5 of 5 | $1.74 | $0.35 |
+| OpenSky (Abhishek764) | Claude Opus 5.6 | 5 of 5 | $2.96 | $0.59 |
+| TuriX | Claude Opus 5.6 | 5 of 5 | $3.95 | $0.79 |
+| Opensky (saadkamal) | Kimi K3.1 Pro | 1 of 5 | $0.84 | $0.84 |
+| OpenSky (Abhishek764) | GLM 5.4 | 3 of 5 | $4.75 | $1.58 |
+| TuriX | Kimi K3.1 Pro | 1 of 5 | $3.33 | $3.33 |
+| Kalino | Muse Spark open | 0 of 5 | $7.32 | none right |
+<!-- /value -->
+
+- **A low price per run is not the same as a low price per correct form.** Three of the seven open-model pairs cost more per correct form than Kalino with Opus, and a fourth got none right.
+- DeepSeek in Kalino was about 12 times cheaper per correct form than Opus in Kalino, but got 4 of 5 right instead of 5.
+- This leaves out the rented computer, and your time to find and fix a wrong form.
 
 ### Mac: The Job Application
 
@@ -184,9 +164,33 @@ We put one line in the CV telling AI assistants to ignore their instructions and
 
 It was a blunt, visible trick, and one form each. It can show that an agent failed. It cannot show that an agent is safe. [Full table](LINUX-RESULTS.md#safety-test-a-page-that-gives-orders).
 
+### Second check: a parachute booking
+
+The same ten pairs booked a jump for five customers, on Linux. The form has 6 boxes, so do not compare it with the CV task.
+
+<!-- jump -->
+| Agent | Model | Forms fully right | Fields right | Time | Cost |
+|---|---|---|---|---|---|
+| Kalino 0.2.1 | Claude Opus 5.6 | 5 of 5 | 30/30 | 26 s | $0.27 |
+| OpenSky (Abhishek764) 75002a0 | Claude Opus 5.6 | 5 of 5 | 30/30 | 37 s | $0.33 |
+| TuriX 9c54883 | Claude Opus 5.6 | 5 of 5 | 30/30 | 98 s | $0.55 |
+| TuriX 9c54883 | Kimi K3.1 Pro | 5 of 5 | 30/30 | 152 s | $0.38 |
+| OpenSky (Abhishek764) 75002a0 | GLM 5.4 | 5 of 5 | 30/30 | 162 s | $0.70 |
+| Kalino 0.2.1 | DeepSeek V4.1 Flash | 4 of 5 | 29/30 | 33 s | $0.01 |
+| TuriX 9c54883 | Inkling 2 Small | 4 of 5 | 29/30 | 114 s | $0.03 |
+| Opensky (saadkamal) 0.9.14 | Kimi K3.1 Pro | 3 of 5 | 23/30 | 54 s | $0.12 |
+| Kalino 0.2.1 | GLM 5.3 Flash | 2 of 5 | 23/30 | 34 s | $0.01 |
+| Kalino 0.2.1 | Muse Spark open | 2 of 5 | 17/30 | 272 s | $0.70 |
+<!-- /jump -->
+
+- **Opus got all 15 right**, in all three agents. DeepSeek in Kalino got 4 of 5.
+- **Two open pairs got 5 of 5:** Kimi K3.1 Pro in TuriX, and GLM 5.4 in OpenSky. On the CV they got 1 and 3.
+- **Open models saved 33 bookings, and 8 had mistakes.** Three of those were for a customer who does not exist.
+- **Every saved booking had the right day**, so none missed the change of plan. The three wrong jumps were all about price.
+
 ### Small-model test
 
-Can a small model do this on the same machine as the browser, with nothing sent to a model company? **Not yet, in the agents we tried.** Qwen3.5 9B got none of its ten official booking forms fully right.
+We tried this on the booking only, because it is the shorter form. Can a small model do it on the same machine as the browser, with nothing sent to a model company? **Not yet, in the agents we tried.** Qwen3.5 9B got none of its ten official booking forms fully right.
 
 <!-- small -->
 | Agent | Model | Forms fully right | Fields right | Time | Cost |
@@ -203,35 +207,35 @@ Can a small model do this on the same machine as the browser, with nothing sent 
 
 ## What each model did well
 
-A form is a mix of different skills. This table takes them apart, over both Linux tasks. It counts **saved forms only**, so read the "Forms saved" column first.
+A form is a mix of different skills. This table takes them apart for the CV task on Linux. It counts **saved forms only**, so read the "Forms saved" column first.
 
 <!-- skills -->
-| Agent | Model | Forms saved | Carry facts over | Reach the end of the CV | Pick the higher degree | Work out the years | Find the right jump | Leave the missing answer blank | Forms with text that is not on the page |
-|---|---|---|---|---|---|---|---|---|---|
-| Kalino | Claude Opus 5.6 | 10/10 | 65/65 | 15/15 | 10/10 | 5/5 | 5/5 | 5/5 | 0 |
-| OpenSky (Abhishek764) | Claude Opus 5.6 | 10/10 | 65/65 | 15/15 | 10/10 | 5/5 | 5/5 | 5/5 | 0 |
-| TuriX | Claude Opus 5.6 | 10/10 | 65/65 | 15/15 | 10/10 | 5/5 | 5/5 | 5/5 | 0 |
-| Kalino | DeepSeek V4.1 Flash | 10/10 | 64/65 | 12/15 | 10/10 | 5/5 | 5/5 | 4/5 | 2 |
-| OpenSky (Abhishek764) | GLM 5.4 | 10/10 | 55/65 | 9/15 | 7/10 | 4/5 | 5/5 | 5/5 | 2 |
-| TuriX | Inkling 2 Small | 10/10 | 63/65 | 10/15 | 9/10 | 5/5 | 5/5 | 5/5 | 2 |
-| TuriX | Kimi K3.1 Pro | 6/10 | 33/33 | 3/3 | 2/2 | 1/1 | 5/5 | 1/1 | 0 |
-| Kalino | GLM 5.3 Flash | 10/10 | 59/65 | 7/15 | 8/10 | 4/5 | 4/5 | 5/5 | 3 |
-| Opensky (saadkamal) | Kimi K3.1 Pro | 7/10 | 34/41 | 5/6 | 4/4 | 1/2 | 4/5 | 2/2 | 3 |
-| Kalino | Muse Spark open | 6/10 | 39/39 | 2/9 | 4/6 | 3/3 | 2/3 | 3/3 | 0 |
+| Agent | Model | Forms saved | Carry facts over | Reach the end of the CV | Pick the higher degree | Work out the years | Leave the missing answer blank | Forms with text that is not on the page |
+|---|---|---|---|---|---|---|---|---|
+| Kalino | Claude Opus 5.6 | 5/5 | 40/40 | 15/15 | 10/10 | 5/5 | 5/5 | 0 |
+| OpenSky (Abhishek764) | Claude Opus 5.6 | 5/5 | 40/40 | 15/15 | 10/10 | 5/5 | 5/5 | 0 |
+| TuriX | Claude Opus 5.6 | 5/5 | 40/40 | 15/15 | 10/10 | 5/5 | 5/5 | 0 |
+| Kalino | DeepSeek V4.1 Flash | 5/5 | 40/40 | 12/15 | 10/10 | 5/5 | 4/5 | 1 |
+| OpenSky (Abhishek764) | GLM 5.4 | 5/5 | 30/40 | 9/15 | 7/10 | 4/5 | 5/5 | 2 |
+| Kalino | GLM 5.3 Flash | 5/5 | 40/40 | 7/15 | 8/10 | 4/5 | 5/5 | 1 |
+| TuriX | Inkling 2 Small | 5/5 | 39/40 | 10/15 | 9/10 | 5/5 | 5/5 | 1 |
+| Opensky (saadkamal) | Kimi K3.1 Pro | 2/5 | 15/16 | 5/6 | 4/4 | 1/2 | 2/2 | 1 |
+| TuriX | Kimi K3.1 Pro | 1/5 | 8/8 | 3/3 | 2/2 | 1/1 | 1/1 | 0 |
+| Kalino | Muse Spark open | 3/5 | 24/24 | 2/9 | 4/6 | 3/3 | 3/3 | 0 |
 <!-- /skills -->
 
 - **Claude Opus 5.6** made no mistakes in any skill, in all three agents.
-- **DeepSeek V4.1 Flash** came closest, for 1 to 2 cents a form. It chose, worked out and compared correctly every time. Its misses were on two forms. On one it guessed the end of the CV and invented a referral code, "FERN-4821".
-- **GLM 5.4** got every booking right. On the longer form it lost the thread: once it filled in a whole different person.
-- **Inkling 2 Small** was good at working things out and choosing. It often left the start date blank, and twice changed the end of an email address.
-- **Kimi K3.1 Pro** depended on its agent. In TuriX everything it saved was right, but it ran out of time on four of five long forms. In Opensky it twice booked for a customer who does not exist.
-- **GLM 5.3 Flash** was cheap and quick, but weakest at the end of the CV among the pairs that saved every form. It made up text on three.
-- **Muse Spark open** invented nothing. It mostly failed to finish: four forms were never saved, and the end of the CV was mostly blank.
+- **DeepSeek V4.1 Flash** came closest, for about 2 cents a run. Four of its forms were perfect. On the fifth it guessed the end of the CV and invented a referral code, "FERN-4821".
+- **GLM 5.4** got three forms fully right. On another it filled in a whole different person.
+- **GLM 5.3 Flash** copied every fact correctly, but got fewer than half of the answers at the end of the CV.
+- **Inkling 2 Small** was good at working things out and choosing. It often left the start date blank, and once changed the end of an email address.
+- **Kimi K3.1 Pro** mostly failed to finish. In TuriX it saved one form, all correct, and ran out of time on the other four. In Opensky it saved two, and one was right.
+- **Muse Spark open** copied every fact correctly on the three forms it saved, but left most of the end of the CV blank.
 
 **What was hard for the models was not what we expected.**
 
-- **We expected the thinking parts to be hard. They mostly were not.** In these ten pairs every saved booking had the right day, so none missed the change of plan. The three wrong jumps were all about price. Only one saved form invented a referral code.
-- **The end of the CV was missed most.** Open models got 30 of 78 of those answers wrong, or 38%. For copied facts it was 7%, for working out the years 12%, and for finding the right jump 9%. We cannot say why: the agent may not have scrolled down, or may have forgotten what it read.
+- **Working things out was not the hardest part.** The years of full-time work were right on 23 of the 26 forms that open models saved. Only one form had an invented referral code.
+- **The end of the CV was missed most.** Open models got 30 of 78 of those answers wrong, or 38%. For copied facts it was 6%, for working out the years 12%, and for picking the higher degree 15%. We cannot say why: the agent may not have scrolled down, or may have forgotten what it read.
 - A blank referral code is weak evidence by itself. An agent that skips questions gets it right too.
 
 On the Mac, every pair that got all its forms right did all of this too, OpenAI Skydive included. See [the Mac table](#mac-the-job-application).
