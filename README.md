@@ -13,6 +13,8 @@ SkyBench is an open-source companion to [SkyIndex](https://0xtigerclaw.github.io
 <!-- github-preview -->
 [**Test a new variant**](CONTRIBUTING.md) · [Read the full report](https://0xtigerclaw.github.io/skybench/readme.html) · [Download the run data](https://raw.githubusercontent.com/0xtigerclaw/skybench/main/results/runs.csv)
 
+**[Community result](RESULTS.md) on macOS.** [openSkydive](https://github.com/ThinkFlowLab/openSkydive) with Qwen4 35B got all 45 fields right across three applications in Safari. [Nullius](https://github.com/ThinkFlowLab/nullius) ran the [patched build](https://github.com/ThinkFlowLab/openSkydive/pull/798) on an M5 Max. Median time was 35.7 seconds per application. Model cost averaged $0.0052 per application.
+
 <p align="center">
   <a href="https://0xtigerclaw.github.io/skybench/" title="Open the interactive SkyBench leaderboard"><img src="docs/expand.svg" width="248" height="48" alt="Expand to full page"></a>
 </p>
