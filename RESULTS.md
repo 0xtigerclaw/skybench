@@ -10,4 +10,7 @@ Made by `python3 skybench.py table`. Listed by name. Median time covers successf
 Speed depends on the computer, so only compare times from the same hardware.
 [SCORING.md](SCORING.md) explains each column.
 
-No community results yet. [Contribute the first set of runs](CONTRIBUTING.md#add-a-result).
+| Challenge | Agent | Model | Runs where | Computer | Completed | Score | Hard fields | 3 in a row | Median time | Cost per completion | Needed help | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| job-application | moonwalk 0.1.0 build 799 | claude-sonnet-5-6 | cloud | macOS 27.0.1, Apple M4 Pro, 24 GB | 2/3 | 67 | 4/6 | 0% | 23s | subscription | 0/3 | community |
+| job-application | moonwalk 0.1.0 build 799 | gpt-6.2-sol | cloud | macOS 27.0.1, Apple M4 Pro, 24 GB | 3/3 | 100 | 6/6 | 100% | 24s | subscription | 0/3 | community |
