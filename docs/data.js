@@ -1079,6 +1079,92 @@ const boards = {
       ]
     }
   ],
+  "communityMac": [
+    {
+      "agent": "Moonwalk",
+      "version": "0.1.0 build 799",
+      "model": "GPT-6.2 Sol",
+      "open": false,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "full": 3,
+      "n": 3,
+      "fields": 45,
+      "of": 45,
+      "seconds": 24,
+      "total": null,
+      "cost": null,
+      "key": "moonwalk",
+      "attempts": [
+        {
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 15.85,
+          "cost_usd": "",
+          "file": "results/community/moonwalk-job-application-2-20261227-140027.json"
+        },
+        {
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 23.89,
+          "cost_usd": "",
+          "file": "results/community/moonwalk-job-application-4-20261227-140123.json"
+        },
+        {
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 31.96,
+          "cost_usd": "",
+          "file": "results/community/moonwalk-job-application-5-20261227-140233.json"
+        }
+      ]
+    },
+    {
+      "agent": "Moonwalk",
+      "version": "0.1.0 build 799",
+      "model": "Claude Sonnet 5.6",
+      "open": false,
+      "runs": [
+        0,
+        15,
+        15
+      ],
+      "full": 2,
+      "n": 3,
+      "fields": 30,
+      "of": 45,
+      "seconds": 23,
+      "total": null,
+      "cost": null,
+      "key": "moonwalk",
+      "attempts": [
+        {
+          "seed": 2,
+          "outcome": "stopped",
+          "seconds": 23.36,
+          "cost_usd": "",
+          "file": "results/community/moonwalk-job-application-2-20261227-140330.json"
+        },
+        {
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 19.89,
+          "cost_usd": "",
+          "file": "results/community/moonwalk-job-application-4-20261227-140438.json"
+        },
+        {
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 26.58,
+          "cost_usd": "",
+          "file": "results/community/moonwalk-job-application-5-20261227-140541.json"
+        }
+      ]
+    }
+  ],
   "jump": [
     {
       "agent": "Kalino",

@@ -22,16 +22,22 @@ class PublishedBoard(unittest.TestCase):
             for run in group['attempts']:
                 self.assertIn(run['file'], log)
         boards['mac'] = [g for g in boards['mac'] if g not in omitted]
-        groups = boards['mac'] + boards['linux']
+        groups = boards['mac'] + boards['communityMac'] + boards['linux']
         self.assertIn(f"{len(groups)} setups  ·  {sum(g['n'] for g in groups)} runs", page)
         scores = page.split('<table id="scores">')[1].split('</table>')[0]
         rows = scores.split('<tr class="entry">')[1:]
         self.assertIn('Freefall', scores)
         self.assertIn('OpenAI Skydive', scores)
-        sections = re.findall(r'<tbody data-os="(.*?)">(.*?)</tbody>', scores, re.S)
-        self.assertEqual([key for key, _ in sections], ['mac', 'linux'])
-        for key, section in sections:
-            setups = boards[key]
+        sections = re.findall(r'<tbody data-os="(\w+)"[^>]*>(.*?)</tbody>', scores, re.S)
+        self.assertEqual([key for key, _ in sections], ['mac', 'mac', 'linux'])
+        for cohort, (key, section) in zip(('mac', 'communityMac', 'linux'), sections):
+            setups = boards[cohort]
+            if cohort == 'communityMac':
+                self.assertIn('macOS · Community', section)
+                self.assertEqual(section.count('class="num"></td>'), len(setups))
+                self.assertIn('Moonwalk', section)
+            else:
+                self.assertNotIn('Moonwalk', section)
             runs = sum(group['n'] for group in setups)
             heading = section.split('</th>', 1)[0]
             self.assertIn('scope="rowgroup"', heading)
@@ -47,6 +53,19 @@ class PublishedBoard(unittest.TestCase):
             links = re.findall(r'href="[^"]+/blob/main/([^"]+)"', article)
             self.assertEqual([unquote(link) for link in links],
                              [run['file'] for run in group['attempts']])
+
+    def test_moonwalk_community_runs(self):
+        data = json.loads((DOCS / 'data.js').read_text().split(' = ', 1)[1].rstrip(';\n'))
+        groups = {g['model']: g for g in data['communityMac'] if g['key'] == 'moonwalk'}
+        for model, full, fields, seconds in [('GPT-6.2 Sol', 3, 45, 24), ('Claude Sonnet 5.6', 2, 30, 23)]:
+            g = groups[model]
+            self.assertEqual((g['full'], g['fields'], g['of'], g['seconds']), (full, fields, 45, seconds))
+            self.assertIsNone(g['total'])
+            self.assertEqual([r['seed'] for r in g['attempts']], [2, 4, 5])
+            for run in g['attempts']:
+                self.assertTrue(run['file'].startswith('results/community/'))
+                self.assertTrue((DOCS.parent / run['file']).is_file())
+        self.assertEqual(groups['Claude Sonnet 5.6']['attempts'][0]['outcome'], 'stopped')
 
     def test_browser_assets_match_the_release(self):
         page = (DOCS / 'index.html').read_text()

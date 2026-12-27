@@ -18,7 +18,7 @@ const icon = id => '<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const safe = str => String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const money = n => n == null ? 'Plan' : '$'+n.toFixed(2);
 const github = 'https://github.com/0xtigerclaw/skybench/blob/main/';
-const marks = {kalino:0,opensky:6,turix:3,'opensky-saadkamal':1,skydive:2,freefall:4};
+const marks = {kalino:0,opensky:6,turix:3,'opensky-saadkamal':1,skydive:2,freefall:4,moonwalk:5};
 const rate = g => g.full/g.n;
 const price = g => g.total == null || !g.full ? null : g.total/g.full;
 const label = g => g.model === 'not stated' ? 'Undisclosed' : safe(g.model);
@@ -48,16 +48,18 @@ function details(g) {
   </div>`;
 }
 
-const platform = {mac:'macOS',linux:'Linux',jump:'Linux',small:'Linux'};
-const tasks = {mac:'Job application',linux:'Job application',jump:'Parachute booking',small:'Local model test'};
+const platform = {mac:'macOS',communityMac:'macOS · Community',linux:'Linux',jump:'Linux',small:'Linux'};
+const tasks = {mac:'Job application',communityMac:'Job application',linux:'Job application',jump:'Parachute booking',small:'Local model test'};
 const runId = (key,g) => [key,g.key,g.model].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+
+const communityNote = 'Moonwalk’s author tested a private build on an M4 Pro with confirmations off. We regraded all six runs but haven’t independently reproduced them. <a href="https://github.com/0xtigerclaw/skybench/pull/2">Test conditions</a>.';
 
 function runLog(data){
   return Object.keys(tasks).map(key=>{
     const setups=data[key].map(g=>`<article id="${runId(key,g)}">
       <h3>${safe(g.agent)} · ${label(g)}</h3>
       <p>${tasks[key]} · ${platform[key]} · ${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.seconds} s median</p>
-      ${details(g)}</article>`).join('\n');
+      ${key==='communityMac'?'<p>'+communityNote+'</p>':''}${details(g)}</article>`).join('\n');
     return `<section><h2>${tasks[key]} · ${platform[key]}</h2>${setups}</section>`;
   }).join('\n');
 }
@@ -69,7 +71,7 @@ function row(key,g,index,selected) {
   const version=owner ? owner.slice(0,-1) : g.version;
   const mobileValue={price:cost,seconds:g.seconds+' s',fields:g.fields+'/'+g.of}[selected];
   return `<tr class="entry">
-    <td class="num">${index+1}</td>
+    <td class="num">${key==='communityMac'?'':index+1}</td>
     <th scope="row"><a class="agent" href="runs.html#${runId(key,g)}" aria-label="View runs for ${safe(g.agent)} with ${label(g)} on ${platform[key]}">${tile(marks[g.key])}<div>${safe(agent)} ${icon("arrow")}<small class="version">${safe(version)}</small><small class="compact">${label(g)}${owner?" · "+safe(version):""}</small></div></a></th>
     <td class="model">${label(g)}</td>
     <td><div class="rate${mobileValue?' large-only':''}"><strong>${percent}%</strong><span class="track" aria-hidden="true"><i style="width:${percent}%"></i></span><small>${g.full}/${g.n}</small></div>${mobileValue?'<strong class="metric">'+mobileValue+'</strong>':''}</td>
@@ -86,7 +88,7 @@ const reportOnly = new Set([
 
 // Shared by the static publication and the interactive leaderboard.
 function results(data, selected='success'){
-  const keys=view==='all'?['mac','linux']:[view];
+  const keys=view==='all'?['mac','communityMac','linux']:view==='mac'?['mac','communityMac']:[view];
   const runs=groups=>groups.reduce((n,g)=>n+g.n,0);
   const sections=keys.map(key=>({
     key, sorted:data[key].filter(g=>!reportOnly.has(runId(key,g))).sort(compare)
@@ -100,12 +102,14 @@ function results(data, selected='success'){
   if(view==='jump') notes.push('Agents read messages and chose the cheapest qualifying jump, including gear fees. Each setup attempted five bookings.');
   if(view==='small') notes.push('Qwen3.5 9B ran locally. Neither setup completed a booking correctly, so cost per success is undefined.');
 
+  if(keys.includes('communityMac')) notes.push('<br>'+communityNote);
+
   const scores=sections.map(({key,sorted})=>{
-    const os=key==='mac'?'mac':'linux';
+    const os=key==='mac'||key==='communityMac'?'mac':'linux';
     // Ties and sort order are local to each test environment.
     const entries=sorted.map((g,i)=>row(key,g,sort==='success' ?
       sorted.findIndex(other=>rate(other)===rate(g)) : i,selected)).join('\n');
-    return `<tbody data-os="${os}">
+    return `<tbody data-os="${os}"${key==='communityMac'?' id="community-mac"':''}>
       <tr class="platform"><th scope="rowgroup" colspan="7">
         <div class="platform-label">${icon(os+'-icon')}<strong>${platform[key]}</strong>
           <span class="browser">${os==='mac'?'Safari':'Chromium'}</span>
@@ -134,6 +138,7 @@ function draw(){
   table.insertAdjacentHTML('beforeend',result.scores);
   $('summary').textContent=result.summary;
   $('limit').innerHTML=result.limit;
+  $('dates').textContent=['all','mac'].includes(view)?'Dec 22–27, 2026':'Dec 22–25, 2026';
   for(const key of ['all','mac','linux']){
     $(key).setAttribute('aria-pressed',view===key);
   }

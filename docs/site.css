@@ -208,6 +208,7 @@ select{width:180px;padding:0 19px 0 33px}.picker svg{left:9px;width:16px}.picker
 footer{margin-top:40px}footer span{width:100%}
 }
 @media(max-width:540px){
+#community-mac .browser{display:none}
 .tile{display:none}
 #scores .cost,.success button,.rate.large-only{display:none}
 .metric{display:inline-flex;align-items:center;position:relative;color:var(--blue)}
@@ -236,6 +237,7 @@ select{width:155px;padding-left:12px}.picker svg:first-child{display:none}
 #leaderboard.static .fallback{margin-bottom:14px}
 
 @media(max-width:355px){
+#community-mac .counts{display:none}
 .platform-label .browser{display:none}
 .controls{font-size:12px;gap:4px}
 .switch button{width:45px}#all{width:31px}
