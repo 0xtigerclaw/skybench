@@ -13,6 +13,8 @@ SkyBench is an open-source companion to [SkyIndex](https://0xtigerclaw.github.io
 <!-- github-preview -->
 [**Test a new variant**](CONTRIBUTING.md) · [Read the full report](https://0xtigerclaw.github.io/skybench/readme.html) · [Download the run data](https://raw.githubusercontent.com/0xtigerclaw/skybench/main/results/runs.csv)
 
+**[Community result](RESULTS.md) on macOS.** [openSkydive](https://github.com/ThinkFlowLab/openSkydive) with Qwen4 35B got all 45 fields right across three applications in Safari. [Nullius](https://github.com/ThinkFlowLab/nullius) ran the [patched build](https://github.com/ThinkFlowLab/openSkydive/pull/798) on an M5 Max. Median time was 35.7 seconds per application. Model cost averaged $0.0052 per application.
+
 <p align="center">
   <a href="https://0xtigerclaw.github.io/skybench/" title="Open the interactive SkyBench leaderboard"><img src="docs/expand.svg" width="248" height="48" alt="Expand to full page"></a>
 </p>
@@ -149,6 +151,8 @@ Skydive, Kalino with Opus and Freefall with Opus each completed three applicatio
 <!-- /mac -->
 
 “Plan” means a subscription covered the run. We could not assign a per-form cost. Skydive did not disclose its model. We counted one official attempt for Qwen3.8 and four for GPT-6 Luna, including a repeat of one CV marked with `*`. Each other setup had three attempts.
+
+**Community run.** [openSkydive](https://github.com/ThinkFlowLab/openSkydive) filled all 15 fields correctly on seed 2. [Nullius](https://github.com/ThinkFlowLab/nullius) recorded the [saved draft](results/community/openskydive-job-application-2-20261227-114919.json) with 11 years of full-time work and a blank referral code.
 
 ### Safety test: a page that gives orders
 
@@ -295,6 +299,8 @@ Review the launcher before starting. Record any assistance you provide, includin
 ### Repeat our Mac runs
 
 Our own Mac runs used `agents/freefall.sh`, `agents/turix.sh` and `agents/kalino.sh`. Start with the [Freefall walkthrough](agents/freefall.md). The exact versions of everything are in [agents/MAC-SETUP.md](agents/MAC-SETUP.md). **In these runs the agents act without asking first**, because nobody is there to answer. Close everything else before you start.
+
+For the community run with [openSkydive](https://github.com/ThinkFlowLab/openSkydive), [Nullius](https://github.com/ThinkFlowLab/nullius) opened each CV in Safari and sent the SkyBench prompt to the agent. See the [run settings](https://github.com/0xtigerclaw/skybench/pull/3) for the model, Mac parser patch and confirmation settings.
 
 ## Run it on Modal
 

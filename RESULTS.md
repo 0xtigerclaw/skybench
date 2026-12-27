@@ -14,3 +14,4 @@ Speed depends on the computer, so only compare times from the same hardware.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | job-application | moonwalk 0.1.0 build 799 | claude-sonnet-5-6 | cloud | macOS 27.0.1, Apple M4 Pro, 24 GB | 2/3 | 67 | 4/6 | 0% | 23s | subscription | 0/3 | community |
 | job-application | moonwalk 0.1.0 build 799 | gpt-6.2-sol | cloud | macOS 27.0.1, Apple M4 Pro, 24 GB | 3/3 | 100 | 6/6 | 100% | 24s | subscription | 0/3 | community |
+| job-application | openskydive 0.3.3+mac-parser.8f743f79 | qwen/qwen4-35b-a3b | cloud | macOS 27.3, Apple M5 Max, 36 GB | 3/3 | 100 | 6/6 | 100% | 36s | $0.0052 | unknown | community |
