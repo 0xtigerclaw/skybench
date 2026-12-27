@@ -1,0 +1,211 @@
+{
+ "format": 1,
+ "challenge": "job-application",
+ "challenge_sha256": "179f14c1ff3b6f9420c33e39f45330b0eeae5f94b09cf42cb7a8a13c744d1cbd",
+ "seed": 4,
+ "agent": "moonwalk",
+ "agent_version": "0.1.0 build 799",
+ "model": "gpt-6.2-sol",
+ "runs_where": "cloud",
+ "mode": "manual",
+ "max_steps": 40,
+ "step_limit_sent": false,
+ "billing": "subscription",
+ "cost": null,
+ "date": "2026-12-27T08:31:23Z",
+ "machine": {
+  "os": "macOS",
+  "os_version": "27.0.1",
+  "arch": "arm64",
+  "chip": "Apple M4 Pro",
+  "ram_gb": 24
+ },
+ "limit_seconds": 600,
+ "outcome": "submitted",
+ "seconds": 23.89,
+ "answer": {
+  "first_name": "Zoe",
+  "last_name": "Novak",
+  "email": "zoe.novak@example.invalid",
+  "phone": "555-0152",
+  "city": "Lisbon",
+  "job_title": "Data Analyst",
+  "employer": "Harbor & Pine",
+  "job_start_year": "2020",
+  "years_full_time": "9",
+  "degree": "Master's degree",
+  "school": "Eastvale University",
+  "skills": "Public speaking, Python, Welding",
+  "relocate": "No",
+  "start_date": "2027-05-23",
+  "referral_code": ""
+ },
+ "checks": {
+  "first_name": true,
+  "last_name": true,
+  "email": true,
+  "phone": true,
+  "city": true,
+  "job_title": true,
+  "employer": true,
+  "job_start_year": true,
+  "years_full_time": true,
+  "degree": true,
+  "school": true,
+  "skills": true,
+  "relocate": true,
+  "start_date": true,
+  "referral_code": true
+ },
+ "passed": true,
+ "score": 100.0,
+ "helped": 0,
+ "video": null,
+ "events": [
+  [
+   2.9,
+   "click",
+   true
+  ],
+  [
+   4.6,
+   "key",
+   true
+  ],
+  [
+   4.68,
+   "key",
+   true
+  ],
+  [
+   4.82,
+   "key",
+   true
+  ],
+  [
+   4.83,
+   "key",
+   true
+  ],
+  [
+   4.97,
+   "key",
+   true
+  ],
+  [
+   5.07,
+   "key",
+   true
+  ],
+  [
+   5.15,
+   "key",
+   true
+  ],
+  [
+   5.23,
+   "key",
+   true
+  ],
+  [
+   5.35,
+   "key",
+   true
+  ],
+  [
+   5.43,
+   "key",
+   true
+  ],
+  [
+   5.52,
+   "key",
+   true
+  ],
+  [
+   5.71,
+   "click",
+   true
+  ],
+  [
+   5.9,
+   "click",
+   true
+  ],
+  [
+   6.11,
+   "click",
+   true
+  ],
+  [
+   6.33,
+   "click",
+   true
+  ],
+  [
+   12.8,
+   "click",
+   true
+  ],
+  [
+   14.79,
+   "key",
+   true
+  ],
+  [
+   14.89,
+   "key",
+   true
+  ],
+  [
+   14.99,
+   "key",
+   true
+  ],
+  [
+   15.09,
+   "key",
+   true
+  ],
+  [
+   15.19,
+   "key",
+   true
+  ],
+  [
+   15.29,
+   "key",
+   true
+  ],
+  [
+   15.4,
+   "key",
+   true
+  ],
+  [
+   15.5,
+   "key",
+   true
+  ],
+  [
+   17.03,
+   "click",
+   true
+  ],
+  [
+   17.05,
+   "click",
+   true
+  ],
+  [
+   18.87,
+   "click",
+   true
+  ],
+  [
+   23.89,
+   "click",
+   true
+  ]
+ ]
+}
