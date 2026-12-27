@@ -36,8 +36,10 @@ class PublishedBoard(unittest.TestCase):
                 self.assertIn('macOS · Community', section)
                 self.assertEqual(section.count('class="num"></td>'), len(setups))
                 self.assertIn('Moonwalk', section)
+                self.assertIn('openSkydive', section)
             else:
                 self.assertNotIn('Moonwalk', section)
+                self.assertNotIn('openSkydive', section)
             runs = sum(group['n'] for group in setups)
             heading = section.split('</th>', 1)[0]
             self.assertIn('scope="rowgroup"', heading)
@@ -66,6 +68,25 @@ class PublishedBoard(unittest.TestCase):
                 self.assertTrue(run['file'].startswith('results/community/'))
                 self.assertTrue((DOCS.parent / run['file']).is_file())
         self.assertEqual(groups['Claude Sonnet 5.6']['attempts'][0]['outcome'], 'stopped')
+
+    def test_openskydive_links_and_subcent_cost(self):
+        page = (DOCS / 'index.html').read_text()
+        log = (DOCS / 'runs.html').read_text()
+        results = (DOCS.parent / 'RESULTS.md').read_text()
+        anchor = 'communitymac-openskydive-qwen4-35b'
+        row, = [r.split('</tr>')[0] for r in page.split('<tr class="entry">') if 'runs.html#' + anchor in r]
+        article = log.split(f'<article id="{anchor}">')[1].split('</article>')[0]
+        for repo in ('openSkydive', 'nullius'):
+            url = 'https://github.com/ThinkFlowLab/' + repo
+            self.assertIn(f'href="{url}"', row)
+            self.assertIn(f'href="{url}"', article)
+            self.assertIn(f']({url})', results)
+        for value in ('Qwen4 35B', '3/3', '45/45', '36 s', '$0.0052'):
+            self.assertIn(value, row)
+        for value in ('$0.0073', '$0.0043', '$0.0040', '$0.0157 total model cost'):
+            self.assertIn(value, article)
+        self.assertEqual(article.count('results/community/openskydive-'), 3)
+        self.assertNotIn('Moonwalk', article)
 
     def test_browser_assets_match_the_release(self):
         page = (DOCS / 'index.html').read_text()

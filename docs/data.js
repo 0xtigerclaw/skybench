@@ -1123,6 +1123,48 @@ const boards = {
       ]
     },
     {
+      "agent": "openSkydive",
+      "version": "0.3.3+mac-parser.8f743f79",
+      "model": "Qwen4 35B",
+      "open": true,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "full": 3,
+      "n": 3,
+      "fields": 45,
+      "of": 45,
+      "seconds": 36,
+      "total": 0.015669144,
+      "cost": 0.004327716,
+      "key": "openskydive",
+      "attempts": [
+        {
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 60.43,
+          "cost_usd": 0.007328076,
+          "file": "results/community/openskydive-job-application-2-20261227-114919.json"
+        },
+        {
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 32.09,
+          "cost_usd": 0.004327716,
+          "file": "results/community/openskydive-job-application-4-20261227-114953.json"
+        },
+        {
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 35.7,
+          "cost_usd": 0.004013352,
+          "file": "results/community/openskydive-job-application-5-20261227-115030.json"
+        }
+      ]
+    },
+    {
       "agent": "Moonwalk",
       "version": "0.1.0 build 799",
       "model": "Claude Sonnet 5.6",

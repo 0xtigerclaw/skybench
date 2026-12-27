@@ -5,12 +5,13 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-AGENTS = {'kalino': 'Kalino', 'opensky': 'OpenSky (Abhishek764)', 'opensky-saadkamal': 'Opensky (saadkamal)', 'turix': 'TuriX', 'freefall': 'Freefall', 'skydive': 'OpenAI Skydive', 'deskdive': 'DeskDive', 'moonwalk': 'Moonwalk'}
+AGENTS = {'kalino': 'Kalino', 'opensky': 'OpenSky (Abhishek764)', 'opensky-saadkamal': 'Opensky (saadkamal)', 'turix': 'TuriX', 'freefall': 'Freefall', 'skydive': 'OpenAI Skydive', 'deskdive': 'DeskDive', 'moonwalk': 'Moonwalk', 'openskydive': 'openSkydive'}
 MODELS = {'claude-opus-5-6': 'Claude Opus 5.6', 'claude-sonnet-5-6': 'Claude Sonnet 5.6', 'claude-haiku-5-5': 'Claude Haiku 5.5',
           'DeepSeek-V4.1-Flash-1017': 'DeepSeek V4.1 Flash', 'GLM-5.4': 'GLM 5.4', 'GLM-5.3-Flash': 'GLM 5.3 Flash',
           'muse-spark-open': 'Muse Spark open', 'Inkling-2-Small': 'Inkling 2 Small', 'Kimi-K3.1-Pro': 'Kimi K3.1 Pro',
           'Qwen3.8-27B': 'Qwen3.8-27B', 'Nemotron-3.5-Super-VL': 'Nemotron 3.5 Super VL', 'gpt-6-luna': 'GPT-6 Luna',
-          'gpt-6.3-astra': 'GPT-6.3 Astra', 'gpt-6.2-sol': 'GPT-6.2 Sol', 'Qwen3.5-9B': 'Qwen3.5 9B', 'default': 'not stated'}
+          'gpt-6.3-astra': 'GPT-6.3 Astra', 'gpt-6.2-sol': 'GPT-6.2 Sol', 'Qwen3.5-9B': 'Qwen3.5 9B',
+          'qwen4-35b-a3b': 'Qwen4 35B', 'default': 'not stated'}
 
 
 def model(name): return MODELS[name.split('/')[-1].split(':')[-1]]
@@ -140,14 +141,21 @@ def board(grouped, records):
 
 
 def community_mac():
-    # PR #2. Publish only reviewed batches. New submissions first land in RESULTS.md.
+    # Only reviewed batches appear on the site. New submissions first land in RESULTS.md.
+    batches = [
+        ('moonwalk', '20261227', ('140027', '140123', '140233')),  # PR #2, Sol
+        ('moonwalk', '20261227', ('140330', '140438', '140541')),  # PR #2, Sonnet
+        ('openskydive', '20261227', ('114919', '114953', '115030')),  # PR #3, Qwen4
+    ]
     records = []
-    for seed, times in [(2, ('140027', '140330')), (4, ('140123', '140438')), (5, ('140233', '140541'))]:
-        for time in times:
-            path = f'results/community/moonwalk-job-application-{seed}-20261227-{time}.json'
+    for agent, date, times in batches:
+        for seed, time in zip((2, 4, 5), times):
+            path = f'results/community/{agent}-job-application-{seed}-{date}-{time}.json'
             run = json.loads((HERE / path).read_text())
+            if (run['agent'], run['seed'], run['machine']['os']) != (agent, seed, 'macOS'):
+                raise ValueError(f'Unexpected community record: {path}')
             records.append(dict(run, file=path, fields_right=sum(run['checks'].values()),
-                                fields=len(run['checks']), cost_usd=''))
+                                fields=len(run['checks']), cost_usd=(run['cost'] or {}).get('usd', '')))
     return board(groups(records), records)
 
 

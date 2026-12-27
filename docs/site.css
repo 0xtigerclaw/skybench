@@ -77,8 +77,10 @@ tbody tr:last-child>*{border-bottom:0}
 .platform-label .counts{margin-left:auto}
 #scores a{scroll-margin-top:60px}
 .entry:hover{background:#f8fbff}
-.agent div>svg{width:12px;height:12px;color:#778da8;vertical-align:middle}
-.agent:hover div>svg{color:currentColor}
+.agent div svg{width:12px;height:12px;color:#778da8;vertical-align:middle}
+.agent:hover div svg{color:currentColor}
+.linked small a,.conditions a{color:var(--blue);font-weight:600;white-space:nowrap}
+.linked a:hover,.conditions a:hover{text-decoration:underline}
 .agent{gap:12px;line-height:1.28;font-weight:650;font-size:16px}
 small{display:block;font-weight:450;color:var(--grey);font-size:13px;margin-top:3px}
 .tile{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:9px}

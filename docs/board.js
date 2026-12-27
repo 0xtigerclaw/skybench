@@ -16,9 +16,9 @@ function tile(index) {
 const $ = id => document.getElementById(id);
 const icon = id => '<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const safe = str => String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const money = n => n == null ? 'Plan' : '$'+n.toFixed(2);
+const money = (n, digits=2) => n == null ? 'Plan' : '$'+n.toFixed(digits);
 const github = 'https://github.com/0xtigerclaw/skybench/blob/main/';
-const marks = {kalino:0,opensky:6,turix:3,'opensky-saadkamal':1,skydive:2,freefall:4,moonwalk:5};
+const marks = {kalino:0,opensky:6,turix:3,'opensky-saadkamal':1,skydive:2,freefall:4,moonwalk:5,openskydive:1};
 const rate = g => g.full/g.n;
 const price = g => g.total == null || !g.full ? null : g.total/g.full;
 const label = g => g.model === 'not stated' ? 'Undisclosed' : safe(g.model);
@@ -32,16 +32,19 @@ function compare(a,b) {
   if(x==null || y==null) return Number(x==null)-Number(y==null);
   return direction*(typeof x==='string' ? x.localeCompare(y) : x-y);
 }
+// Match the four decimal places in the community cost table.
+const precision = g => g.attempts[0].file.startsWith('results/community/') ? 4 : 2;
+
 function details(g) {
   const links = g.attempts.map((r,i)=>{
-    const cost=r.cost_usd===''?'Plan':money(+r.cost_usd);
+    const cost=r.cost_usd===''?'Plan':money(+r.cost_usd, precision(g));
     const status=g.runs[i]===g.of/g.n?'Correct':(outcomes[r.outcome] || 'Incomplete');
     return `<a href="${github+encodeURI(r.file)}" class="attempt">
       <strong>Seed ${+r.seed} ${icon('arrow')}</strong>
       <span>${status} · ${g.runs[i]}/${g.of/g.n} fields</span>
       <span>${Math.round(+r.seconds)} s · ${cost}</span></a>`;
   }).join('');
-  const total=g.total==null?'Subscription plan':money(g.total)+' total model cost';
+  const total=g.total==null?'Subscription plan':money(g.total, precision(g))+' total model cost';
   return `<div class="detail">
     <div class="attempts">${links}</div>
     <div class="totals"><span class="revision">${safe(g.version)} · </span>${total}</div>
@@ -52,27 +55,42 @@ const platform = {mac:'macOS',communityMac:'macOS · Community',linux:'Linux',ju
 const tasks = {mac:'Job application',communityMac:'Job application',linux:'Job application',jump:'Parachute booking',small:'Local model test'};
 const runId = (key,g) => [key,g.key,g.model].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-');
 
-const communityNote = 'Moonwalk’s author tested a private build on an M4 Pro with confirmations off. We regraded all six runs but haven’t independently reproduced them. <a href="https://github.com/0xtigerclaw/skybench/pull/2">Test conditions</a>.';
+const openSkydive = '<a href="https://github.com/ThinkFlowLab/openSkydive">openSkydive</a>';
+const nullius = '<a href="https://github.com/ThinkFlowLab/nullius">Nullius</a>';
+const conditions = {
+  moonwalk: 'Moonwalk’s author tested a private build on an M4 Pro with confirmations off. <a href="https://github.com/0xtigerclaw/skybench/pull/2">Test conditions</a>',
+  openskydive: `${nullius} ran a patched build of ${openSkydive} on an M5 Max with confirmations on. Qwen4 35B ran in the cloud via OpenRouter. <a href="https://github.com/0xtigerclaw/skybench/pull/3">Test conditions</a>`
+};
+const communityNote = 'We regraded the community submissions without rerunning the agents. Hardware and settings differ. '
+  + '<a href="https://github.com/0xtigerclaw/skybench/pull/2">Moonwalk settings</a> · <a href="https://github.com/0xtigerclaw/skybench/pull/3">openSkydive settings</a>';
 
 function runLog(data){
   return Object.keys(tasks).map(key=>{
     const setups=data[key].map(g=>`<article id="${runId(key,g)}">
       <h3>${safe(g.agent)} · ${label(g)}</h3>
       <p>${tasks[key]} · ${platform[key]} · ${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.seconds} s median</p>
-      ${key==='communityMac'?'<p>'+communityNote+'</p>':''}${details(g)}</article>`).join('\n');
+      ${key==='communityMac'?'<p class="conditions">'+conditions[g.key]+'</p>':''}${details(g)}</article>`).join('\n');
     return `<section><h2>${tasks[key]} · ${platform[key]}</h2>${setups}</section>`;
   }).join('\n');
 }
 
 function row(key,g,index,selected) {
   const percent=Math.round(rate(g)*100);
-  const cost=!g.full?'—':money(price(g));
+  const cost=!g.full?'—':money(price(g), precision(g));
   const [agent,owner]=g.agent.split(' (');
   const version=owner ? owner.slice(0,-1) : g.version;
   const mobileValue={price:cost,seconds:g.seconds+' s',fields:g.fields+'/'+g.of}[selected];
+  const runs = `runs.html#${runId(key,g)}`;
+  const description = `View runs for ${safe(g.agent)} with ${label(g)} on ${platform[key]}`;
+  const identity = g.key==='openskydive'
+    ? `<div class="agent linked">${tile(marks[g.key])}<div>${openSkydive}
+        <small class="compact">${label(g)}</small>
+        <small>via ${nullius} · <a href="${runs}" aria-label="${description}">Runs ${icon('arrow')}</a></small>
+      </div></div>`
+    : `<a class="agent" href="${runs}" aria-label="${description}">${tile(marks[g.key])}<div>${safe(agent)} ${icon("arrow")}<small class="version">${safe(version)}</small><small class="compact">${label(g)}${owner?" · "+safe(version):""}</small></div></a>`;
   return `<tr class="entry">
     <td class="num">${key==='communityMac'?'':index+1}</td>
-    <th scope="row"><a class="agent" href="runs.html#${runId(key,g)}" aria-label="View runs for ${safe(g.agent)} with ${label(g)} on ${platform[key]}">${tile(marks[g.key])}<div>${safe(agent)} ${icon("arrow")}<small class="version">${safe(version)}</small><small class="compact">${label(g)}${owner?" · "+safe(version):""}</small></div></a></th>
+    <th scope="row">${identity}</th>
     <td class="model">${label(g)}</td>
     <td><div class="rate${mobileValue?' large-only':''}"><strong>${percent}%</strong><span class="track" aria-hidden="true"><i style="width:${percent}%"></i></span><small>${g.full}/${g.n}</small></div>${mobileValue?'<strong class="metric">'+mobileValue+'</strong>':''}</td>
     <td class="fields">${g.fields}/${g.of}</td>

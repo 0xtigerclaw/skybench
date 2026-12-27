@@ -582,8 +582,12 @@ def table():
         hard = [r['checks'][f] for r in runs for f in load(challenge)[0]['hard_fields']]
         streak = pass_k(len(won), len(runs))
         known = [r['helped'] for r in runs if r['helped'] is not None]
+        setup = cell(f'{agent} {version}')
+        if agent == 'openskydive' and version == '0.3.3+mac-parser.8f743f79' and model == 'qwen/qwen4-35b-a3b':
+            setup = (f'[openSkydive](https://github.com/ThinkFlowLab/openSkydive) {cell(version)} '
+                     'via [Nullius](https://github.com/ThinkFlowLab/nullius)')
         lines.append('| ' + ' | '.join([
-            cell(challenge), cell(f'{agent} {version}'), cell(model), where, cell(computer),
+            cell(challenge), setup, cell(model), where, cell(computer),
             f'{len(won)}/{len(runs)}', f'{statistics.mean(r["score"] for r in runs):.0f}',
             f'{sum(hard)}/{len(hard)}', 'n/a' if streak is None else f'{streak:.0%}',
             f'{statistics.median(r["seconds"] for r in won):.0f}s' if won else 'n/a',
