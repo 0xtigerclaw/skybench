@@ -36,6 +36,7 @@ for path in ['LICENSE','skybench.py','bench.js','SCORING.md']+['challenges/job-a
     target.parent.mkdir(parents=True,exist_ok=True)
     target.write_bytes(source(path))
 (DATA/'data').mkdir()
+(DATA/'eval.yaml').write_bytes(source('hub/eval.yaml'))
 SPACE.mkdir()
 for name in ('index.html','app.js','style.css','grading.js'):
     (SPACE/name).write_bytes(source('hub/space/'+name))

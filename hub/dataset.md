@@ -88,6 +88,21 @@ python3 skybench.py run --agent my-agent --agent-version 1.0 --model my-model --
 
 Use the printed instruction exactly. The original page presents a CV and form in separate views. Agents should only see the task page. Keep answer keys, source files and grader outputs outside their context. Static extraction from the tables is a different task. To contribute, follow [the GitHub protocol](https://github.com/0xtigerclaw/skybench/blob/main/CONTRIBUTING.md) on seeds 2, 4 and 5. Include every attempt and disclose assistance.
 
+## Community Evals protocol
+
+Each [task in eval.yaml](https://huggingface.co/datasets/0xtigerclaw/skybench/blob/main/eval.yaml) compares models using one agent version and one browser environment. Use the `cvs` configuration and run the browser task above once per seed, starting each attempt with a fresh session and no human assistance.
+
+| Task ID | Agent and version | Browser | Split | Seeds |
+| --- | --- | --- | --- | --- |
+| `cv_linux_kalino` | Kalino 0.2.1 | Chromium | linux | 101–105 |
+| `cv_linux_opensky` | OpenSky (Abhishek764) 75002a0 | Chromium | linux | 101–105 |
+| `cv_linux_turix` | TuriX 9c54883 | Chromium | linux | 101–105 |
+| `cv_macos_kalino` | Kalino 0.2.1 | Safari | macos | 2, 4, 5 |
+
+Report **success rate (%)** for one model and task at a time. Divide the number of drafts saved within 600 seconds with all 15 fields correct by the number of seeds in the split and multiply by 100. Include failures and timeouts. For example, four correct drafts on Linux score 80%. Keep the harness's partial score, costs and timing separate.
+
+Both splits are small and public. Compare results within a task only. For other agents, versions or prompts, use the [community leaderboard](https://0xtigerclaw.github.io/skybench/) and document the setup.
+
 ## Scoring and limits
 
 The time limit is 600 seconds. A pass requires a saved draft with all 15 fields correct. Text comparison normalizes case and whitespace. Dates use YYYY-MM-DD. Skills are alphabetized and joined with a comma and space. Count only full-time work up to January 2027. Unknown answers should stay blank. No draft earns zero. The partial score equals 50 times the fraction correct plus 50 for a pass, rounded to one decimal.
