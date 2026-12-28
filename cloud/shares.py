@@ -50,6 +50,7 @@ def select(boards, key, spec):
 def badge(spec, g):
     label = f"{spec['badge']}  ·  {g['full']}/{g['n']} forms"
     width = 104 + 18 + 7 * len(label)
+    label = html.escape(label)
     icon = (DOCS/'mark.svg').read_text().split('>', 1)[1].split('</svg>')[0].replace('#142033', '#ffffff')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SkyBench community result for {label}" width="{width}" height="26" viewBox="0 0 {width} 26">
 <title>SkyBench community result for {label}</title>
@@ -63,16 +64,22 @@ def badge(spec, g):
 
 def cost_per_success(g, plan="Plan"):
     if g['total'] is None:
-        return plan
+        return {'local': 'Local', 'unknown': 'Unknown', 'api': 'Unreported'}.get(g.get('billing'), plan)
     return f"${g['total']/g['full']:.4f}" if g['full'] else 'N/A'
 
 
 def leaderboard(boards, featured):
-    rows = [g for key, spec in PAGES.items() for g in select(boards, key, spec)]
+    task, platform = featured.get('task', 'Job application'), featured.get('platform', 'macOS')
+    rows = [g for g in boards.get('community', []) if (g['task'],g['platform']) == (task,platform)]
+    if (task, platform) == ('Job application', 'macOS'):
+        rows += [g for key, spec in PAGES.items() if spec['pr'] != featured.get('pr')
+                 for g in select(boards, key, spec)]
     rows.sort(key=lambda g: (-g['full']/g['n'], g['median']))
+    # The first four and the submission itself, even if it finished last.
+    rows = rows[:4] + ([featured] if featured not in rows[:4] else rows[4:5])
     lines = []
     for g in rows:
-        label = g['agent'] + (' ' + g['version'] if g['key'] == 'fasty' else '')
+        label = g['agent'] + (' ' + g['version'] if g.get('versioned') else '')
         style = 'score focus' if g == featured else 'score'
         lines.append(f"""<div class="{style}"><b>{html.escape(label)}</b><span>{html.escape(g['model'])}</span>
 <span>{g['full']}/{g['n']}</span><span>{g['fields']}/{g['of']}</span>
@@ -81,31 +88,67 @@ def leaderboard(boards, featured):
 
 
 def table_row(key, g):
-    label = g['model'] if key == 'moonwalk' else ('Fasty '+g['version'] if key == 'fasty' else 'Qwen4 35B')
+    label = html.escape('Fasty '+g['version'] if key == 'fasty' else g['model'])
     cost = cost_per_success(g)
     return f'''<tr><th scope="row"><a href="runs.html#{g['anchor']}" data-analytics="result_runs_click">{label}&#160;↗</a></th>
 <td>{g['full']}/{g['n']}</td><td>{g['fields']}/{g['of']}</td><td>{g['median']:.2f} s</td><td>{cost}</td></tr>'''
 
 
+def automatic(g):
+    name, model = g['agent'], g['model']
+    post = (f"{name} got {g['full']}/{g['n']} drafts right on SkyBench "
+            f"({g['task'].lower()}) with {model[:55]}. Median time was {g['median']:.2f}s.")
+    return dict(name=name, pr=g['pr'], detail=g['version']+' · '+model,
+                badge=name+' '+g['version'][:24], post=post, chip=g['chip'],
+                conditions=f"Reported inference location: {g['where']}. Billing: {g['billing']}. "
+                           "Median time includes every attempt. See the PR for the author’s setup.")
+
+
+def card(boards, spec, g):
+    task, platform = g.get('task', 'Job application'), g.get('platform', 'macOS')
+    text = 'Three CVs per setup. Hardware and settings differ. Fasty used the same CVs for both versions.'
+    if g.get('share'):
+        text = 'Up to five setups, including this result. Hardware and settings differ. All attempts count.'
+    return (DOCS.parent/'cloud/share-card.html').read_text().format(
+        name=html.escape(spec['name']), detail=html.escape(spec['detail']),
+        docs=DOCS.as_uri(), task=task, platform=html.escape(platform), note=text,
+        scores=leaderboard(boards, g))
+
+
 def publish(boards, masthead, stylesheet, analytics, footer):
     template = (DOCS.parent/'cloud/share.html').read_text()
-    for key, spec in PAGES.items():
-        rows = select(boards, key, spec)
+    pages = [(key, spec, select(boards, key, spec)) for key, spec in PAGES.items()]
+    pages.extend((g['share'], automatic(g), [g]) for g in boards.get('community', []))
+    for key, spec, rows in pages:
         g = rows[0]
-        name = spec['name']
+        name = html.escape(spec['name'])
+        jump = g.get('challenge') == 'jump-desk'
+        hardware = html.escape(g['chip']) if 'share' in g else 'Apple '+spec['chip']
+        project = ''
+        if 'project' in spec:
+            project = f'<a href="https://github.com/{spec["project"]}">{name} ↗</a> · '
+        if key == 'openskydive':
+            project += '<a href="https://github.com/ThinkFlowLab/nullius">Nullius ↗</a> · '
+        badge_text = re.sub(r'[^a-zA-Z0-9 ._+·-]', '', spec['badge'])
         canonical = SITE + key + '.html'
         track = '?utm_source={}&utm_medium={}&utm_campaign=community_' + key
         tweet = 'https://twitter.com/intent/tweet?' + urlencode(dict(
             text=spec['post'], url=canonical+track.format('x','social')))
-        md = f"[![SkyBench community result for {spec['badge']}, {g['full']}/{g['n']} forms]({SITE}{key}-badge.svg)]({canonical}{track.format('github','referral')})"
+        md = f"[![SkyBench community result for {badge_text}, {g['full']}/{g['n']} forms]({SITE}{key}-badge.svg)]({canonical}{track.format('github','referral')})"
         def asset(file):
             return file + '?v=' + hashlib.sha256((DOCS/file).read_bytes()).hexdigest()[:12]
         (DOCS/f'{key}-badge.svg').write_text(badge(spec, g))
         (DOCS/f'{key}.html').write_text(template.format(
-            **spec, key=key, url=canonical, site=SITE, repo=REPO, masthead=masthead,
+            **{k: html.escape(v) if isinstance(v,str) else v for k,v in spec.items()}, key=key, url=canonical, site=SITE, repo=REPO, masthead=masthead,
             stylesheet=stylesheet, analytics=analytics, footer=footer.rstrip(), css=asset('share.css'), graphic=asset(key+'.png'),
             js=asset('share.js'), tweet=html.escape(tweet), md=html.escape(md),
-            nullius=' · <a href="https://github.com/ThinkFlowLab/nullius">Nullius ↗</a>' if key=='openskydive' else '',
+            task=g.get('task','Job application'), platform=html.escape(g.get('platform','macOS')),
+            hardware=hardware, hardware_line=hardware if 'share' in g else hardware+' · Safari',
+            project_link=project, back='index.html#community-mac' if 'share' not in g else 'index.html#'+key,
+            instructions=('Read the messages and save the cheapest qualifying parachute booking.' if jump else
+                          'Read a fictional CV and save a job application with all 15 fields correct. Leave unknown answers blank.'),
+            caveat=('Three scenarios are too few to predict performance on new bookings.' if jump else
+                    'Three CVs are too few to predict performance on new applications.'),
             column='Version' if key=='fasty' else 'Model',
             table='\n'.join(table_row(key, row) for row in rows),
             other=''.join(f'<a href="{k}.html">{s["name"]} →</a>' for k,s in PAGES.items() if k!=key)))
@@ -115,7 +158,6 @@ if __name__ == '__main__':
     out = Path(sys.argv[1])
     out.mkdir(exist_ok=True, parents=True)
     data = json.loads((DOCS/'data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
-    template = (DOCS.parent/'cloud/share-card.html').read_text()
     for key, spec in PAGES.items():
         g = select(data, key, spec)[0]
-        (out/f'{key}.html').write_text(template.format(**spec, docs=DOCS.as_uri(), scores=leaderboard(data, g)))
+        (out/f'{key}.html').write_text(card(data, spec, g))

@@ -1,0 +1,25 @@
+// Run only with generated, escaped markup. Use the runner's bundled Google Chrome.
+const {chromium} = require('playwright-core');
+const {pathToFileURL} = require('node:url');
+const path = require('node:path');
+(async () => {
+  const browser = await chromium.launch({channel:'chrome'});
+  try {
+    const page = await browser.newPage({viewport:{width:1200,height:630}});
+    await page.route(/^https?:/, route => route.abort());
+    for (const input of process.argv.slice(2)) {
+      await page.goto(pathToFileURL(input).href);
+      await page.waitForSelector('#ready');
+      const ok = await page.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.all(Array.from(document.images, i => i.decode()));
+        const rows = document.querySelectorAll('.score:not(.head)');
+        return document.fonts.check('25px Instrument') && rows.length >= 1 && rows.length <= 5 &&
+          document.querySelectorAll('.score.focus').length === 1 &&
+          document.body.scrollHeight <= 630 && document.body.scrollWidth <= 1200;
+      });
+      if (!ok) throw Error('Card did not fit or the featured setup was missing');
+      await page.screenshot({path:path.join('docs',path.basename(input, '.html')+'.png')});
+    }
+  } finally { await browser.close(); }
+})().catch(err => { console.error(err); process.exitCode=1; });

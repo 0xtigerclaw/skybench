@@ -16,12 +16,16 @@ section{{padding:0 36px}}
 .score.head{{height:46px;background:#f1f5fa;font-size:21px;color:#415574;font-weight:620;border-radius:10px 10px 0 0}}
 .score.focus{{background:#e3f1ff;box-shadow:inset 6px 0 #1763c7;color:#0a50a8;font-weight:680}}
 small{{display:block;padding:20px 12px 0;font-size:21px;font-weight:510;color:#465c78}}
+.score>*,h1,.top p,.line span{{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+h1,.top p{{max-width:710px}}
+.line span{{max-width:600px}}
+.score>*:nth-child(-n+2){{padding-right:10px}}
 </style>
 <div class="top"><div class="brand"><img src="{docs}/mark.svg" width="33" height="33" alt="">SkyBench</div>
 <h1>{name}<span>.</span></h1><p>{detail}</p></div>
-<section><div class="line"><b>Community leaderboard</b><span>Job application · macOS</span></div>
+<section><div class="line"><b>Community leaderboard</b><span>{task} · {platform}</span></div>
 <div class="score head"><span>Agent</span><span>Model</span><span>Forms right</span><span>Fields</span><span>Median</span><span>Cost / success</span></div>
 {scores}
-<small>Three CVs per setup. Hardware and settings differ. Fasty used the same CVs for both versions.</small></section>
+<small>{note}</small></section>
 <script>document.fonts.ready.then(()=>document.body.id='ready')</script>
 </html>

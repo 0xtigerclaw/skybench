@@ -3,6 +3,9 @@ Usage: python3 cloud/publish.py"""
 import csv, hashlib, html, json, re, runpy, statistics, subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys, tempfile
+from community import accepted
+from shares import automatic, card
 
 HERE = Path(__file__).resolve().parent.parent
 AGENTS = {'kalino': 'Kalino', 'opensky': 'OpenSky (Abhishek764)', 'opensky-saadkamal': 'Opensky (saadkamal)', 'turix': 'TuriX', 'freefall': 'Freefall', 'skydive': 'OpenAI Skydive', 'deskdive': 'DeskDive', 'moonwalk': 'Moonwalk', 'openskydive': 'openSkydive', 'fasty': 'Fasty'}
@@ -142,7 +145,7 @@ def board(grouped, records):
 
 
 def community_mac():
-    # Only reviewed batches appear on the site. New submissions first land in RESULTS.md.
+    # Preserve the original five hand-reviewed setups and their published URLs.
     batches = [
         ('moonwalk', '20261227', ('140027', '140123', '140233')),  # PR #2, Sol
         ('moonwalk', '20261227', ('140330', '140438', '140541')),  # PR #2, Sonnet
@@ -173,6 +176,20 @@ boards = dict(linux=board(linux, pick('linux', 'official')),
               jump=board(jump, pick('linux', 'official', 'jump-desk')),
               small=board(small, pick('linux', 'small', 'jump-desk')),
               skills=skill_rows())
+if submissions := accepted(AGENTS, MODELS):
+    boards['community'] = submissions
+if sys.argv[1:2] == ['--render']:
+    number = int(sys.argv[2])
+    with tempfile.TemporaryDirectory() as tmp:
+        cards = []
+        for g in boards.get('community', []):
+            if g['pr'] == number:
+                source = Path(tmp) / (g['share'] + '.html')
+                source.write_text(card(boards, automatic(g), g))
+                cards.append(str(source))
+        if not cards:
+            raise ValueError('No complete submission to render')
+        subprocess.run(['node', 'cloud/render.cjs', *cards], cwd=HERE, check=True)
 (HERE / 'docs/data.js').write_text('const boards = ' + json.dumps(boards, indent=2) + ';\n')
 # Pre-render the initial view with the same renderer as the browser.
 docs = HERE / 'docs'
@@ -188,5 +205,7 @@ page = re.sub(r'id="evidence" class="textlink" href="[^"]*"',
 for asset in ('board.js', 'data.js', 'site.css', 'analytics.js', 'analytics.css', 'sponsor.js', 'sponsor.css'):
     version = hashlib.sha256((docs / asset).read_bytes()).hexdigest()[:12]
     page = re.sub(re.escape(asset) + r'(?:\?v=\w+)?(?=")', f'{asset}?v={version}', page)
+if 'community' in boards:
+    page = re.sub(r'<span id="dates">[^<]*</span>', '<span id="dates">Study · Dec 2026</span>', page)
 index.write_text(page)
 runpy.run_path(str(HERE / 'cloud/readme_page.py'), init_globals={'run_log': rendered['runs'], 'boards': boards})

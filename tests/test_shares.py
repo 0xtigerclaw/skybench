@@ -19,6 +19,7 @@ class CommunityShares(unittest.TestCase):
     def test_graphic_leaderboard(self):
         tools = runpy.run_path(str(DOCS.parent/'cloud/shares.py'))
         data = json.loads((DOCS/'data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
+        data.pop('community', None)  # Reconstruct the launch snapshot.
         for key, spec in tools['PAGES'].items():
             featured = tools['select'](data, key, spec)[0]
             markup = tools['leaderboard'](data, featured)

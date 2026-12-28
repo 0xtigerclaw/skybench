@@ -36,16 +36,20 @@ function compare(a,b) {
 // Match the four decimal places in the community cost table.
 const precision = g => g.attempts[0].file.startsWith('results/community/') ? 4 : 2;
 
+function billing(g) {
+  return ({local:'Local',unknown:'Unknown',api:'Unreported'})[g.billing] || 'Plan';
+}
+
 function details(g) {
   const links = g.attempts.map((r,i)=>{
-    const cost=r.cost_usd===''?'Plan':money(+r.cost_usd, precision(g));
+    const cost=r.cost_usd===''?billing(g):money(+r.cost_usd, precision(g));
     const status=g.runs[i]===g.of/g.n?'Correct':(outcomes[r.outcome] || 'Incomplete');
     return `<a href="${github+encodeURI(r.file)}" class="attempt">
       <strong>Seed ${+r.seed} ${icon('arrow')}</strong>
       <span>${status} · ${g.runs[i]}/${g.of/g.n} fields</span>
       <span>${Math.round(+r.seconds)} s · ${cost}</span></a>`;
   }).join('');
-  const total=g.total==null?'Subscription plan':money(g.total, precision(g))+' total model cost';
+  const total=g.total==null?(billing(g)==='Plan'?'Subscription plan':billing(g)):money(g.total, precision(g))+' total model cost';
   return `<div class="detail">
     <div class="attempts">${links}</div>
     <div class="totals"><span class="revision">${safe(g.version)} · </span>${total}</div>
@@ -54,7 +58,7 @@ function details(g) {
 
 const platform = {mac:'macOS',communityMac:'macOS · Community',linux:'Linux',jump:'Linux',small:'Linux'};
 const tasks = {mac:'Job application',communityMac:'Job application',linux:'Job application',jump:'Parachute booking',small:'Local model test'};
-const runId = (key,g) => [key,g.key,g.model,...(g.versioned?[g.version]:[])].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const runId = (key,g) => g.anchor || [key,g.key,g.model,...(g.versioned?[g.version]:[])].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-');
 
 const agentTitle = g => safe(g.agent)+(g.versioned?' '+safe(g.version):'');
 const openSkydive = '<a href="https://github.com/ThinkFlowLab/openSkydive">openSkydive</a>';
@@ -71,7 +75,12 @@ const communityNote = 'We regraded the community submissions without rerunning t
   + 'Share results and badges for <a href="fasty.html">Fasty</a>, <a href="moonwalk.html">Moonwalk</a> or <a href="openskydive.html">openSkydive via Nullius</a>.';
 
 function runLog(data){
-  return Object.keys(tasks).map(key=>{
+  const submitted=(data.community||[]).map(g=>
+    `<section><h2>${safe(g.task)} · ${safe(g.platform)} · Community</h2>
+    <article id="${g.anchor}"><h3>${agentTitle(g)} · ${label(g)}</h3>
+    <p>${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.median.toFixed(2)} s median</p>
+    <p class="conditions">${safe(g.chip)} · <a href="https://github.com/0xtigerclaw/skybench/pull/${g.pr}">PR #${g.pr}</a> · <a href="${g.share}.html">Share results and badge ↗</a></p>${details(g)}</article></section>`).join('\n');
+  return submitted+Object.keys(tasks).map(key=>{
     const setups=data[key].map(g=>`<article id="${runId(key,g)}">
       <h3>${agentTitle(g)} · ${label(g)}</h3>
       <p>${tasks[key]} · ${platform[key]} · ${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.seconds} s median</p>
@@ -82,20 +91,22 @@ function runLog(data){
 
 function row(key,g,index,selected) {
   const percent=Math.round(rate(g)*100);
-  const cost=!g.full?'—':money(price(g), precision(g));
+  const cost=!g.full?'—':g.total==null?billing(g):money(price(g), precision(g));
   const [agent,owner]=g.agent.split(' (');
   const version=owner ? owner.slice(0,-1) : g.version;
   const mobileValue={price:cost,seconds:g.seconds+' s',fields:g.fields+'/'+g.of}[selected];
   const runs = `runs.html#${runId(key,g)}`;
   const description = `View runs for ${agentTitle(g)} with ${label(g)} on ${platform[key]}`;
-  const identity = g.key==='openskydive'
+  const identity = g.share
+    ? `<div class="agent linked">${tile(Number.isInteger(marks[g.key])?marks[g.key]:g.pr)}<div><a href="${runs}">${safe(agent)} ${icon('arrow')}</a><small>${safe(g.version)} · <a href="${g.share}.html">Share ↗</a></small><small class="compact">${label(g)}</small></div></div>`
+    : g.key==='openskydive'
     ? `<div class="agent linked">${tile(marks[g.key])}<div>${openSkydive}
         <small class="compact">${label(g)}</small>
         <small>via ${nullius} · <a href="${runs}" aria-label="${description}">Runs ${icon('arrow')}</a></small>
       </div></div>`
     : `<a class="agent" href="${runs}" aria-label="${description}">${tile(marks[g.key])}<div>${safe(agent)} ${icon("arrow")}<small class="version">${safe(version)}</small><small class="compact">${label(g)}${owner||g.versioned?" · "+safe(version):""}</small></div></a>`;
-  return `<tr class="entry">
-    <td class="num">${key==='communityMac'?'':index+1}</td>
+  return `<tr class="entry"${g.share?' id="'+g.share+'"':''}>
+    <td class="num">${key==='communityMac'||g.share?'':index+1}</td>
     <th scope="row">${identity}</th>
     <td class="model">${label(g)}</td>
     <td><div class="rate${mobileValue?' large-only':''}"><strong>${percent}%</strong><span class="track" aria-hidden="true"><i style="width:${percent}%"></i></span><small>${g.full}/${g.n}</small></div>${mobileValue?'<strong class="metric">'+mobileValue+'</strong>':''}</td>
@@ -117,26 +128,42 @@ function results(data, selected='success'){
   const sections=keys.map(key=>({
     key, sorted:data[key].filter(g=>!reportOnly.has(runId(key,g))).sort(compare)
   }));
+  for (const g of data.community||[]) {
+    if (view==='small' || (view==='jump')!==(g.challenge==='jump-desk')) continue;
+    const os=g.platform==='macOS'?'mac':g.platform==='Linux'?'linux':'other';
+    if (['mac','linux'].includes(view) && view!==os) continue;
+    const key=os==='mac' && view!=='jump'?'communityMac':'community';
+    let section=sections.find(s=>s.key===key && (key==='communityMac'||s.system===g.platform));
+    if (!section) {
+      section={key, system:g.platform, os, sorted:[]};
+      sections.push(section);
+    }
+    section.sorted.push(g);
+    section.sorted.sort(compare);
+  }
   const groups=sections.flatMap(section=>section.sorted);
   const summary=groups.length+' setups  ·  '+runs(groups)+' runs  ·  '+groups[0].of/groups[0].n+' fields per form  ·  10 min limit';
   const notes=[];
   if(view==='all') notes.push('We ranked macOS and Linux separately because the CVs and hardware differed.');
-  if(keys.includes('mac')) notes.push('“Plan” means subscription pricing. Qwen3.8 had one attempt. Other Mac setups shown had three. The <a href="readme.html#mac-the-job-application">full Mac results</a> include four more Freefall setups with no correct forms.');
-  if(keys.includes('linux')) notes.push('Each Linux setup saw the same five fictional CVs. <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>');
-  if(view==='jump') notes.push('Agents read messages and chose the cheapest qualifying jump, including gear fees. Each setup attempted five bookings.');
+  if(keys.includes('mac')) notes.push('“Plan” means subscription pricing. Qwen3.8 had one attempt. Other official Mac setups shown had three. The <a href="readme.html#mac-the-job-application">full Mac results</a> include four more Freefall setups with no correct forms.');
+  if(keys.includes('linux')) notes.push('Each official Linux setup saw the same five fictional CVs. <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>');
+  if(view==='jump') notes.push('Agents read messages and chose the cheapest qualifying jump, including gear fees. Each official setup attempted five bookings.');
   if(view==='small') notes.push('Qwen3.5 9B ran locally. Neither setup completed a booking correctly, so cost per success is undefined.');
 
+  if (sections.some(s=>s.sorted.some(g=>g.share))) notes.push('Community submissions use three scenarios per batch. Select Share for a graphic and README badge.');
   if(keys.includes('communityMac')) notes.push('<br>'+communityNote);
 
-  const scores=sections.map(({key,sorted})=>{
-    const os=key==='mac'||key==='communityMac'?'mac':'linux';
+  const scores=sections.map(({key,sorted,system,os:extraOS})=>{
+    const os=extraOS||(key==='mac'||key==='communityMac'?'mac':'linux');
+    const title=system?safe(system)+' · Community':platform[key];
+    const browser=sorted.some(g=>g.share)?'':os==='mac'?'Safari':'Chromium';
     // Ties and sort order are local to each test environment.
     const entries=sorted.map((g,i)=>row(key,g,sort==='success' ?
       sorted.findIndex(other=>rate(other)===rate(g)) : i,selected)).join('\n');
     return `<tbody data-os="${os}"${key==='communityMac'?' id="community-mac"':''}>
       <tr class="platform"><th scope="rowgroup" colspan="7">
-        <div class="platform-label">${icon(os+'-icon')}<strong>${platform[key]}</strong>
-          <span class="browser">${os==='mac'?'Safari':'Chromium'}</span>
+        <div class="platform-label">${os==='other'?'':icon(os+'-icon')}<strong>${title}</strong>
+          <span class="browser">${browser}</span>
           <span class="counts">${sorted.length} setups · ${runs(sorted)} runs</span>
         </div>
       </th></tr>
@@ -162,7 +189,7 @@ function draw(){
   table.insertAdjacentHTML('beforeend',result.scores);
   $('summary').textContent=result.summary;
   $('limit').innerHTML=result.limit;
-  $('dates').textContent=['all','mac'].includes(view)?'Dec 22–28, 2026':'Dec 22–25, 2026';
+  $('dates').textContent=boards.community?'Study · Dec 2026':['all','mac'].includes(view)?'Dec 22–28, 2026':'Dec 22–25, 2026';
   for(const key of ['all','mac','linux']){
     $(key).setAttribute('aria-pressed',view===key);
   }
@@ -217,7 +244,9 @@ function activate(){
   $('metric').onchange=e=>{
     sort=e.target.value; direction=ascending(sort); draw();
   };
-  change('all');
+  const target=(boards.community||[]).find(g=>'#'+g.share===location.hash);
+  change(target?.challenge==='jump-desk'?'jump':'all');
+  if (target) $(target.share)?.scrollIntoView();
   $('leaderboard').classList.remove('static');
   $('scores').tHead.removeAttribute('inert');
   const content=findings(boards);

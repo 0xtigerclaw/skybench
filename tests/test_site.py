@@ -22,28 +22,38 @@ class PublishedBoard(unittest.TestCase):
             for run in group['attempts']:
                 self.assertIn(run['file'], log)
         boards['mac'] = [g for g in boards['mac'] if g not in omitted]
-        groups = boards['mac'] + boards['communityMac'] + boards['linux']
+        sections_expected = [('mac','mac',boards['mac']), ('mac','communityMac',boards['communityMac'][:]),
+                             ('linux','linux',boards['linux'])]
+        additions = {}
+        for g in boards.get('community', []):
+            if g['challenge'] == 'job-application':
+                additions.setdefault(g['platform'], []).append(g)
+        sections_expected[1][2].extend(additions.pop('macOS', []))
+        for os, setups in additions.items():
+            sections_expected.append(('linux' if os=='Linux' else 'other', 'community', setups))
+        groups = [g for _, _, setups in sections_expected
+                  for g in sorted(setups, key=lambda g: -g['full']/g['n'])]
         self.assertIn(f"{len(groups)} setups  ·  {sum(g['n'] for g in groups)} runs", page)
         scores = page.split('<table id="scores">')[1].split('</table>')[0]
-        rows = scores.split('<tr class="entry">')[1:]
+        rows = re.split(r'<tr class="entry"[^>]*>', scores)[1:]
         self.assertIn('Freefall', scores)
         self.assertIn('OpenAI Skydive', scores)
         sections = re.findall(r'<tbody data-os="(\w+)"[^>]*>(.*?)</tbody>', scores, re.S)
-        self.assertEqual([key for key, _ in sections], ['mac', 'mac', 'linux'])
-        for cohort, (key, section) in zip(('mac', 'communityMac', 'linux'), sections):
-            setups = boards[cohort]
+        self.assertEqual([key for key, _ in sections], [os for os, _, _ in sections_expected])
+        for (_, cohort, setups), (key, section) in zip(sections_expected, sections):
             if cohort == 'communityMac':
                 self.assertIn('macOS · Community', section)
                 self.assertEqual(section.count('class="num"></td>'), len(setups))
                 self.assertIn('Moonwalk', section)
                 self.assertIn('openSkydive', section)
-            else:
+            elif cohort != 'community':
                 self.assertNotIn('Moonwalk', section)
                 self.assertNotIn('openSkydive', section)
             runs = sum(group['n'] for group in setups)
             heading = section.split('</th>', 1)[0]
             self.assertIn('scope="rowgroup"', heading)
-            self.assertIn('macOS' if key == 'mac' else 'Linux', heading)
+            if key != 'other':
+                self.assertIn('macOS' if key == 'mac' else 'Linux', heading)
             self.assertIn(f'{len(setups)} setups · {runs} runs', heading)
             self.assertEqual(section.count('class="entry"'), len(setups))
         self.assertNotIn('class="attempt"', scores)

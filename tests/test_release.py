@@ -1,0 +1,113 @@
+"""Exercise the merge gate, leaderboard snapshot and one-time announcement offline."""
+import json
+from pathlib import Path
+import struct
+import tempfile
+import unittest
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
+
+from cloud import release, community, shares
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CommunityRelease(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads((ROOT/'docs/data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
+        self.files = sorted(str(p.relative_to(ROOT)) for p in (ROOT/'results/community').glob('fasty-*.json'))
+        self.rows = list(community.batches(ROOT, 6, self.files, {'fasty':'Fasty'}, {}))
+
+    def test_merged_main_only(self):
+        pr = dict(number=8, merged_at='2026-12-29', merge_commit_sha='abc',
+                  base=dict(ref='main', repo=dict(full_name=release.REPO)))
+        with patch.object(release, 'api', return_value=[pr]):
+            self.assertEqual(release.identify('abc'),8)
+            self.assertIsNone(release.identify('different'))
+            pr['merged_at'] = None
+            self.assertIsNone(release.identify('abc'))
+        with patch.object(release,'added') as added:
+            release.prepare(6, False)
+            release.prepare(None, False)
+            added.assert_not_called()
+
+    def test_multiple_setups_and_incomplete_batches(self):
+        self.assertEqual([g['median'] for g in self.rows],[28.84,13.82])
+        self.assertEqual(len({g['share'] for g in self.rows}),2)
+        with self.assertRaises(ValueError):
+            list(community.batches(ROOT, 9, self.files[:-1], {}, {}))
+        with self.assertRaises(ValueError):
+            list(community.batches(ROOT, 9, ['results/community/../runs.csv'], {}, {}))
+
+    def test_new_platform_unknown_model_and_failed_attempt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root/'results/community').mkdir(parents=True)
+            files=[]
+            for p in (ROOT/'results/community').glob('moonwalk-*.json'):
+                record=json.loads(p.read_text())
+                if 'sonnet' not in record['model']:
+                    continue
+                record.update(agent='new-agent',agent_version='1<&',model='<example>',billing='unknown')
+                record['machine']['os']='Windows'
+                target=root/'results/community'/p.name
+                target.write_text(json.dumps(record))
+                files.append(str(target.relative_to(root)))
+            row, = community.batches(root, 8, files, {}, {})
+            self.assertEqual(row['full'],2)
+            self.assertEqual(shares.cost_per_success(row),'Unknown')
+            self.data['community']=[row]
+            markup=shares.card(self.data,shares.automatic(row),row)
+            self.assertIn('&lt;example&gt;',markup)
+            self.assertNotIn('Fasty',markup)
+            self.assertNotIn('<example>',markup)
+            ET.fromstring(shares.badge(shares.automatic(row),row))
+
+    def test_featured_result_always_in_five_rows(self):
+        row = dict(self.rows[0],pr=20,full=0)
+        self.data['community']=[row]
+        card = shares.leaderboard(self.data, row)
+        self.assertEqual(card.count('<div class="score'),5)
+        self.assertEqual(card.count('class="score focus"'),1)
+        self.assertIn('0/3',card)
+        self.assertIn('N/A',card)
+
+    def test_stale_public_file_blocks_outreach(self):
+        with patch.object(release,'live',side_effect=lambda name: not name.endswith('.png')), \
+             patch.object(release,'announce') as announce:
+            with self.assertRaisesRegex(RuntimeError,'png'):
+                release.notify(6, self.rows, attempts=1)
+            announce.assert_not_called()
+
+    def test_retries_post_just_once(self):
+        comments=[]
+        def api(path, payload=None, paginate=False):
+            if path.startswith('pulls/'):
+                return {'user':{'login':'example'}}
+            if payload:
+                comments.append(dict(**payload, user={'login':'github-actions[bot]'},html_url='https://github.com/'))
+                return comments[-1]
+            return comments
+        with patch.object(release,'api',side_effect=api), patch.object(release,'live',return_value=True):
+            release.notify(6,self.rows)
+            release.notify(6,self.rows)
+        self.assertEqual(len(comments),1)
+        for g in self.rows:
+            self.assertIn(g['share']+'.html',comments[0]['body'])
+
+    def test_published_automatic_pages(self):
+        for g in self.data.get('community', []):
+            slug=g['share']
+            page=(ROOT/'docs'/f'{slug}.html').read_text()
+            self.assertIn(f'runs.html#{slug}',page)
+            self.assertIn(f'pull/{g["pr"]}"',page)
+            self.assertIn(f"{g['median']:.2f} s",page)
+            self.assertIn(f"{g['full']}/{g['n']}",page)
+            self.assertIn(f'{slug}-badge.svg',page)
+            png=(ROOT/'docs'/f'{slug}.png').read_bytes()
+            self.assertEqual(struct.unpack('>II',png[16:24]),(1200,630))
+            badge=ET.parse(ROOT/'docs'/f'{slug}-badge.svg').getroot()
+            self.assertIn(f"{g['full']}/{g['n']} forms",badge.attrib['aria-label'])
+            self.assertIn(f'href="{slug}.html"',(ROOT/'docs/runs.html').read_text())
+            if g['challenge']=='job-application':
+                self.assertIn(f'href="{slug}.html"',(ROOT/'docs/index.html').read_text())

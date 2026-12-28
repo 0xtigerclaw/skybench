@@ -25,8 +25,8 @@
 <script defer src="{js}"></script>
 </head><body>{masthead}
 <main class="wrap share">
-<div class="back"><a class="textlink" href="index.html#community-mac">← Community leaderboard</a>
-<span>Job application · macOS</span></div>
+<div class="back"><a class="textlink" href="{back}">← Community leaderboard</a>
+<span>{task} · {platform}</span></div>
 <section class="toolkit" aria-label="Share {name} results">
 <figure><a href="{graphic}" aria-label="View the full-size {name} graphic"><img class="graphic" width="1200" height="630" src="{graphic}" alt="{post}"></a>
 <figcaption><a class="textlink" href="{graphic}" download="SkyBench-{name}.png" data-analytics="result_png_download"><svg aria-hidden="true"><use href="#download"/></svg>Download graphic</a><span>PNG · 1200 × 630</span></figcaption></figure>
@@ -46,14 +46,14 @@
 </section>
 <section class="evidence" aria-label="Benchmark details">
 <h2>{name} on SkyBench</h2>
-<p>Read a fictional CV and save a job application with all 15 fields correct. Leave unknown answers blank.</p>
-<div class="frame"><table><caption class="sr">{name} · {detail} · macOS · Apple {chip}</caption>
+<p>{instructions}</p>
+<div class="frame"><table><caption class="sr">{name} · {detail} · {platform} · {hardware}</caption>
 <thead><tr><th scope="col">{column}</th><th scope="col">Correct<span> drafts</span></th><th scope="col">Fields<span> correct</span></th><th scope="col">Median<span> time</span></th><th scope="col">Cost / <span>correct </span>draft</th></tr></thead>
 <tbody>{table}</tbody></table></div>
 <div class="context-grid">
-<div><h3>Test conditions</h3><p>{detail} · Apple {chip} · Safari</p><p>{conditions}</p></div>
-<div><h3>Community submission</h3><p>We regraded the submitted files without rerunning the agent. Follow the links in the table to inspect each run. Three CVs are too few to predict performance on new applications.</p>
-<p><a href="https://github.com/{project}">{name} ↗</a>{nullius} · <a href="{repo}/pull/{pr}">PR #{pr} ↗</a></p></div></div>
+<div><h3>Test conditions</h3><p>{detail} · {hardware_line}</p><p>{conditions}</p></div>
+<div><h3>Community submission</h3><p>We regraded the submitted files without rerunning the agent. Follow the links in the table to inspect each run. {caveat}</p>
+<p>{project_link}<a href="{repo}/pull/{pr}">PR #{pr} ↗</a></p></div></div>
 </section>
 <div class="related"><strong>More community results</strong>{other}<a href="{repo}/blob/main/CONTRIBUTING.md" data-analytics="benchmark_instructions_click">Test your agent ↗</a></div>
 </main>{footer}

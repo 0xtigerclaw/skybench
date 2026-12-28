@@ -56,3 +56,4 @@ figcaption{font-size:12px}
 .evidence table tr>*:first-child{padding-left:6px}
 .evidence table tr>*:last-child{padding-right:6px}
 }
+.tools p,.evidence h2,.evidence p,.evidence tbody th,.back span{overflow-wrap:anywhere}

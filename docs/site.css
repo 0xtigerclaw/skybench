@@ -255,3 +255,7 @@ select{width:155px;padding-left:12px}.picker svg:first-child{display:none}
 .switch button{width:45px}#all{width:31px}
 select{width:149px;padding-left:7px}
 }
+#scores [data-os=other]{--band:#e2f6ee;--accent:#167a58;--title:#11543e;--rule:#b0dfcf}
+#scores tr[id]{scroll-margin-top:70px}
+#scores tr[id] .agent div,#scores tr[id] .model,.runlog article h3{overflow-wrap:anywhere}
+.platform-label .browser:empty{display:none}
