@@ -1,7 +1,9 @@
 """Check every share destination against the published community submissions."""
+import hashlib
 import html
 import json
 import re
+import runpy
 import statistics
 import struct
 import unittest
@@ -14,6 +16,22 @@ BASE = 'https://0xtigerclaw.github.io/skybench/'
 
 
 class CommunityShares(unittest.TestCase):
+    def test_graphic_leaderboard(self):
+        tools = runpy.run_path(str(DOCS.parent/'cloud/shares.py'))
+        data = json.loads((DOCS/'data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
+        for key, spec in tools['PAGES'].items():
+            featured = tools['select'](data, key, spec)[0]
+            markup = tools['leaderboard'](data, featured)
+            rows = re.findall(r'<div class="score( focus)?">(.*?)</div>', markup, re.S)
+            self.assertEqual(len(rows), 5)
+            highlighted, = [row for focus, row in rows if focus]
+            self.assertIn(featured['agent'], highlighted)
+            self.assertIn(featured['model'], highlighted)
+            self.assertIn(f"{featured['median']:.2f} s", highlighted)
+            self.assertEqual([re.search(r'([0-9.]+) s</span>', row)[1] for _, row in rows],
+                             ['13.82', '23.89', '28.84', '35.70', '23.36'])
+            self.assertIn('2/3', rows[-1][1])
+
     def test_pages_badges_and_share_intents(self):
         board = (DOCS/'index.html').read_text()
         log = (DOCS/'runs.html').read_text()
@@ -25,8 +43,11 @@ class CommunityShares(unittest.TestCase):
                 self.assertIn(f'href="{file}"', board)
                 self.assertIn(f'href="{file}"', log)
                 self.assertIn(f'href="https://github.com/0xtigerclaw/skybench/pull/{number}"', page)
+                version = hashlib.sha256((DOCS/f'{key}.png').read_bytes()).hexdigest()[:12]
+                self.assertIn(f'src="{key}.png?v={version}"',page)
+                self.assertIn(f'href="{key}.png?v={version}" download=',page)
                 for meta in ('property="og:image"', 'name="twitter:image"'):
-                    self.assertIn(f'{meta} content="{BASE}{key}.png"',page)
+                    self.assertIn(f'{meta} content="{BASE}{key}.png?v={version}"',page)
                 self.assertEqual(struct.unpack('>II',(DOCS/f'{key}.png').read_bytes()[16:24]), (1200,630))
                 badge = ET.parse(DOCS/f'{key}-badge.svg').getroot()
                 self.assertIn('3/3 forms',badge.attrib['aria-label'])

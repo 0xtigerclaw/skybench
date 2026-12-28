@@ -2,24 +2,26 @@
 <html lang="en"><meta charset="utf-8">
 <link rel="stylesheet" href="{docs}/site.css">
 <style>
-body{{width:1200px;height:630px;background:white;letter-spacing:-.025em}}
-.top{{background:#eef9ff url({docs}/sky.svg) right center/auto 100% no-repeat;height:295px;padding:38px 58px;border-bottom:1px solid #c7dfee}}
-.brand{{font-size:34px;gap:11px;line-height:1}}
-h1{{font-size:87px;margin:29px 0 10px;letter-spacing:-.054em}}
-p{{font-size:30px;font-weight:550;color:#354b67}}
-section{{padding:33px 58px 0}}
-.line{{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:24px;color:#425977}}
-.line b{{font-weight:650;color:#1658b2}}
-.stats{{display:grid;grid-template-columns:1fr 1fr 1fr;margin:30px 0 25px}}
-.stats div{{display:flex;flex-direction:column;gap:7px;color:#465c78;font-size:25px;font-weight:500}}
-.stats div+div{{padding-left:48px;border-left:2px solid #dae6f2}}
-strong{{font-size:68px;font-weight:700;line-height:1;letter-spacing:-.05em;color:var(--ink)}}
-small{{color:#1763c7;font-size:26px;font-weight:550;border-top:2px solid #dce7f3;padding-top:21px}}
+body{{width:1200px;height:630px;background:white;letter-spacing:-.023em;line-height:1.15}}
+.top{{background:#eef9ff url({docs}/sky.svg) right center/auto 100% no-repeat;height:184px;padding:23px 46px;border-bottom:1px solid #c7dfee}}
+.brand{{font-size:29px;gap:9px;line-height:1}}
+h1{{font-size:67px;margin:9px 0 5px;letter-spacing:-.05em}}
+p{{font-size:25px;font-weight:550;color:#354b67}}
+section{{padding:0 36px}}
+.line{{display:flex;justify-content:space-between;align-items:center;font-weight:550;font-size:24px;color:#425977;height:72px;padding:3px 12px 0}}
+.line b{{font-weight:700;color:var(--ink);font-size:34px;letter-spacing:-.036em}}
+.score{{display:grid;grid-template-columns:250px 236px 137px 119px 150px 1fr;align-items:center;padding:0 17px;height:51px;border-bottom:1px solid #dce6f2;font-size:25px;font-weight:520;font-variant-numeric:tabular-nums}}
+.score b{{font-weight:660}}
+.score span:nth-child(n+3){{text-align:right}}
+.score.head{{height:46px;background:#f1f5fa;font-size:21px;color:#415574;font-weight:620;border-radius:10px 10px 0 0}}
+.score.focus{{background:#e3f1ff;box-shadow:inset 6px 0 #1763c7;color:#0a50a8;font-weight:680}}
+small{{display:block;padding:20px 12px 0;font-size:21px;font-weight:510;color:#465c78}}
 </style>
-<div class="top"><div class="brand"><img src="{docs}/mark.svg" width="40" height="40" alt="">SkyBench</div>
+<div class="top"><div class="brand"><img src="{docs}/mark.svg" width="33" height="33" alt="">SkyBench</div>
 <h1>{name}<span>.</span></h1><p>{detail}</p></div>
-<section><div class="line"><b>Job application · Community result</b><span>macOS · Safari · Apple {chip}</span></div>
-<div class="stats"><div><strong>{g[full]}/{g[n]}</strong>Correct drafts</div><div><strong>{g[fields]}/{g[of]}</strong>Fields correct</div><div><strong>{g[median]:.2f} s</strong>Median time</div></div>
-<small>{note}</small></section>
+<section><div class="line"><b>Community leaderboard</b><span>Job application · macOS</span></div>
+<div class="score head"><span>Agent</span><span>Model</span><span>Forms right</span><span>Fields</span><span>Median</span><span>Cost / success</span></div>
+{scores}
+<small>Three CVs per setup. Hardware and settings differ. Fasty used the same CVs for both versions.</small></section>
 <script>document.fonts.ready.then(()=>document.body.id='ready')</script>
 </html>

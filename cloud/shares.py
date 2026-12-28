@@ -20,21 +20,18 @@ PAGES = {
         name='Fasty', pr=6, chip='M3 Pro', project='PixelpathStudio/fasty',
         setups=[('1.0.4', 'GPT-6.1 Terra'), ('1.0.3', 'GPT-6.1 Terra')],
         badge='Fasty 1.0.4', detail='1.0.4 · GPT-6.1 Terra',
-        note='Median time fell from 28.84 s to 13.82 s on the same three CVs.',
         post='Fasty got all 45 fields right on three fictional job applications in SkyBench. With GPT-6.1 Terra, median time fell from 28.84s in 1.0.3 to 13.82s in 1.0.4 on the same CVs.',
         conditions='The author ran both versions by text in a regular Safari profile. After changes to dropdowns, date fields and instructions, 1.0.4 repeated the same three CVs. Timing stops when the draft is saved. Model cost includes later checks.'),
     'moonwalk': dict(
         name='Moonwalk', pr=2, chip='M4 Pro', project='illegalcall/moonwalk',
         setups=[('0.1.0 build 799', 'GPT-6.2 Sol'), ('0.1.0 build 799', 'Claude Sonnet 5.6')],
         badge='Moonwalk · Sol', detail='Build 799 · GPT-6.2 Sol',
-        note='The same build with Claude Sonnet 5.6 completed 2 of 3 forms.',
         post='Moonwalk got all 45 fields right on three fictional job applications in SkyBench with GPT-6.2 Sol. Median time was 23.89s. The same build with Claude Sonnet 5.6 completed 2 of 3 forms.',
         conditions='The author tested a private build with confirmations off. A watchdog stopped one Sonnet run before it saved a draft. That attempt counts as a failure and is included in the median time here. Both models ran on subscriptions with no per-run pricing.'),
     'openskydive': dict(
         name='openSkydive', pr=3, chip='M5 Max', project='ThinkFlowLab/openSkydive',
         setups=[('0.3.3+mac-parser.8f743f79', 'Qwen4 35B')],
         badge='openSkydive · Qwen4', detail='via Nullius · Qwen4 35B',
-        note='Model cost averaged $0.0052 per correct draft with confirmations on.',
         post='openSkydive with Qwen4 35B got 45/45 fields right on three fictional job applications in SkyBench. Nullius ran the tests with confirmations on. Median time was 35.70s at $0.0052 in model cost per correct draft.',
         conditions='Nullius ran openSkydive 0.3.3 with a Mac parser patch in private Safari. Confirmations were on. Qwen4 35B ran in the cloud via OpenRouter. The runner did not count manual interventions.'),
 }
@@ -64,9 +61,28 @@ def badge(spec, g):
 '''
 
 
+def cost_per_success(g, plan="Plan"):
+    if g['total'] is None:
+        return plan
+    return f"${g['total']/g['full']:.4f}" if g['full'] else 'N/A'
+
+
+def leaderboard(boards, featured):
+    rows = [g for key, spec in PAGES.items() for g in select(boards, key, spec)]
+    rows.sort(key=lambda g: (-g['full']/g['n'], g['median']))
+    lines = []
+    for g in rows:
+        label = g['agent'] + (' ' + g['version'] if g['key'] == 'fasty' else '')
+        style = 'score focus' if g == featured else 'score'
+        lines.append(f"""<div class="{style}"><b>{html.escape(label)}</b><span>{html.escape(g['model'])}</span>
+<span>{g['full']}/{g['n']}</span><span>{g['fields']}/{g['of']}</span>
+<span>{g['median']:.2f} s</span><span>{cost_per_success(g, "Subscription")}</span></div>""")
+    return '\n'.join(lines)
+
+
 def table_row(key, g):
     label = g['model'] if key == 'moonwalk' else ('Fasty '+g['version'] if key == 'fasty' else 'Qwen4 35B')
-    cost = 'Plan' if g['total'] is None else f"${g['total']/g['full']:.4f}"
+    cost = cost_per_success(g)
     return f'''<tr><th scope="row"><a href="runs.html#{g['anchor']}" data-analytics="result_runs_click">{label}&#160;↗</a></th>
 <td>{g['full']}/{g['n']}</td><td>{g['fields']}/{g['of']}</td><td>{g['median']:.2f} s</td><td>{cost}</td></tr>'''
 
@@ -87,7 +103,7 @@ def publish(boards, masthead, stylesheet, analytics, footer):
         (DOCS/f'{key}-badge.svg').write_text(badge(spec, g))
         (DOCS/f'{key}.html').write_text(template.format(
             **spec, key=key, url=canonical, site=SITE, repo=REPO, masthead=masthead,
-            stylesheet=stylesheet, analytics=analytics, footer=footer.rstrip(), css=asset('share.css'),
+            stylesheet=stylesheet, analytics=analytics, footer=footer.rstrip(), css=asset('share.css'), graphic=asset(key+'.png'),
             js=asset('share.js'), tweet=html.escape(tweet), md=html.escape(md),
             nullius=' · <a href="https://github.com/ThinkFlowLab/nullius">Nullius ↗</a>' if key=='openskydive' else '',
             column='Version' if key=='fasty' else 'Model',
@@ -102,4 +118,4 @@ if __name__ == '__main__':
     template = (DOCS.parent/'cloud/share-card.html').read_text()
     for key, spec in PAGES.items():
         g = select(data, key, spec)[0]
-        (out/f'{key}.html').write_text(template.format(**spec, docs=DOCS.as_uri(), g=g))
+        (out/f'{key}.html').write_text(template.format(**spec, docs=DOCS.as_uri(), scores=leaderboard(data, g)))
