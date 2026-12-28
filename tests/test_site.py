@@ -88,6 +88,20 @@ class PublishedBoard(unittest.TestCase):
         self.assertEqual(article.count('results/community/openskydive-'), 3)
         self.assertNotIn('Moonwalk', article)
 
+    def test_research_links_and_evidence(self):
+        for name in ('index.html', 'readme.html', 'runs.html'):
+            page = (DOCS / name).read_text()
+            self.assertIn('href="referral-code.html"', page)
+        article = (DOCS / 'referral-code.html').read_text()
+        for anchor in re.findall(r'href="#([^"]+)"', article):
+            self.assertIn(f'id="{anchor}"', article)
+        digest = hashlib.sha256((DOCS / 'article.css').read_bytes()).hexdigest()[:12]
+        self.assertIn(f'"article.css?v={digest}"', article)
+        run, = re.findall(r'/blob/[0-9a-f]{40}/(results/[^"]+\.json)', article)
+        saved = json.loads((DOCS.parent / run).read_text())['answer']
+        self.assertIn(f"<dd>{saved['years_full_time']} years</dd>", article)
+        self.assertIn(f"<dd>{saved['referral_code']}</dd>", article)
+
     def test_browser_assets_match_the_release(self):
         page = (DOCS / 'index.html').read_text()
         for name in ('board.js', 'data.js', 'site.css'):

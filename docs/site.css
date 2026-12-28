@@ -16,6 +16,7 @@ header{border-bottom:1px solid #cddcea}
 .mast{height:72px;gap:28px;font-size:14px;font-weight:600}
 .brand{gap:9px;font-weight:700;font-size:23px;letter-spacing:-1.2px;margin-right:auto}
 nav{gap:29px}
+nav a[aria-current="page"]{color:var(--blue)}
 .directory{gap:4px;border-left:1px solid var(--line);padding-left:28px}
 .directory svg,.textlink svg:last-child{width:15px;height:15px}
 .button,.picker,.switch{border:1px solid #d1dbe8;border-radius:8px;box-shadow:0 1px 2px #13233e0a;background:white}
@@ -130,6 +131,7 @@ h3{font-size:clamp(21px,1.8vw,27px);line-height:1.22;letter-spacing:-.022em;text
 figcaption{margin-top:16px;color:var(--grey);font-size:13px}
 .case{grid-template-columns:4fr 6fr;background:#f5f9fd;border:1px solid #dce8f4;padding:32px;border-radius:14px;align-items:center;margin-block:40px 20px}
 .kicker{font-weight:650;color:#a43514;font-size:14px;margin-bottom:11px}
+.case-links{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
 .errors{background:white;font-size:14px}
 .errors td:last-child{color:#ae3815}
 .errors th{width:24%}
@@ -165,7 +167,7 @@ footer span{margin-right:auto}
 .jump{display:block;font-size:14px;color:var(--blue);font-weight:600}
 #leaderboard .toolbar{position:relative}
 #leaderboard .jump{position:absolute;right:0;top:-27px;font-size:13px}
-.meta p{white-space:normal}.mast nav{display:none}
+.meta p{white-space:normal}.mast nav a:not([href="referral-code.html"]){display:none}
 .hero{background-image:linear-gradient(90deg,#eef9ff 33%,transparent 67%),linear-gradient(180deg,#eef9ff 25%,transparent 39%),url(sky.svg);background-size:100% 100%,100% 100%,auto 76%;background-position:center,center,right -30px bottom}
 .hero p{max-width:21em}.hero .textlink span{display:none}
 .model{display:none!important}.compact{display:block!important}.version{display:none}
@@ -215,6 +217,7 @@ select{width:180px;padding:0 19px 0 33px}.picker svg{left:9px;width:16px}.picker
 footer{margin-top:40px}footer span{width:100%}
 }
 @media(max-width:540px){
+.mast{gap:12px}.directory svg{display:none}
 #community-mac .browser{display:none}
 .tile{display:none}
 #scores .cost,.success button,.rate.large-only{display:none}
@@ -228,6 +231,7 @@ strong.metric{font-size:14px;color:var(--ink)}
 .hero .textlink{gap:4px}
 }
 @media(max-width:415px){
+.mast .git span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mast{gap:10px}.directory svg,.actions .button svg{display:none}
 .switch button{width:50px}#all{width:34px}
 select{width:155px;padding-left:12px}.picker svg:first-child{display:none}
@@ -244,6 +248,7 @@ select{width:155px;padding-left:12px}.picker svg:first-child{display:none}
 #leaderboard.static .fallback{margin-bottom:14px}
 
 @media(max-width:355px){
+.mast{gap:7px;font-size:12px}.brand{font-size:18px}.git{padding:6px 8px}
 #community-mac .counts{display:none}
 .platform-label .browser{display:none}
 .controls{font-size:12px;gap:4px}

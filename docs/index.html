@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://0xtigerclaw.github.io/skybench/skybench-results.png">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="site.css?v=7f38178ffa29">
+<link rel="stylesheet" href="site.css?v=a7091bf1e10d">
 <link rel="stylesheet" href="analytics.css?v=3a391888c2ce">
 <script defer src="analytics.js?v=9f4b51f6b9a3"></script>
 <script defer src="data.js?v=0684b145ed1b"></script>
@@ -46,9 +46,10 @@
 <a href="index.html#leaderboard">Leaderboard</a>
 <a href="index.html#findings">Key findings</a>
 <a href="readme.html#how-it-is-scored">Methodology</a>
+<a href="referral-code.html" data-analytics="research_click">Research</a>
 </nav>
 <a class="directory" data-analytics="skyindex_click" href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex <svg><use href="#arrow"/></svg></a>
-<a class="button git" data-analytics="github_click" href="https://github.com/0xtigerclaw/skybench"><svg><use href="#github"/></svg> GitHub</a>
+<a class="button git" data-analytics="github_click" href="https://github.com/0xtigerclaw/skybench"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
 </div></header>
 <!-- /masthead -->
 <main>
@@ -357,7 +358,10 @@ We ranked macOS and Linux separately because the CVs and hardware differed. “P
 <div class="case">
 <div><div class="kicker">Inside a run · CV 101</div><h3>Where did FERN-4821 come from?</h3>
 <p>DeepSeek correctly calculated 12 years of full-time work, excluding a year of part-time work. Yet it entered a referral code that appeared nowhere on the CV. Three other errors changed the applicant’s skills, willingness to relocate and start date.</p>
-<a id="evidence" class="textlink" href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-DeepSeek-V4.1-Flash-1017-101-20261225T093251Z.json">Inspect the run <svg><use href="#arrow"/></svg></a></div>
+<div class="case-links">
+<a class="button primary" href="referral-code.html" data-analytics="research_click"><svg aria-hidden="true"><use href="#book"/></svg>Read the article</a>
+<a id="evidence" class="textlink" href="https://github.com/0xtigerclaw/skybench/blob/main/results/linux/official/kalino-DeepSeek-V4.1-Flash-1017-101-20261225T093251Z.json">Inspect the run <svg><use href="#arrow"/></svg></a>
+</div></div>
 <div class="frame"><table class="errors"><caption class="sr">The four incorrect fields in the draft</caption>
 <thead><tr><th>Field</th><th>Expected</th><th>Saved</th></tr></thead>
 <tbody><tr><th>Skills</th><td>Excel, Project planning, Welding</td><td>Excel, Project planning, Public speaking</td></tr>
