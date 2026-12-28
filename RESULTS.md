@@ -12,6 +12,8 @@ Speed depends on the computer, so only compare times from the same hardware.
 
 | Challenge | Agent | Model | Runs where | Computer | Completed | Score | Hard fields | 3 in a row | Median time | Cost per completion | Needed help | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| job-application | fasty 1.0.3 | gpt-6.1-terra | cloud | macOS 26.5.2, Apple M3 Pro, 18 GB | 3/3 | 100 | 6/6 | 100% | 29s | $0.1152 | 0/3 | community |
+| job-application | fasty 1.0.4 | gpt-6.1-terra | cloud | macOS 26.5.2, Apple M3 Pro, 18 GB | 3/3 | 100 | 6/6 | 100% | 14s | $0.0695 | 0/3 | community |
 | job-application | moonwalk 0.1.0 build 799 | claude-sonnet-5-6 | cloud | macOS 27.0.1, Apple M4 Pro, 24 GB | 2/3 | 67 | 4/6 | 0% | 23s | subscription | 0/3 | community |
 | job-application | moonwalk 0.1.0 build 799 | gpt-6.2-sol | cloud | macOS 27.0.1, Apple M4 Pro, 24 GB | 3/3 | 100 | 6/6 | 100% | 24s | subscription | 0/3 | community |
 | job-application | [openSkydive](https://github.com/ThinkFlowLab/openSkydive) 0.3.3+mac-parser.8f743f79 via [Nullius](https://github.com/ThinkFlowLab/nullius) | qwen/qwen4-35b-a3b | cloud | macOS 27.3, Apple M5 Max, 36 GB | 3/3 | 100 | 6/6 | 100% | 36s | $0.0052 | unknown | community |
