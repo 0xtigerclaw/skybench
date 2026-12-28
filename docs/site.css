@@ -29,6 +29,10 @@ h1{font-size:clamp(58px,5.3vw,80px);font-weight:700;line-height:1.03;letter-spac
 h1 span{color:var(--orange)}
 .hero p{margin:15px 0 24px;font-size:clamp(18px,1.42vw,21px);letter-spacing:-.022em;line-height:1.45;max-width:26em;color:#344965;text-wrap:pretty}
 .actions{gap:12px}
+.hf-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-top:16px;color:#344965;font-size:14px;font-weight:500}
+.hf-links a{display:inline-flex;align-items:center;gap:3px;color:var(--blue);font-weight:600}
+.hf-links a:hover{color:#bd3810;text-decoration:underline}
+.hf-links svg{width:14px;height:14px}
 .primary{background:var(--ink);border-color:var(--ink);color:white}
 .primary:hover{color:white;background:#274364;border-color:#274364}
 .textlink{display:inline-flex;color:var(--blue);gap:6px}
@@ -170,6 +174,7 @@ footer span{margin-right:auto}
 .methods p{margin-block:7px}.section p{max-width:none}
 }
 @media(max-width:720px){
+.hf-links{font-size:13px;column-gap:12px;margin-top:13px}
 .wrap{width:91%}.mast{font-size:13px;gap:16px}.brand{font-size:20px;gap:6px}.brand img{width:26px}.directory{padding:0;border:none}.git{padding:6px 10px;font-size:13px;height:34px}
 .hero{background-image:linear-gradient(180deg,#eef9ff 0%,#eef9ff calc(100% - 160px),transparent calc(100% - 130px)),url(sky.svg);background-size:100% 100%,auto 160px;background-position:center,right bottom}
 .hero .wrap{padding:25px 0 150px}.hero p{font-size:17px;max-width:28em;margin:10px 0 17px}

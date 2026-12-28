@@ -4,6 +4,8 @@
 
 We built SkyBench to compare OpenAI Skydive and its alternatives on work that takes more than a few clicks. An agent has to read a CV, carry information between tabs, calculate work experience and recognize when the document leaves a question unanswered.
 
+Try the 15-field application in the [Hugging Face Space](https://huggingface.co/spaces/0xtigerclaw/skybench) or [explore the dataset](https://huggingface.co/datasets/0xtigerclaw/skybench) of fictional CVs, answer keys and agent runs.
+
 On a Mac, **OpenAI Skydive got all three applications right with a median time of 24 seconds per form.** The fastest open-source agent to get all three right was Kalino with Claude Opus 5.6, at 68 seconds per form.
 
 In a separate Linux test, we gave ten agent and model combinations the same five CVs. **DeepSeek V4.1 Flash in Kalino got four of five applications right at $0.03 per correct form.** Claude Opus 5.6 in Kalino got all five right at $0.35 each. Their median times were just three seconds apart.

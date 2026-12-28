@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://0xtigerclaw.github.io/skybench/readme.html">
 <meta name="description" content="How SkyBench scores computer-use agents on fictional job applications. Compare results, inspect the runs and test your own agent.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="site.css?v=db0ade491745">
+<link rel="stylesheet" href="site.css?v=7f38178ffa29">
 <link rel="stylesheet" href="analytics.css?v=3a391888c2ce">
 <script defer src="analytics.js?v=9f4b51f6b9a3"></script>
 <link rel="stylesheet" href="report.css">
@@ -45,6 +45,7 @@
 <article>
 <p><strong>How well can a computer-use agent turn a CV into a completed job application?</strong></p>
 <p>We built SkyBench to compare OpenAI Skydive and its alternatives on work that takes more than a few clicks. An agent has to read a CV, carry information between tabs, calculate work experience and recognize when the document leaves a question unanswered.</p>
+<p>Try the 15-field application in the <a href="https://huggingface.co/spaces/0xtigerclaw/skybench">Hugging Face Space</a> or <a href="https://huggingface.co/datasets/0xtigerclaw/skybench">explore the dataset</a> of fictional CVs, answer keys and agent runs.</p>
 <p>On a Mac, <strong>OpenAI Skydive got all three applications right with a median time of 24 seconds per form.</strong> The fastest open-source agent to get all three right was Kalino with Claude Opus 5.6, at 68 seconds per form.</p>
 <p>In a separate Linux test, we gave ten agent and model combinations the same five CVs. <strong>DeepSeek V4.1 Flash in Kalino got four of five applications right at $0.03 per correct form.</strong> Claude Opus 5.6 in Kalino got all five right at $0.35 each. Their median times were just three seconds apart.</p>
 <p>SkyBench is an open-source companion to <a href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex</a>. We publish the tasks, scoring code and individual runs so anyone can test another agent.</p>
