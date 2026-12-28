@@ -88,6 +88,28 @@ class PublishedBoard(unittest.TestCase):
         self.assertEqual(article.count('results/community/openskydive-'), 3)
         self.assertNotIn('Moonwalk', article)
 
+    def test_fasty_versions_have_distinct_runs_and_hub_ids(self):
+        import skybench
+        from hub.records import batches
+        data = json.loads((DOCS / 'data.js').read_text().split(' = ', 1)[1].rstrip(';\n'))
+        setups = [g for g in data['communityMac'] if g['key'] == 'fasty']
+        self.assertEqual(len(setups), 2)
+        site = (DOCS / 'index.html').read_text().split('id="community-mac">')[1].split('</tbody>')[0]
+        log = (DOCS / 'runs.html').read_text()
+        hub = {base['agent_version']: (base['setup_id'], [path for path, _ in runs])
+               for base, runs in batches(DOCS.parent, data, skybench) if base['agent'] == 'Fasty'}
+        self.assertEqual(len({uid for uid, _ in hub.values()}), 2)
+        for version, seconds, price in [('1.0.3', 29, '$0.1152'), ('1.0.4', 14, '$0.0695')]:
+            group, = [g for g in setups if g['version'] == version]
+            self.assertEqual([r['file'] for r in group['attempts']], hub[version][1])
+            anchor = 'communitymac-fasty-gpt-6-1-terra-' + version.replace('.', '-')
+            row = site.split('runs.html#' + anchor + '"')[1].split('</tr>')[0]
+            for value in (version, 'GPT-6.1 Terra', '3/3', '45/45', f'{seconds} s', price):
+                self.assertIn(value, row)
+            article = log.split(f'<article id="{anchor}">')[1].split('</article>')[0]
+            self.assertIn('regular Safari profile', article)
+            self.assertEqual(article.count('results/community/fasty-'), 3)
+
     def test_research_links_and_evidence(self):
         for name in ('index.html', 'readme.html', 'runs.html'):
             page = (DOCS / name).read_text()

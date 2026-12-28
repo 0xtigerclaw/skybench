@@ -5,7 +5,8 @@ const badges = [
   ['#eeeaff','#7042ca','1111111111/1000000001/1010000001/1001000001/1010011101/1000000001/1111111111/0000110000/0011111100'],
   ['#fceaf3','#bf3571','0000100000/0000100000/0001110001/0011111010/1111111111/0011111000/0001110000/0000100000/0000100000'],
   ['#fff3d8','#b07507','1111111111/1100000011/1101110011/1100000011/1101111011/1100000011/1111111111/0011000000/0010000000'],
-  ['#e9f5db','#518118','0010000100/0001001000/0011111100/0111111110/1100110011/1111111111/1011111101/1010000101/0001101100']
+  ['#e9f5db','#518118','0010000100/0001001000/0011111100/0111111110/1100110011/1111111111/1011111101/1010000101/0001101100'],
+  ['#e4f5ff','#0577aa','0000011110/0000111100/0001111000/0011111111/0000111110/0001111000/0011100000/0110000000/0100000000']
 ];
 function tile(index) {
   const [bg,fg,pattern]=badges[index%badges.length];
@@ -18,7 +19,7 @@ const icon = id => '<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const safe = str => String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const money = (n, digits=2) => n == null ? 'Plan' : '$'+n.toFixed(digits);
 const github = 'https://github.com/0xtigerclaw/skybench/blob/main/';
-const marks = {kalino:0,opensky:6,turix:3,'opensky-saadkamal':1,skydive:2,freefall:4,moonwalk:5,openskydive:1};
+const marks = {kalino:0,opensky:6,turix:3,'opensky-saadkamal':1,skydive:2,freefall:4,moonwalk:5,openskydive:1,fasty:7};
 const rate = g => g.full/g.n;
 const price = g => g.total == null || !g.full ? null : g.total/g.full;
 const label = g => g.model === 'not stated' ? 'Undisclosed' : safe(g.model);
@@ -53,21 +54,24 @@ function details(g) {
 
 const platform = {mac:'macOS',communityMac:'macOS · Community',linux:'Linux',jump:'Linux',small:'Linux'};
 const tasks = {mac:'Job application',communityMac:'Job application',linux:'Job application',jump:'Parachute booking',small:'Local model test'};
-const runId = (key,g) => [key,g.key,g.model].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const runId = (key,g) => [key,g.key,g.model,...(g.versioned?[g.version]:[])].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-');
 
+const agentTitle = g => safe(g.agent)+(g.versioned?' '+safe(g.version):'');
 const openSkydive = '<a href="https://github.com/ThinkFlowLab/openSkydive">openSkydive</a>';
 const nullius = '<a href="https://github.com/ThinkFlowLab/nullius">Nullius</a>';
 const conditions = {
+  fasty: 'The <a href="https://github.com/PixelpathStudio/fasty">Fasty</a> author used a text prompt and a regular Safari profile on an M3 Pro. Version 1.0.4 repeated the same three CVs after changes to form controls and instructions. Time ends at draft save. Cost includes later checks. <a href="https://github.com/0xtigerclaw/skybench/pull/6">Test conditions</a>',
   moonwalk: 'Moonwalk’s author tested a private build on an M4 Pro with confirmations off. <a href="https://github.com/0xtigerclaw/skybench/pull/2">Test conditions</a>',
   openskydive: `${nullius} ran a patched build of ${openSkydive} on an M5 Max with confirmations on. Qwen4 35B ran in the cloud via OpenRouter. <a href="https://github.com/0xtigerclaw/skybench/pull/3">Test conditions</a>`
 };
 const communityNote = 'We regraded the community submissions without rerunning the agents. Hardware and settings differ. '
+  + '<a href="https://github.com/0xtigerclaw/skybench/pull/6">Fasty 1.0.4</a> repeated the CVs used for 1.0.3. '
   + '<a href="https://github.com/0xtigerclaw/skybench/pull/2">Moonwalk settings</a> · <a href="https://github.com/0xtigerclaw/skybench/pull/3">openSkydive settings</a>';
 
 function runLog(data){
   return Object.keys(tasks).map(key=>{
     const setups=data[key].map(g=>`<article id="${runId(key,g)}">
-      <h3>${safe(g.agent)} · ${label(g)}</h3>
+      <h3>${agentTitle(g)} · ${label(g)}</h3>
       <p>${tasks[key]} · ${platform[key]} · ${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.seconds} s median</p>
       ${key==='communityMac'?'<p class="conditions">'+conditions[g.key]+'</p>':''}${details(g)}</article>`).join('\n');
     return `<section><h2>${tasks[key]} · ${platform[key]}</h2>${setups}</section>`;
@@ -81,13 +85,13 @@ function row(key,g,index,selected) {
   const version=owner ? owner.slice(0,-1) : g.version;
   const mobileValue={price:cost,seconds:g.seconds+' s',fields:g.fields+'/'+g.of}[selected];
   const runs = `runs.html#${runId(key,g)}`;
-  const description = `View runs for ${safe(g.agent)} with ${label(g)} on ${platform[key]}`;
+  const description = `View runs for ${agentTitle(g)} with ${label(g)} on ${platform[key]}`;
   const identity = g.key==='openskydive'
     ? `<div class="agent linked">${tile(marks[g.key])}<div>${openSkydive}
         <small class="compact">${label(g)}</small>
         <small>via ${nullius} · <a href="${runs}" aria-label="${description}">Runs ${icon('arrow')}</a></small>
       </div></div>`
-    : `<a class="agent" href="${runs}" aria-label="${description}">${tile(marks[g.key])}<div>${safe(agent)} ${icon("arrow")}<small class="version">${safe(version)}</small><small class="compact">${label(g)}${owner?" · "+safe(version):""}</small></div></a>`;
+    : `<a class="agent" href="${runs}" aria-label="${description}">${tile(marks[g.key])}<div>${safe(agent)} ${icon("arrow")}<small class="version">${safe(version)}</small><small class="compact">${label(g)}${owner||g.versioned?" · "+safe(version):""}</small></div></a>`;
   return `<tr class="entry">
     <td class="num">${key==='communityMac'?'':index+1}</td>
     <th scope="row">${identity}</th>
@@ -156,7 +160,7 @@ function draw(){
   table.insertAdjacentHTML('beforeend',result.scores);
   $('summary').textContent=result.summary;
   $('limit').innerHTML=result.limit;
-  $('dates').textContent=['all','mac'].includes(view)?'Dec 22–27, 2026':'Dec 22–25, 2026';
+  $('dates').textContent=['all','mac'].includes(view)?'Dec 22–28, 2026':'Dec 22–25, 2026';
   for(const key of ['all','mac','linux']){
     $(key).setAttribute('aria-pressed',view===key);
   }

@@ -1081,6 +1081,49 @@ const boards = {
   ],
   "communityMac": [
     {
+      "agent": "Fasty",
+      "version": "1.0.4",
+      "model": "GPT-6.1 Terra",
+      "open": false,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "full": 3,
+      "n": 3,
+      "fields": 45,
+      "of": 45,
+      "seconds": 14,
+      "total": 0.2086,
+      "cost": 0.0361,
+      "key": "fasty",
+      "attempts": [
+        {
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 24.8,
+          "cost_usd": 0.1365,
+          "file": "results/community/fasty-job-application-2-20261229-031751.json"
+        },
+        {
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 13.82,
+          "cost_usd": 0.0361,
+          "file": "results/community/fasty-job-application-4-20261229-031853.json"
+        },
+        {
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 12.99,
+          "cost_usd": 0.036,
+          "file": "results/community/fasty-job-application-5-20261229-031939.json"
+        }
+      ],
+      "versioned": true
+    },
+    {
       "agent": "Moonwalk",
       "version": "0.1.0 build 799",
       "model": "GPT-6.2 Sol",
@@ -1121,6 +1164,49 @@ const boards = {
           "file": "results/community/moonwalk-job-application-5-20261227-140233.json"
         }
       ]
+    },
+    {
+      "agent": "Fasty",
+      "version": "1.0.3",
+      "model": "GPT-6.1 Terra",
+      "open": false,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "full": 3,
+      "n": 3,
+      "fields": 45,
+      "of": 45,
+      "seconds": 29,
+      "total": 0.34550000000000003,
+      "cost": 0.1078,
+      "key": "fasty",
+      "attempts": [
+        {
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 28.84,
+          "cost_usd": 0.1324,
+          "file": "results/community/fasty-job-application-2-20261229-005711.json"
+        },
+        {
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 25.65,
+          "cost_usd": 0.1078,
+          "file": "results/community/fasty-job-application-4-20261229-005939.json"
+        },
+        {
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 29.94,
+          "cost_usd": 0.1053,
+          "file": "results/community/fasty-job-application-5-20261229-010213.json"
+        }
+      ],
+      "versioned": true
     },
     {
       "agent": "openSkydive",

@@ -5,13 +5,13 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-AGENTS = {'kalino': 'Kalino', 'opensky': 'OpenSky (Abhishek764)', 'opensky-saadkamal': 'Opensky (saadkamal)', 'turix': 'TuriX', 'freefall': 'Freefall', 'skydive': 'OpenAI Skydive', 'deskdive': 'DeskDive', 'moonwalk': 'Moonwalk', 'openskydive': 'openSkydive'}
+AGENTS = {'kalino': 'Kalino', 'opensky': 'OpenSky (Abhishek764)', 'opensky-saadkamal': 'Opensky (saadkamal)', 'turix': 'TuriX', 'freefall': 'Freefall', 'skydive': 'OpenAI Skydive', 'deskdive': 'DeskDive', 'moonwalk': 'Moonwalk', 'openskydive': 'openSkydive', 'fasty': 'Fasty'}
 MODELS = {'claude-opus-5-6': 'Claude Opus 5.6', 'claude-sonnet-5-6': 'Claude Sonnet 5.6', 'claude-haiku-5-5': 'Claude Haiku 5.5',
           'DeepSeek-V4.1-Flash-1017': 'DeepSeek V4.1 Flash', 'GLM-5.4': 'GLM 5.4', 'GLM-5.3-Flash': 'GLM 5.3 Flash',
           'muse-spark-open': 'Muse Spark open', 'Inkling-2-Small': 'Inkling 2 Small', 'Kimi-K3.1-Pro': 'Kimi K3.1 Pro',
           'Qwen3.8-27B': 'Qwen3.8-27B', 'Nemotron-3.5-Super-VL': 'Nemotron 3.5 Super VL', 'gpt-6-luna': 'GPT-6 Luna',
           'gpt-6.3-astra': 'GPT-6.3 Astra', 'gpt-6.2-sol': 'GPT-6.2 Sol', 'Qwen3.5-9B': 'Qwen3.5 9B',
-          'qwen4-35b-a3b': 'Qwen4 35B', 'default': 'not stated'}
+          'qwen4-35b-a3b': 'Qwen4 35B', 'gpt-6.1-terra': 'GPT-6.1 Terra', 'default': 'not stated'}
 
 
 def model(name): return MODELS[name.split('/')[-1].split(':')[-1]]
@@ -19,7 +19,7 @@ def model(name): return MODELS[name.split('/')[-1].split(':')[-1]]
 
 def groups(rows):
     out = defaultdict(list)
-    for r in rows: out[r['agent'], model(r['model'])].append(r)
+    for r in rows: out[r['agent'], model(r['model']), r['agent_version']].append(r)
     def line(key, rs):
         cost = [float(r['cost_usd']) for r in rs if r['cost_usd']]
         return {'agent': AGENTS[key[0]], 'version': rs[0]['agent_version'], 'model': key[1],
@@ -133,7 +133,8 @@ fill(HERE / 'README.md', 'value', value())
 # Each leaderboard row points back to the individual, already public run records.
 def board(grouped, records):
     def details(g):
-        runs = sorted((r for r in records if AGENTS[r['agent']] == g['agent'] and model(r['model']) == g['model']),
+        runs = sorted((r for r in records if AGENTS[r['agent']] == g['agent'] and model(r['model']) == g['model']
+                       and r['agent_version'] == g['version']),
                       key=lambda r: (int(r['seed']), r['date']))
         return dict(g, key=runs[0]['agent'], attempts=[
             {k: r[k] for k in ('seed', 'outcome', 'seconds', 'cost_usd', 'file')} for r in runs])
@@ -146,6 +147,8 @@ def community_mac():
         ('moonwalk', '20261227', ('140027', '140123', '140233')),  # PR #2, Sol
         ('moonwalk', '20261227', ('140330', '140438', '140541')),  # PR #2, Sonnet
         ('openskydive', '20261227', ('114919', '114953', '115030')),  # PR #3, Qwen4
+        ('fasty', '20261229', ('005711', '005939', '010213')),  # PR #6, 1.0.3
+        ('fasty', '20261229', ('031751', '031853', '031939')),  # PR #6, 1.0.4
     ]
     records = []
     for agent, date, times in batches:
@@ -156,7 +159,12 @@ def community_mac():
                 raise ValueError(f'Unexpected community record: {path}')
             records.append(dict(run, file=path, fields_right=sum(run['checks'].values()),
                                 fields=len(run['checks']), cost_usd=(run['cost'] or {}).get('usd', '')))
-    return board(groups(records), records)
+    setups = board(groups(records), records)
+    counts = Counter((g['key'], g['model']) for g in setups)
+    for g in setups:
+        if counts[g['key'], g['model']] > 1:
+            g['versioned'] = True
+    return setups
 
 
 boards = dict(linux=board(linux, pick('linux', 'official')),

@@ -49,7 +49,7 @@ function drawTable(){
   function valRate(g){return g.correct/g.attempts}
   const count=groups.reduce((n,g)=>n+g.attempts,0);
   $('#table').innerHTML=`<p class="meta">${os} · ${groups.length} setups · ${count} runs · 15 fields per form · 10 min limit</p>
-  ${community?`<p class="notice">Community runs were regraded from submitted files. Hardware and settings differ. ${ext(repo+'/pull/2','Moonwalk ↗')} · ${ext(repo+'/pull/3','openSkydive via Nullius ↗')}</p>`:''}
+  ${community?`<p class="notice">Community runs were regraded from submitted files. Hardware and settings differ. ${ext(repo+'/pull/6','Fasty 1.0.4 ↗')} repeated the CVs used for 1.0.3. ${ext(repo+'/pull/2','Moonwalk ↗')} · ${ext(repo+'/pull/3','openSkydive via Nullius ↗')}</p>`:''}
   <div class="sheet"><table><thead><tr>${Object.entries(columns).map(([k,v])=>`<th class="c-${k}" aria-sort="${sort===k?(rev?'descending':'ascending'):'none'}"><button data-sort="${k}">${v} <span>${sort===k?(rev?'↓':'↑'):'↕'}</span></button></th>`).join('')}<th aria-label="Details"></th></tr></thead>
   <tbody>${groups.map(g=>{
     const [agent,owner]=g.agent.split(' ('), name=agent==='openSkydive'&&g.agent_version==='0.3.3+mac-parser.8f743f79'?'openSkydive via Nullius':agent;
