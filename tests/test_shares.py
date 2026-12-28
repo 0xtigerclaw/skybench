@@ -1,0 +1,49 @@
+"""Check every share destination against the published community submissions."""
+import html
+import json
+import re
+import statistics
+import struct
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+DOCS = Path(__file__).resolve().parents[1] / 'docs'
+BASE = 'https://0xtigerclaw.github.io/skybench/'
+
+
+class CommunityShares(unittest.TestCase):
+    def test_pages_badges_and_share_intents(self):
+        board = (DOCS/'index.html').read_text()
+        log = (DOCS/'runs.html').read_text()
+        data = json.loads((DOCS/'data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
+        for key, number in [('fasty',6), ('moonwalk',2), ('openskydive',3)]:
+            with self.subTest(agent=key):
+                file = key + '.html'
+                page = (DOCS/file).read_text()
+                self.assertIn(f'href="{file}"', board)
+                self.assertIn(f'href="{file}"', log)
+                self.assertIn(f'href="https://github.com/0xtigerclaw/skybench/pull/{number}"', page)
+                for meta in ('property="og:image"', 'name="twitter:image"'):
+                    self.assertIn(f'{meta} content="{BASE}{key}.png"',page)
+                self.assertEqual(struct.unpack('>II',(DOCS/f'{key}.png').read_bytes()[16:24]), (1200,630))
+                badge = ET.parse(DOCS/f'{key}-badge.svg').getroot()
+                self.assertIn('3/3 forms',badge.attrib['aria-label'])
+                self.assertIn(f']({BASE}{key}-badge.svg)]({BASE}{file}?utm_source=github',page)
+                intent = html.unescape(re.search('href="(https://twitter.com/intent/tweet[^"]+)"',page)[1])
+                params = parse_qs(urlsplit(intent).query)
+                self.assertTrue(params['url'][0].startswith(BASE+file+'?utm_source=x'))
+                self.assertLessEqual(len(params['text'][0])+24,280)
+                rows = re.findall(r'<tr><th scope="row">(.*?)</tr>', page, re.S)
+                groups = [g for g in data['communityMac'] if g['key']==key]
+                self.assertEqual(len(rows),len(groups))
+                for row in rows:
+                    anchor = re.search('runs.html#([^"]+)',row)[1]
+                    article = log.split(f'<article id="{anchor}">')[1].split('</article>')[0]
+                    g, = [g for g in groups if g['attempts'][0]['file'] in article]
+                    median = statistics.median(a['seconds'] for a in g['attempts'])
+                    self.assertIn(f"{median:.2f} s",row)
+                    self.assertIn(f"{g['full']}/{g['n']}",row)
+                    self.assertIn(f"{g['fields']}/{g['of']}",row)
+                    self.assertIn('Plan' if g['total'] is None else f"${g['total']/g['full']:.4f}",row)

@@ -108,6 +108,10 @@ article_version = hashlib.sha256((HERE / 'docs/article.css').read_bytes()).hexdi
 </article></div></main>{footer}''')
 
 if 'run_log' in globals():
+    import runpy
+    share = runpy.run_path(str(HERE / 'cloud/shares.py'))['publish']
+    share(boards, masthead, stylesheet, analytics, footer)
+
     (HERE / 'docs/runs.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>SkyBench · Individual runs</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">

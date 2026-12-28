@@ -64,16 +64,18 @@ const conditions = {
   moonwalk: 'Moonwalk’s author tested a private build on an M4 Pro with confirmations off. <a href="https://github.com/0xtigerclaw/skybench/pull/2">Test conditions</a>',
   openskydive: `${nullius} ran a patched build of ${openSkydive} on an M5 Max with confirmations on. Qwen4 35B ran in the cloud via OpenRouter. <a href="https://github.com/0xtigerclaw/skybench/pull/3">Test conditions</a>`
 };
+const sharePages = new Set(['fasty', 'moonwalk', 'openskydive']);
+const shareLink = key => sharePages.has(key) ? ' · <a href="'+key+'.html">Share results and badge ↗</a>' : '';
 const communityNote = 'We regraded the community submissions without rerunning the agents. Hardware and settings differ. '
   + '<a href="https://github.com/0xtigerclaw/skybench/pull/6">Fasty 1.0.4</a> repeated the CVs used for 1.0.3. '
-  + '<a href="https://github.com/0xtigerclaw/skybench/pull/2">Moonwalk settings</a> · <a href="https://github.com/0xtigerclaw/skybench/pull/3">openSkydive settings</a>';
+  + 'Share results and badges for <a href="fasty.html">Fasty</a>, <a href="moonwalk.html">Moonwalk</a> or <a href="openskydive.html">openSkydive via Nullius</a>.';
 
 function runLog(data){
   return Object.keys(tasks).map(key=>{
     const setups=data[key].map(g=>`<article id="${runId(key,g)}">
       <h3>${agentTitle(g)} · ${label(g)}</h3>
       <p>${tasks[key]} · ${platform[key]} · ${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.seconds} s median</p>
-      ${key==='communityMac'?'<p class="conditions">'+conditions[g.key]+'</p>':''}${details(g)}</article>`).join('\n');
+      ${key==='communityMac'?'<p class="conditions">'+conditions[g.key]+shareLink(g.key)+'</p>':''}${details(g)}</article>`).join('\n');
     return `<section><h2>${tasks[key]} · ${platform[key]}</h2>${setups}</section>`;
   }).join('\n');
 }

@@ -189,4 +189,4 @@ for asset in ('board.js', 'data.js', 'site.css', 'analytics.js', 'analytics.css'
     version = hashlib.sha256((docs / asset).read_bytes()).hexdigest()[:12]
     page = re.sub(re.escape(asset) + r'(?:\?v=\w+)?(?=")', f'{asset}?v={version}', page)
 index.write_text(page)
-runpy.run_path(str(HERE / 'cloud/readme_page.py'), init_globals={'run_log': rendered['runs']})
+runpy.run_path(str(HERE / 'cloud/readme_page.py'), init_globals={'run_log': rendered['runs'], 'boards': boards})
