@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import skybench as sb
+from hub.records import batches
 
 
 class CommunityResults(unittest.TestCase):
@@ -42,6 +43,20 @@ class CommunityResults(unittest.TestCase):
         table = sb.table()
         self.assertEqual(table.count('| 2/3 |'), 2)
         self.assertEqual(table.count('$0.1500'), 2)
+
+    def test_hub_finds_new_agents_without_a_website_entry(self):
+        for platform in ('Linux', 'macOS'):
+            for seed in (2, 4, 5):
+                self.record(seed, platform, fail=seed == 5)
+        root = self.folder.parent
+        (root / 'results').mkdir()
+        self.folder.rename(root / 'results' / 'community')
+        groups = list(batches(root, {'communityMac': []}, sb))
+        self.assertEqual({g['platform'] for g, _ in groups}, {'Linux', 'macOS'})
+        self.assertEqual(len({g['setup_id'] for g, _ in groups}), 2)
+        for g, items in groups:
+            self.assertEqual((g['agent'], g['cohort']), ('example', 'community'))
+            self.assertEqual([r['passed'] for _, r in items], [True, True, False])
 
     def test_incomplete_or_practice_sets_fail(self):
         self.record(2)
