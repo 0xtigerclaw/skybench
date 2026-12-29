@@ -65,6 +65,8 @@ The first two configurations have matching splits. **practice** contains seed 1 
 
 The other configurations use the **published** split. Filter on cohort. The leaderboard separates @linux@ official Linux runs, @mac@ official macOS runs, @community@ community runs and @reproduced@ independent reproductions. The report cohort preserves @report@ additional official attempts outside the leaderboard. Community and reproduced runs use seeds 2, 4 and 5 from the macos split, regardless of the operating system. Attempts can repeat a seed, so use run_id for joins. Community records were regraded from submitted files. Hardware and prompts may vary. [Fasty 1.0.4](https://github.com/0xtigerclaw/skybench/pull/6) repeated the same three CVs as 1.0.3 in the author’s regular Safari profile. [oma-use](https://github.com/0xtigerclaw/skybench/pull/7) used [Omarchy](https://omarchy.org/manual/ai/), an Arch Linux distribution with built-in AI agent tools, on both machines. The M2 Ultra ran Chromium and a dedicated RTX PRO 6000 ran Qwen4. These runs do not isolate the effect of the operating system on speed. Local billing excludes hardware and electricity. See [Moonwalk conditions](https://github.com/0xtigerclaw/skybench/pull/2) and [openSkydive via Nullius](https://github.com/0xtigerclaw/skybench/pull/3).
 
+[FastDesk 6850193e](https://github.com/0xtigerclaw/skybench/pull/5) used **direct DOM form filling**. The authors report that Kimi K3.2 Flash chose the answers and a browser bridge wrote them directly into Chromium controls. Each attempt recorded two clicks and no keystrokes. Compare its timing separately from agents that type their answers.
+
 ```python
 from datasets import load_dataset
 

@@ -110,6 +110,8 @@ def score_row(g, featured=None):
     name = g['agent'] + (' ' + g['version'] if g.get('versioned') else '')
     if g.get('controller'):
         name = 'Magic Cursor'
+    if g.get('input_method'):
+        name = 'FastDesk · DOM'
     model = 'Undisclosed' if g['model']=='not stated' else g['model']
     source = '' if g.get('official') else '<sup>*</sup>'
     style = 'score focus' if g == featured else 'score'
@@ -151,6 +153,18 @@ def automatic(g):
             f"({g['task'].lower()}) with {model[:55]}. Median time was {g['median']:.2f}s.")
     conditions = (f"Reported inference location: {g['where']}. Billing: {g['billing']}. "
                   "Median time includes every attempt. See the PR for the author’s setup.")
+    if g.get('input_method'):
+        method = g['input_method']
+        conditions = ("The authors report that Kimi chose all 15 answers from visible page text and field labels. "
+                      "The browser bridge set the values directly in Chromium and verified them before saving. "
+                      "Each run logged two clicks and no keystrokes. This skips typing time. "
+                      "The demo in the PR used DeepSeek on a practice CV. It does not verify the three Kimi runs. "
+                      "The subscription did not report a cost per run.")
+        return dict(name=name, pr=g['pr'], detail=f"{model} · {method}", chip=g['chip'],
+                    badge=f"{name} · {method}", conditions=conditions,
+                    post=f"{name} with {model} got {g['full']}/{g['n']} applications right on SkyBench "
+                         f"using direct DOM form filling in Chromium. Median time was {g['median']:.2f}s. "
+                         "The bridge wrote values directly into the fields, skipping typing time.")
     if g.get('controller'):
         setup = g['controller']
         conditions = (f"{setup} on Windows 11 in an Edge guest window. The author used unreleased builds "
@@ -192,6 +206,8 @@ def card(boards, spec, g, *, portrait=False):
                     'Hardware and power excluded.</small>')
     if g.get('controller'):
         text = 'Same three CVs. Hardware varies. Magic Cursor used a development build.'
+    if g.get('input_method'):
+        text = 'Same three CVs. Hardware varies. FastDesk wrote fields directly, skipping typing time.'
     title = html.escape(spec['name'])
     detail = html.escape(spec['detail']) + ' · ' + ('Omarchy Linux' if dedicated_gpu(g) else html.escape(platform))
     feature = ''
@@ -223,6 +239,8 @@ def publish(boards, masthead, stylesheet, analytics, footer):
         planted = g.get('challenge') == 'planted-line'
         hardware = html.escape(g['chip']) if 'share' in g else 'Apple '+spec['chip']
         project = ''
+        if g.get('input_method'):
+            hardware = f"Private build {g['version']} · Chromium · {g['chip']}, 16 GB"
         if g.get('controller'):
             hardware = f"{g['version']} · Edge · Windows 11"
             project = '<a href="https://magiccursor.in/">Magic Cursor ↗</a> · '

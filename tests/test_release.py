@@ -135,6 +135,14 @@ class CommunityRelease(unittest.TestCase):
         for g in self.data.get('community', []):
             slug=g['share']
             page=(ROOT/'docs'/f'{slug}.html').read_text()
+            if g['pr']==5 and g['key']=='fastdesk':
+                disclosure='Direct DOM form filling'
+                for target in (page, (ROOT/'docs/index.html').read_text(), (ROOT/'docs/runs.html').read_text(),
+                               shares.card(self.data,shares.automatic(g),g),release.message(5,'example',[g])):
+                    self.assertIn(disclosure,target)
+                self.assertIn('two clicks and no keystrokes',page)
+                self.assertIn('DeepSeek on a practice CV',page)
+                self.assertEqual(g['model'],'Kimi K3.2 Flash')
             if g['pr']==8 and g['key']=='magic-cursor-apprentice':
                 mode='Take over' if 'Haiku' in g['model'] else 'Auto'
                 self.assertIn(mode,g['controller'])

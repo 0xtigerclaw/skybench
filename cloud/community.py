@@ -58,6 +58,9 @@ def accepted(agents, models):
     results = []
     for file in sorted((ROOT / 'cloud/accepted').glob('*.json')):
         for row in batches(ROOT, int(file.stem), json.loads(file.read_text()), agents, models):
+            # Only the three submitted runs in PR 5 use this documented input method.
+            if row['pr'] == 5 and row['key'] == 'fastdesk':
+                row.update(agent='FastDesk', model='Kimi K3.2 Flash', input_method='Direct DOM form filling')
             # PR 8 documents controller and input mode separately from the raw run files.
             if row['pr'] == 8 and row['key'] == 'magic-cursor-apprentice':
                 mode = {

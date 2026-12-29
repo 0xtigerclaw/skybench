@@ -8,6 +8,8 @@ const local=['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname);
 const repo='https://github.com/0xtigerclaw/skybench';
 const money=(v,d=2)=>v==null?'—':'$'+v.toFixed(d);
 const dedicatedGPU=r=>r.agent==='oma-use'&&['0.6.2','0.6.3'].includes(r.agent_version)&&r.platform==='Linux'&&r.model_id==='qwen4-35b-a3b-nvfp4';
+const directDOM=r=>r.agent==='fastdesk'&&r.agent_version==='6850193e'&&r.cohort==='community'&&r.platform==='macOS';
+const fastDeskNote='FastDesk used direct DOM form filling. Kimi chose the answers and the browser bridge set the fields directly in Chromium. These timings exclude typing.';
 const hardwareNote='† <strong>oma-use</strong> used <a href="https://omarchy.org/manual/ai/">Omarchy Linux</a> on both machines. An M2 Ultra ran Chromium and a dedicated RTX PRO 6000 ran Qwen4. The test did not isolate the effect of the OS on speed. No API fee was reported. Hardware and electricity are excluded.';
 const billingLabel=r=>dedicatedGPU(r)?'Local GPU†':r.billing==='subscription'?'Plan':r.billing==='local'?'Local':'Unreported';
 const pct=g=>Math.round(g.correct/g.attempts*100);
@@ -53,10 +55,11 @@ function drawTable(){
   $('#table').innerHTML=`<p class="meta">${os} · ${groups.length} setups · ${count} runs · 15 fields per form · 10 min limit</p>
   ${community?`<p class="notice">Community runs were regraded from submitted files. Hardware and settings differ. ${ext(repo+'/pull/6','Fasty 1.0.4 ↗')} repeated the CVs used for 1.0.3. ${ext(repo+'/pull/2','Moonwalk ↗')} · ${ext(repo+'/pull/3','openSkydive via Nullius ↗')}</p>`:''}
   ${community&&db.runs.some(dedicatedGPU)?`<p class="notice">${hardwareNote} ${ext(repo+'/pull/7','Test conditions ↗')}</p>`:''}
+  ${community&&groups.some(directDOM)?`<p class="notice">${fastDeskNote} ${ext(repo+'/pull/5','Test conditions ↗')}</p>`:''}
   ${community&&groups.some(g=>g.agent==='magic-cursor-apprentice'&&g.agent_version.startsWith('2.3.2-dev.40d3dff'))?`<p class="notice">Magic Cursor Apprentice used Windows development builds. Haiku used Take over. Both Sonnet setups used Auto. The contributor disclosed earlier attempts outside these batches. ${ext(repo+'/pull/8','Test conditions ↗')}</p>`:''}
   <div class="sheet"><table><thead><tr>${Object.entries(columns).map(([k,v])=>`<th class="c-${k}" aria-sort="${sort===k?(rev?'descending':'ascending'):'none'}"><button data-sort="${k}">${v} <span>${sort===k?(rev?'↓':'↑'):'↕'}</span></button></th>`).join('')}<th aria-label="Details"></th></tr></thead>
   <tbody>${groups.map(g=>{
-    const [agent,owner]=g.agent.split(' ('), name=agent==='openSkydive'&&g.agent_version==='0.3.3+mac-parser.8f743f79'?'openSkydive via Nullius':agent==='magic-cursor-apprentice'?'Magic Cursor Apprentice':agent;
+    const [agent,owner]=g.agent.split(' ('), name=agent==='openSkydive'&&g.agent_version==='0.3.3+mac-parser.8f743f79'?'openSkydive via Nullius':agent==='magic-cursor-apprentice'?'Magic Cursor Apprentice':directDOM(g)?'FastDesk · DOM':agent;
     return `<tr data-row="${g.setup_id}"><th scope="row"><button class="agent" aria-label="Inspect ${html(g.agent)} with ${html(model(g))}">${tile(marks[g.setup_id.includes('-opensky-saadkamal-')?'opensky-saadkamal':g.setup_id.split('-')[1]]??0)}<span>${html(name)}${community?'<small>'+html(g.platform)+(g.cohort==='reproduced'?' · Reproduced':'')+'</small>':''}<small>${html(owner?owner.slice(0,-1):g.agent_version)}</small><small class="mini">${html(model(g))}</small></span></button></th>
     <td class="c-model">${html(model(g))}</td><td><div class="rate"><b>${pct(g)}%</b><div><i style="width:${pct(g)}%"></i></div><small>${g.correct}/${g.attempts}</small></div></td>
     <td class="c-fields">${g.fields_correct}/${15*g.attempts}</td><td class="c-time">${Math.round(g.median_seconds)} s</td>
@@ -85,6 +88,7 @@ function inspect(id){
   <h3>${db.cvs[r.seed].name} · ${r.fields_correct}/15 fields right</h3>
   <p class="meta">${outcomes[r.outcome]} · ${r.seconds.toFixed(1)} s · ${r.cost_usd==null?billingLabel(r):money(r.cost_usd,4)} · Score ${r.score}/100</p>
   ${dedicatedGPU(r)?`<p class="notice">${hardwareNote}</p>`:''}
+  ${directDOM(r)?`<p class="notice">${fastDeskNote}</p>`:''}
   ${id===db.example?`<p class="notice">The CV lists no referral. DeepSeek entered <b>${db.code}</b>. It also missed the skills, relocation and start date fields. ${ext(db.post,'Discuss on X ↗')}</p>`:''}
   <div class="checks">${checks.map(c=>`<div><div>${db.labels[c.field]}<small>Expected · ${html(key[c.field]||'Blank')}</small></div><em class="${c.correct?'':'error'}">${verdicts[c.result]}</em></div>`).join('')}</div>
   <div class="actions">${ext(r.source,'Original run JSON '+icon('arrow'),'btn')}<button class="btn" id="seeCV">Read CV</button></div>`);

@@ -38,6 +38,8 @@ function compare(a,b) {
 const precision = g => g.attempts[0].file.startsWith('results/community/') ? 4 : 2;
 
 const dedicatedGPU = g => g.pr===7 && g.key==='oma-use';
+const fastDeskNote = 'FastDesk used direct DOM form filling in Chromium. Its browser bridge wrote the values chosen by Kimi directly into the fields. Its timing is not directly comparable with agents that type each answer.';
+const method = g => g.input_method || g.controller;
 const hardwareNote = '† <strong>oma-use</strong> used <a href="https://omarchy.org/manual/ai/">Omarchy Linux</a> on both machines. An M2 Ultra ran Chromium and a dedicated RTX PRO 6000 ran Qwen4. The test did not isolate the effect of the OS on speed. No API fee was reported. Hardware and electricity are excluded.';
 
 function billing(g) {
@@ -83,7 +85,7 @@ function runLog(data){
   const submitted=(data.community||[]).map(g=>
     `<section><h2>${safe(g.task)} · ${safe(g.platform)} · Community</h2>
     <article id="${g.anchor}"><h3>${agentTitle(g)} · ${label(g)}</h3>
-    <p>${g.controller?safe(g.controller)+' · ':''}${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.median.toFixed(2)} s median</p>
+    <p>${method(g)?safe(method(g))+' · ':''}${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.median.toFixed(2)} s median</p>
     <p class="conditions">${dedicatedGPU(g)?hardwareNote:safe(g.chip)} · <a href="https://github.com/0xtigerclaw/skybench/pull/${g.pr}">PR #${g.pr}</a> · <a href="${g.share}.html">Share results and badge ↗</a></p>${details(g)}</article></section>`).join('\n');
   return submitted+Object.keys(tasks).map(key=>{
     const setups=data[key].map(g=>`<article id="${runId(key,g)}">
@@ -103,7 +105,7 @@ function row(key,g,index,selected) {
   const runs = `runs.html#${runId(key,g)}`;
   const description = `View runs for ${agentTitle(g)} with ${label(g)} on ${platform[key]}`;
   const identity = g.share
-    ? `<div class="agent linked">${tile(Number.isInteger(marks[g.key])?marks[g.key]:g.pr)}<div><a href="${runs}">${safe(agent)} ${icon('arrow')}</a>${g.controller?'<small>'+safe(g.controller)+'</small>':''}<small>${safe(g.version)} · <a href="${g.share}.html">Share ↗</a></small><small class="compact">${label(g)}</small></div></div>`
+    ? `<div class="agent linked">${tile(Number.isInteger(marks[g.key])?marks[g.key]:g.pr)}<div><a href="${runs}">${safe(agent)} ${icon('arrow')}</a>${method(g)?'<small>'+safe(method(g))+'</small>':''}<small>${safe(g.version)} · <a href="${g.share}.html">Share ↗</a></small><small class="compact">${label(g)}</small></div></div>`
     : g.key==='openskydive'
     ? `<div class="agent linked">${tile(marks[g.key])}<div>${openSkydive}
         <small class="compact">${label(g)}</small>
@@ -150,6 +152,7 @@ function results(data, selected='success'){
   const groups=sections.flatMap(section=>section.sorted);
   const summary=groups.length+' setups  ·  '+runs(groups)+' runs  ·  '+groups[0].of/groups[0].n+' fields per form  ·  10 min limit';
   const notes=[];
+  if (groups.some(g=>g.pr===5 && g.input_method)) notes.push(fastDeskNote+' <a href="pr-5-fastdesk-1.html">FastDesk setup ↗</a><br>');
   if (groups.some(dedicatedGPU)) notes.push(hardwareNote+'<br>');
   if (groups.some(g=>g.controller)) notes.push('Magic Cursor used development builds. Haiku took control immediately. Sonnet tried background control first. <a href="https://github.com/0xtigerclaw/skybench/pull/8">Modes and earlier attempts ↗</a><br>');
   if(view==='all') notes.push('We ranked macOS and Linux separately because the CVs and hardware differed.');
