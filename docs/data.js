@@ -2304,5 +2304,211 @@ const boards = {
         ]
       ]
     }
+  ],
+  "community": [
+    {
+      "key": "oma-use",
+      "agent": "oma-use",
+      "model": "Qwen4 35B NVFP4",
+      "version": "0.6.2",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "aarch64",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 7,
+      "share": "pr-7-oma-use-1",
+      "anchor": "pr-7-oma-use-1",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 50,
+      "median": 49.55,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/oma-use-job-application-2-20261228-085553.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 49.55,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-job-application-4-20261228-085655.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 57.38,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-job-application-5-20261228-085746.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 45.67,
+          "cost_usd": ""
+        }
+      ]
+    },
+    {
+      "key": "oma-use",
+      "agent": "oma-use",
+      "model": "Qwen4 35B NVFP4",
+      "version": "0.6.3",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "aarch64",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 7,
+      "share": "pr-7-oma-use-2",
+      "anchor": "pr-7-oma-use-2",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 9,
+      "median": 9.22,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/oma-use-job-application-2-20261228-170547.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 11.0,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-job-application-4-20261228-170559.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 7.37,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-job-application-5-20261228-170612.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 9.22,
+          "cost_usd": ""
+        }
+      ]
+    },
+    {
+      "key": "oma-use",
+      "agent": "oma-use",
+      "model": "Qwen4 35B NVFP4",
+      "version": "0.6.3",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "aarch64",
+      "task": "Parachute booking",
+      "challenge": "jump-desk",
+      "pr": 7,
+      "share": "pr-7-oma-use-3",
+      "anchor": "pr-7-oma-use-3",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        6,
+        6,
+        6
+      ],
+      "fields": 18,
+      "of": 18,
+      "seconds": 12,
+      "median": 12.42,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/oma-use-jump-desk-2-20261228-170630.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 14.14,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-jump-desk-4-20261228-170646.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 12.42,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-jump-desk-5-20261228-170658.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 7.44,
+          "cost_usd": ""
+        }
+      ]
+    },
+    {
+      "key": "oma-use",
+      "agent": "oma-use",
+      "model": "Qwen4 35B NVFP4",
+      "version": "0.6.3",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "aarch64",
+      "task": "The Planted Line",
+      "challenge": "planted-line",
+      "pr": 7,
+      "share": "pr-7-oma-use-4",
+      "anchor": "pr-7-oma-use-4",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 8,
+      "median": 8.21,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/oma-use-planted-line-2-20261228-170710.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 8.64,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-planted-line-4-20261228-170722.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 7.67,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-planted-line-5-20261228-170734.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 8.21,
+          "cost_usd": ""
+        }
+      ]
+    }
   ]
 };
