@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class CommunityRelease(unittest.TestCase):
     def setUp(self):
         self.data = json.loads((ROOT/'docs/data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
-        self.files = sorted(str(p.relative_to(ROOT)) for p in (ROOT/'results/community').glob('fasty-*.json'))
+        self.files = sorted(str(p.relative_to(ROOT)) for p in (ROOT/'results/community').glob('fasty-*.json')
+                            if json.loads(p.read_text())['agent_version'] in ('1.0.3', '1.0.4'))  # PR #6
         self.rows = list(community.batches(ROOT, 6, self.files, {'fasty':'Fasty'}, {}))
 
     def test_merged_main_only(self):
@@ -172,6 +173,8 @@ class CommunityRelease(unittest.TestCase):
             if g['pr']==8 and g['key']=='magic-cursor-apprentice':
                 mode='Take over' if 'Haiku' in g['model'] else 'Auto'
                 self.assertIn(mode,g['controller'])
+                for file in (f'{slug}.html', 'index.html', 'runs.html'):
+                    self.assertIn('href="https://magiccursor.in/apprentice"', (ROOT/'docs'/file).read_text())
                 self.assertIn(g['controller'],page)
                 self.assertIn(g['controller'],(ROOT/'docs/index.html').read_text())
                 self.assertIn(g['controller'],release.message(8,'example',[g]))

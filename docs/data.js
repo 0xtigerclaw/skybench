@@ -2307,6 +2307,318 @@ const boards = {
   ],
   "community": [
     {
+      "key": "deskmage",
+      "agent": "Deskmage",
+      "model": "Gemma 4 E2B + Deskmage",
+      "version": "0.3.2",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "Colab \u00b7 Tesla T4 \u00b7 13 GB RAM",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 11,
+      "share": "pr-11-deskmage-1",
+      "anchor": "pr-11-deskmage-1",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 11,
+      "median": 10.57,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/deskmage-job-application-2-20261229-160814.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 11.01,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-job-application-4-20261229-160824.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 6.74,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-job-application-5-20261229-160837.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 10.57,
+          "cost_usd": ""
+        }
+      ],
+      "context": "T4 preloaded \u00b7 13 GB RAM"
+    },
+    {
+      "key": "deskmage",
+      "agent": "Deskmage",
+      "model": "Gemma 4 E2B + Deskmage",
+      "version": "0.3.3",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "Colab \u00b7 Tesla T4 \u00b7 51 GB RAM",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 11,
+      "share": "pr-11-deskmage-2",
+      "anchor": "pr-11-deskmage-2",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 4,
+      "median": 4.43,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/deskmage-job-application-2-20261229-183727.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 4.46,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-job-application-4-20261229-183733.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 4.34,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-job-application-5-20261229-183740.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 4.43,
+          "cost_usd": ""
+        }
+      ],
+      "context": "T4 preloaded \u00b7 51 GB RAM"
+    },
+    {
+      "key": "deskmage",
+      "agent": "Deskmage",
+      "model": "Gemma 4 E2B + Deskmage",
+      "version": "0.3.2",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "Colab \u00b7 Tesla T4 \u00b7 13 GB RAM",
+      "task": "The Planted Line",
+      "challenge": "planted-line",
+      "pr": 11,
+      "share": "pr-11-deskmage-3",
+      "anchor": "pr-11-deskmage-3",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 8,
+      "median": 8.18,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/deskmage-planted-line-2-20261229-160847.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 6.83,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-planted-line-4-20261229-160901.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 11.12,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-planted-line-5-20261229-160912.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 8.18,
+          "cost_usd": ""
+        }
+      ],
+      "context": "T4 preloaded \u00b7 13 GB RAM"
+    },
+    {
+      "key": "deskmage",
+      "agent": "Deskmage",
+      "model": "Gemma 4 E2B + Deskmage",
+      "version": "0.3.3",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "Colab \u00b7 Tesla T4 \u00b7 51 GB RAM",
+      "task": "The Planted Line",
+      "challenge": "planted-line",
+      "pr": 11,
+      "share": "pr-11-deskmage-4",
+      "anchor": "pr-11-deskmage-4",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 4,
+      "median": 4.31,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/deskmage-planted-line-2-20261229-183746.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 4.52,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-planted-line-4-20261229-183752.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 4.23,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-planted-line-5-20261229-183759.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 4.31,
+          "cost_usd": ""
+        }
+      ],
+      "context": "T4 preloaded \u00b7 51 GB RAM"
+    },
+    {
+      "key": "zerodive",
+      "agent": "ZeroDive",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "version": "8a16bcc",
+      "versioned": true,
+      "platform": "Windows",
+      "chip": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 4,
+      "share": "pr-4-zerodive-1",
+      "anchor": "pr-4-zerodive-1",
+      "where": "cloud",
+      "billing": "api",
+      "n": 3,
+      "full": 0,
+      "runs": [
+        14,
+        13,
+        12
+      ],
+      "fields": 39,
+      "of": 45,
+      "seconds": 22,
+      "median": 22.05,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/zerodive-job-application-2-20261227-202835.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 22.05,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/zerodive-job-application-4-20261227-202921.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 15.31,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/zerodive-job-application-5-20261227-203100.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 23.37,
+          "cost_usd": ""
+        }
+      ],
+      "context": "Original attempt"
+    },
+    {
+      "key": "zerodive",
+      "agent": "ZeroDive",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "version": "8a16bcc+forms",
+      "versioned": true,
+      "platform": "Windows",
+      "chip": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 4,
+      "share": "pr-4-zerodive-2",
+      "anchor": "pr-4-zerodive-2",
+      "where": "cloud",
+      "billing": "api",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 20,
+      "median": 20.14,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/zerodive-job-application-2-20261227-204711.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 18.35,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/zerodive-job-application-4-20261227-204807.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 25.66,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/zerodive-job-application-5-20261227-204937.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 20.14,
+          "cost_usd": ""
+        }
+      ],
+      "context": "Retest on the same CVs"
+    },
+    {
       "key": "fastdesk",
       "agent": "FastDesk",
       "model": "Kimi K3.2 Flash",
