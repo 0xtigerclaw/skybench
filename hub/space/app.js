@@ -43,7 +43,7 @@ function drawTable(){
   const [os,kind]=cohorts[view], community=kind==='community';
   const groups=db.groups.filter(g=>community?['community','reproduced'].includes(g.cohort):g.platform===os&&g.cohort===kind);
   const columns={agent:'Agent',model:'Model',correct:'Correct forms',fields:'Fields right',time:'Median time',price:'Cost / success'};
-  function val(g){return ({agent:g.agent,model:model(g),correct:g.correct/g.attempts,fields:g.fields_correct/(g.attempts*15),time:g.median_seconds,price:g.cost_per_success_usd})[sort]}
+  function val(g){return ({agent:g.agent,model:model(g),correct:g.correct/g.attempts,fields:g.fields_correct/(g.attempts*15),time:g.median_seconds,price:g.cost_per_success_usd??g.estimated_cost_per_success_usd})[sort]}
   if(sort!=='default')groups.sort((a,b)=>{
     const x=val(a),y=val(b);
     if(x==null||y==null)return Number(x==null)-Number(y==null);
@@ -56,14 +56,14 @@ function drawTable(){
   ${community?`<p class="notice">Community runs were regraded from submitted files. Hardware and settings differ. ${ext(repo+'/pull/6','Fasty 1.0.4 ↗')} repeated the CVs used for 1.0.3. ${ext(repo+'/pull/2','Moonwalk ↗')} · ${ext(repo+'/pull/3','openSkydive via Nullius ↗')}</p>`:''}
   ${community&&db.runs.some(dedicatedGPU)?`<p class="notice">${hardwareNote} ${ext(repo+'/pull/7','Test conditions ↗')}</p>`:''}
   ${community&&groups.some(directDOM)?`<p class="notice">${fastDeskNote} ${ext(repo+'/pull/5','Test conditions ↗')}</p>`:''}
-  ${community&&groups.some(g=>g.agent==='magic-cursor-apprentice'&&g.agent_version.startsWith('2.3.2-dev.40d3dff'))?`<p class="notice">Magic Cursor Apprentice used Windows development builds. Haiku used Take over. Both Sonnet setups used Auto. The contributor disclosed earlier attempts outside these batches. ${ext(repo+'/pull/8','Test conditions ↗')}</p>`:''}
+  ${community&&groups.some(g=>g.agent==='magic-cursor-apprentice'&&g.agent_version.startsWith('2.3.2-dev.40d3dff'))?`<p class="notice">Magic Cursor Apprentice used Windows development builds. Haiku used Take over. Both Sonnet setups used Auto. Estimated API costs use the contributor’s token counts with cache discounts. The runs used a Claude subscription. The contributor disclosed earlier attempts outside these batches. ${ext(repo+'/pull/8','Test conditions ↗')}</p>`:''}
   <div class="sheet"><table><thead><tr>${Object.entries(columns).map(([k,v])=>`<th class="c-${k}" aria-sort="${sort===k?(rev?'descending':'ascending'):'none'}"><button data-sort="${k}">${v} <span>${sort===k?(rev?'↓':'↑'):'↕'}</span></button></th>`).join('')}<th aria-label="Details"></th></tr></thead>
   <tbody>${groups.map(g=>{
     const [agent,owner]=g.agent.split(' ('), name=agent==='openSkydive'&&g.agent_version==='0.3.3+mac-parser.8f743f79'?'openSkydive via Nullius':agent==='magic-cursor-apprentice'?'Magic Cursor Apprentice':directDOM(g)?'FastDesk · DOM':agent;
     return `<tr data-row="${g.setup_id}"><th scope="row"><button class="agent" aria-label="Inspect ${html(g.agent)} with ${html(model(g))}">${tile(marks[g.setup_id.includes('-opensky-saadkamal-')?'opensky-saadkamal':g.setup_id.split('-')[1]]??0)}<span>${html(name)}${community?'<small>'+html(g.platform)+(g.cohort==='reproduced'?' · Reproduced':'')+'</small>':''}<small>${html(owner?owner.slice(0,-1):g.agent_version)}</small><small class="mini">${html(model(g))}</small></span></button></th>
     <td class="c-model">${html(model(g))}</td><td><div class="rate"><b>${pct(g)}%</b><div><i style="width:${pct(g)}%"></i></div><small>${g.correct}/${g.attempts}</small></div></td>
     <td class="c-fields">${g.fields_correct}/${15*g.attempts}</td><td class="c-time">${Math.round(g.median_seconds)} s</td>
-    <td class="cost">${g.total_usd==null?billingLabel(db.runs.find(r=>r.setup_id===g.setup_id)):money(g.cost_per_success_usd,community?4:2)}</td><td>${icon('next')}</td></tr>`
+    <td class="cost">${g.estimated_cost_per_success_usd!=null?money(g.estimated_cost_per_success_usd)+'<br><small>Estimated</small>':g.total_usd==null?billingLabel(db.runs.find(r=>r.setup_id===g.setup_id)):money(g.cost_per_success_usd,community?4:2)}</td><td>${icon('next')}</td></tr>`
   }).join('')}</tbody></table></div>
   <p class="note">Select a setup to inspect its runs. A pass requires all 15 fields. Cost includes failed attempts. “Plan” means subscription pricing. A dash means no correct forms.</p>
   <p class="note">Each setup saw at most five CVs. Compare results within each platform. ${ext('https://0xtigerclaw.github.io/skybench/readme.html','Read the full report ↗')}</p>`;
@@ -86,7 +86,7 @@ function inspect(id){
   <h2 id="detailTitle" tabindex="-1">${html(r.agent)} · ${html(model(r))}</h2>
   <div class="actions seeds">${batch.map(a=>`<button class="btn" data-id="${a.run_id}" aria-pressed="${a===r}">CV ${a.seed} <span class="${a.passed?'good':'bad'}">${a.passed?'✓':'×'}</span></button>`).join('')}</div>
   <h3>${db.cvs[r.seed].name} · ${r.fields_correct}/15 fields right</h3>
-  <p class="meta">${outcomes[r.outcome]} · ${r.seconds.toFixed(1)} s · ${r.cost_usd==null?billingLabel(r):money(r.cost_usd,4)} · Score ${r.score}/100</p>
+  <p class="meta">${outcomes[r.outcome]} · ${r.seconds.toFixed(1)} s · ${r.estimated_cost_usd!=null?money(r.estimated_cost_usd)+' Estimated':r.cost_usd==null?billingLabel(r):money(r.cost_usd,4)} · Score ${r.score}/100</p>
   ${dedicatedGPU(r)?`<p class="notice">${hardwareNote}</p>`:''}
   ${directDOM(r)?`<p class="notice">${fastDeskNote}</p>`:''}
   ${id===db.example?`<p class="notice">The CV lists no referral. DeepSeek entered <b>${db.code}</b>. It also missed the skills, relocation and start date fields. ${ext(db.post,'Discuss on X ↗')}</p>`:''}

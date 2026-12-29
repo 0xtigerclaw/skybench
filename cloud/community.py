@@ -69,5 +69,9 @@ def accepted(agents, models):
                     ('2.3.2-dev.40d3dff', 'Claude Haiku 5.5'): 'Claude Code · Take over',
                 }[row['version'], row['model']]
                 row.update(agent='Magic Cursor Apprentice', controller=mode)
+                for attempt in row['attempts']:
+                    if attempt['cost_usd'] == '':
+                        attempt['estimated_cost_usd'] = skybench.estimated_cost(attempt['file'], None)
+                row['estimated_cost_per_success_usd'] = skybench.estimate_per_success(row['attempts'], row['full'])
             results.append(row)
     return results

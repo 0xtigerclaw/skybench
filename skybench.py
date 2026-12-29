@@ -30,6 +30,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CHALLENGES = ROOT / 'challenges'
 RESULTS = ROOT / 'results'
+ESTIMATES = RESULTS / 'estimates.json'
+ESTIMATED_USD = json.loads(ESTIMATES.read_text()) if ESTIMATES.is_file() else {}
 AGENTS = ROOT / 'agents'
 FORMAT = 1
 NAME = re.compile(r'[a-z0-9][a-z0-9.-]{0,63}')
@@ -529,8 +531,22 @@ def cell(text):
     return re.sub(r'([\\|`*_\[\]<>])', r'\\\1', ' '.join(str(text).split()))
 
 
+def estimated_cost(path, cost):
+    """Keep contributor estimates separate from the original run records."""
+    return ESTIMATED_USD.get(path) if cost is None else None
+
+
+def estimate_per_success(runs, won):
+    costs = [r.get('estimated_cost_usd') for r in runs]
+    if won and costs and None not in costs:
+        return math.fsum(costs) / won
+
+
 def cost_cell(runs, billing, won):
     """What one completed task really costs: failed runs are paid for too."""
+    estimate = estimate_per_success(runs, won)
+    if estimate is not None:
+        return f'${estimate:.2f} [Estimated](SCORING.md#estimated-costs)'
     if billing != 'api':
         return {'local': 'no API cost', 'subscription': 'subscription'}.get(billing, 'unknown')
     if any(r['cost'] is None for r in runs):
@@ -553,6 +569,7 @@ def table():
             if record in seen:
                 raise ValueError(f'{path.name} duplicates another run')
             seen.add(record)
+            r['estimated_cost_usd'] = estimated_cost(f'results/{status}/{path.name}', r['cost'])
             m = r['machine']
             platform_name = f'{m.get("os", "?")} {m.get("os_version", "")}'.strip()
             key = (r['challenge'], r['agent'], r['agent_version'], r['model'], r['runs_where'], r['billing'],

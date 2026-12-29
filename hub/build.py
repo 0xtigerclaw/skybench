@@ -98,6 +98,7 @@ def add_group(base, items, official=None):
         run = dict(**base, run_id=rid, seed=seed, model_id=r['model'], outcome=r['outcome'],
                    passed=r['passed'], fields_correct=sum(grade.values()), score=r['score'],
                    seconds=float(r['seconds']), cost_usd=cost, cost_source=basis,
+                   estimated_cost_usd=sb.estimated_cost(path, cost),
                    billing=r['billing'], inference=r['runs_where'], help_count=r['helped'],
                    recorded_at=r.get('date'), source=GITHUB+path,
                    source_sha256=hashlib.sha256(source(path)).hexdigest())
@@ -120,6 +121,7 @@ def add_group(base, items, official=None):
         assert [r['fields_correct'] for r in batch] == official['runs']
     groups.append(dict(**base, attempts=len(batch), correct=full, fields_correct=correct,
                        median_seconds=seconds, total_usd=total,
+                       estimated_cost_per_success_usd=sb.estimate_per_success(batch, full),
                        cost_per_success_usd=total/full if total is not None and full else None))
 
 

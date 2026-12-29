@@ -21,7 +21,7 @@ const money = (n, digits=2) => n == null ? 'Plan' : '$'+n.toFixed(digits);
 const github = 'https://github.com/0xtigerclaw/skybench/blob/main/';
 const marks = {kalino:0,opensky:6,turix:3,'opensky-saadkamal':1,skydive:2,freefall:4,moonwalk:5,openskydive:1,fasty:7};
 const rate = g => g.full/g.n;
-const price = g => g.total == null || !g.full ? null : g.total/g.full;
+const price = g => !g.full ? null : g.total == null ? g.estimated_cost_per_success_usd ?? null : g.total/g.full;
 const label = g => g.model === 'not stated' ? 'Undisclosed' : safe(g.model);
 const metric = {success:rate,fields:g=>g.fields/g.of,price,seconds:g=>g.seconds,agent:g=>g.agent,model:g=>g.model};
 const ascending = key => ['success','fields'].includes(key) ? -1 : 1;
@@ -49,14 +49,16 @@ function billing(g) {
 
 function details(g) {
   const links = g.attempts.map((r,i)=>{
-    const cost=r.cost_usd===''?billing(g):money(+r.cost_usd, precision(g));
+    const cost=r.estimated_cost_usd!=null?money(r.estimated_cost_usd)+' Estimated':r.cost_usd===''?billing(g):money(+r.cost_usd, precision(g));
     const status=g.runs[i]===g.of/g.n?'Correct':(outcomes[r.outcome] || 'Incomplete');
     return `<a href="${github+encodeURI(r.file)}" class="attempt">
       <strong>Seed ${+r.seed} ${icon('arrow')}</strong>
       <span>${status} · ${g.runs[i]}/${g.of/g.n} fields</span>
       <span>${Math.round(+r.seconds)} s · ${cost}</span></a>`;
   }).join('');
-  const total=g.total==null?(billing(g)==='Plan'?'Subscription plan':billing(g)):money(g.total, precision(g))+' total model cost';
+  const total=g.estimated_cost_per_success_usd!=null
+    ? 'Estimated API cost '+money(g.attempts.reduce((sum,r)=>sum+r.estimated_cost_usd,0))+' · Claude subscription'
+    : g.total==null?(billing(g)==='Plan'?'Subscription plan':billing(g)):money(g.total, precision(g))+' total model cost';
   return `<div class="detail">
     <div class="attempts">${links}</div>
     <div class="totals"><span class="revision">${safe(g.version)} · </span>${total}</div>
@@ -98,7 +100,9 @@ function runLog(data){
 
 function row(key,g,index,selected) {
   const percent=Math.round(rate(g)*100);
-  const cost=!g.full?'—':g.total==null?billing(g):money(price(g), precision(g));
+  const cost=!g.full?'—':g.estimated_cost_per_success_usd!=null
+    ? '<span>'+money(price(g))+'<small>Estimated</small></span>'
+    : g.total==null?billing(g):money(price(g), precision(g));
   const [agent,owner]=g.agent.split(' (');
   const version=owner ? owner.slice(0,-1) : g.version;
   const mobileValue={price:cost,seconds:g.seconds+' s',fields:g.fields+'/'+g.of}[selected];
@@ -154,7 +158,7 @@ function results(data, selected='success'){
   const notes=[];
   if (groups.some(g=>g.pr===5 && g.input_method)) notes.push(fastDeskNote+' <a href="pr-5-fastdesk-1.html">FastDesk setup ↗</a><br>');
   if (groups.some(dedicatedGPU)) notes.push(hardwareNote+'<br>');
-  if (groups.some(g=>g.controller)) notes.push('Magic Cursor used development builds. Haiku took control immediately. Sonnet tried background control first. <a href="https://github.com/0xtigerclaw/skybench/pull/8">Modes and earlier attempts ↗</a><br>');
+  if (groups.some(g=>g.controller)) notes.push('Magic Cursor used development builds. Haiku took control immediately. Sonnet tried background control first. Estimated API costs use the contributor’s token counts with cache discounts. The runs used a Claude subscription. <a href="https://github.com/0xtigerclaw/skybench/pull/8">Costs, modes and earlier attempts ↗</a><br>');
   if(view==='all') notes.push('We ranked macOS and Linux separately because the CVs and hardware differed.');
   if(keys.includes('mac')) notes.push('“Plan” means subscription pricing. Qwen3.8 had one attempt. Other official Mac setups shown had three. The <a href="readme.html#mac-the-job-application">full Mac results</a> include four more Freefall setups with no correct forms.');
   if(keys.includes('linux')) notes.push('Each official Linux setup saw the same five fictional CVs. <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>');

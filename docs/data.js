@@ -2595,24 +2595,28 @@ const boards = {
           "seed": 2,
           "outcome": "submitted",
           "seconds": 80.36,
-          "cost_usd": ""
+          "cost_usd": "",
+          "estimated_cost_usd": 0.23
         },
         {
           "file": "results/community/magic-cursor-apprentice-job-application-4-20261229-114909.json",
           "seed": 4,
           "outcome": "submitted",
           "seconds": 71.02,
-          "cost_usd": ""
+          "cost_usd": "",
+          "estimated_cost_usd": 0.25
         },
         {
           "file": "results/community/magic-cursor-apprentice-job-application-5-20261229-115032.json",
           "seed": 5,
           "outcome": "submitted",
           "seconds": 56.92,
-          "cost_usd": ""
+          "cost_usd": "",
+          "estimated_cost_usd": 0.21
         }
       ],
-      "controller": "Hermes \u00b7 Auto"
+      "controller": "Hermes \u00b7 Auto",
+      "estimated_cost_per_success_usd": 0.22999999999999998
     },
     {
       "key": "magic-cursor-apprentice",
@@ -2647,24 +2651,28 @@ const boards = {
           "seed": 2,
           "outcome": "submitted",
           "seconds": 56.25,
-          "cost_usd": ""
+          "cost_usd": "",
+          "estimated_cost_usd": 0.37
         },
         {
           "file": "results/community/magic-cursor-apprentice-job-application-4-20261229-122814.json",
           "seed": 4,
           "outcome": "submitted",
           "seconds": 56.36,
-          "cost_usd": ""
+          "cost_usd": "",
+          "estimated_cost_usd": 0.33
         },
         {
           "file": "results/community/magic-cursor-apprentice-job-application-5-20261229-122939.json",
           "seed": 5,
           "outcome": "submitted",
           "seconds": 52.8,
-          "cost_usd": ""
+          "cost_usd": "",
+          "estimated_cost_usd": 0.37
         }
       ],
-      "controller": "Claude Code \u00b7 Take over"
+      "controller": "Claude Code \u00b7 Take over",
+      "estimated_cost_per_success_usd": 0.3566666666666667
     },
     {
       "key": "magic-cursor-apprentice",
@@ -2699,24 +2707,28 @@ const boards = {
           "seed": 2,
           "outcome": "submitted",
           "seconds": 68.28,
-          "cost_usd": ""
+          "cost_usd": "",
+          "estimated_cost_usd": 0.56
         },
         {
           "file": "results/community/magic-cursor-apprentice-job-application-4-20261229-130009.json",
           "seed": 4,
           "outcome": "submitted",
           "seconds": 44.83,
-          "cost_usd": ""
+          "cost_usd": "",
+          "estimated_cost_usd": 0.56
         },
         {
           "file": "results/community/magic-cursor-apprentice-job-application-5-20261229-130149.json",
           "seed": 5,
           "outcome": "submitted",
           "seconds": 71.88,
-          "cost_usd": ""
+          "cost_usd": "",
+          "estimated_cost_usd": 0.58
         }
       ],
-      "controller": "Claude Code \u00b7 Auto"
+      "controller": "Claude Code \u00b7 Auto",
+      "estimated_cost_per_success_usd": 0.5666666666666668
     }
   ]
 };

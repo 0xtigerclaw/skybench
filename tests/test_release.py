@@ -131,6 +131,32 @@ class CommunityRelease(unittest.TestCase):
         for g in self.rows:
             self.assertIn(g['share']+'.html',comments[0]['body'])
 
+    def test_magic_cursor_estimates(self):
+        expected = {
+            'Hermes · Auto': ([0.23, 0.25, 0.21], '$0.23'),
+            'Claude Code · Take over': ([0.37, 0.33, 0.37], '$0.36'),
+            'Claude Code · Auto': ([0.56, 0.56, 0.58], '$0.57'),
+        }
+        groups = [g for g in self.data['community'] if g['pr'] == 8]
+        self.assertCountEqual([g['controller'] for g in groups], expected.keys())
+        for g in groups:
+            costs, price = expected[g['controller']]
+            attempts = g['attempts']
+            self.assertEqual([r['seed'] for r in attempts], [2, 4, 5])
+            self.assertEqual([r['estimated_cost_usd'] for r in attempts], costs)
+            self.assertTrue(all(r['cost_usd'] == '' for r in attempts))
+            self.assertIsNone(g['total'])
+            self.assertAlmostEqual(g['estimated_cost_per_success_usd'], sum(costs)/3)
+            self.assertIsNone(community.skybench.estimated_cost(attempts[0]['file'], 0))
+            self.assertIsNone(community.skybench.estimate_per_success(attempts + [{}], 3))
+            self.assertIsNone(community.skybench.estimate_per_success(attempts, 0))
+            slug = g['share']
+            self.assertIn(price+' Estimated', shares.card(self.data, shares.automatic(g), g))
+            self.assertIn(price+' Estimated', (ROOT/'docs'/f'{slug}.html').read_text())
+            self.assertIn('Estimated '+price, (ROOT/'docs'/f'{slug}-badge.svg').read_text())
+            self.assertIn(price+'<small>Estimated</small>', (ROOT/'docs/index.html').read_text())
+            self.assertIn(price+' [Estimated]', (ROOT/'RESULTS.md').read_text())
+
     def test_published_automatic_pages(self):
         for g in self.data.get('community', []):
             slug=g['share']

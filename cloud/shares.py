@@ -76,6 +76,8 @@ def oma_pair(boards):
 
 
 def cost_per_success(g, plan="Plan"):
+    if g.get('estimated_cost_per_success_usd') is not None:
+        return f"${g['estimated_cost_per_success_usd']:.2f} Estimated"
     if dedicated_gpu(g):
         return 'Local GPU†'
     if g['total'] is None:
@@ -115,9 +117,10 @@ def score_row(g, featured=None):
     model = 'Undisclosed' if g['model']=='not stated' else g['model']
     source = '' if g.get('official') else '<sup>*</sup>'
     style = 'score focus' if g == featured else 'score'
+    size = ' style="font-size:18px"' if g.get('estimated_cost_per_success_usd') is not None else ''
     return f"""<div class="{style}"><b>{html.escape(name)}{source}</b><span>{html.escape(model)}</span>
 <span>{html.escape(g.get('platform','macOS'))}</span><span>{g['full']}/{g['n']}</span><span>{g['fields']}/{g['of']}</span>
-<span>{g['median']:.2f} s</span><span>{cost_per_success(g, "Subscription")}</span></div>"""
+<span>{g['median']:.2f} s</span><span{size}>{cost_per_success(g, "Subscription")}</span></div>"""
 
 
 def leaderboard(boards, featured, *, both_versions=False):
@@ -167,14 +170,18 @@ def automatic(g):
                          "The bridge wrote values directly into the fields, skipping typing time.")
     if g.get('controller'):
         setup = g['controller']
+        estimate = g.get('estimated_cost_per_success_usd')
+        badge_price = f" · Estimated ${estimate:.2f}/form" if estimate is not None else ''
+        cost_note = f" Estimated API cost per correct form was ${estimate:.2f}." if estimate is not None else ''
         conditions = (f"{setup} on Windows 11 in an Edge guest window. The author used unreleased builds "
-                      "and a Claude subscription with no per-run price. Auto tried background control before "
+                      "and a Claude subscription. Estimated API costs use the author’s token counts with cache discounts. "
+                      "Auto tried background control before "
                       "using the mouse and keyboard. Take over used them immediately. Compare timings within "
                       "each mode. The author disclosed earlier rounds outside these three submitted runs.")
         return dict(name=name, pr=g['pr'], detail=f"{model} · {setup}", chip=g['chip'],
-                    badge=f"Magic Cursor · {setup}", conditions=conditions,
+                    badge=f"Magic Cursor · {setup}{badge_price}", conditions=conditions,
                     post=f"{name} with {model} ({setup}) got {g['full']}/{g['n']} job applications right "
-                         f"on SkyBench. Median time on Windows was {g['median']:.2f}s.")
+                         f"on SkyBench. Median time on Windows was {g['median']:.2f}s.{cost_note}")
     if dedicated_gpu(g):
         post += " Both machines ran Omarchy Linux. Chromium ran on an M2 Ultra and Qwen4 on a dedicated RTX PRO 6000."
         conditions = ("† Both machines ran Omarchy, an Arch Linux distribution with built-in AI agent tools. "
@@ -205,7 +212,7 @@ def card(boards, spec, g, *, portrait=False):
         hardware = ('<small><b>† oma-use on Omarchy Linux</b> · M2 Ultra (Chromium) + dedicated RTX PRO 6000 (Qwen4). '
                     'Hardware and power excluded.</small>')
     if g.get('controller'):
-        text = 'Same three CVs. Hardware varies. Magic Cursor used a development build.'
+        text = 'Magic Cursor ran on a Claude subscription. Estimated API cost includes cache discounts.'
     if g.get('input_method'):
         text = 'Same three CVs. Hardware varies. FastDesk wrote fields directly, skipping typing time.'
     title = html.escape(spec['name'])
@@ -263,7 +270,7 @@ def publish(boards, masthead, stylesheet, analytics, footer):
             project = f'<a href="https://github.com/{spec["project"]}">{name} ↗</a> · '
         if key == 'openskydive':
             project += '<a href="https://github.com/ThinkFlowLab/nullius">Nullius ↗</a> · '
-        badge_text = re.sub(r'[^a-zA-Z0-9 ._+·-]', '', spec['badge'])
+        badge_text = re.sub(r'[^a-zA-Z0-9 ._$+·/-]', '', spec['badge'])
         canonical = SITE + key + '.html'
         track = '?utm_source={}&utm_medium={}&utm_campaign=community_' + key
         tweet = 'https://twitter.com/intent/tweet?' + urlencode(dict(

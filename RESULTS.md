@@ -15,9 +15,9 @@ Speed depends on the computer, so only compare times from the same hardware.
 | job-application | fastdesk 6850193e | kimi-code-cn/k3.2-flash | cloud | macOS 27.3.1, Apple M4, 16 GB | 3/3 | 100 | 6/6 | 100% | 12s | subscription | 0/3 | community |
 | job-application | fasty 1.0.3 | gpt-6.1-terra | cloud | macOS 26.5.2, Apple M3 Pro, 18 GB | 3/3 | 100 | 6/6 | 100% | 29s | $0.1152 | 0/3 | community |
 | job-application | fasty 1.0.4 | gpt-6.1-terra | cloud | macOS 26.5.2, Apple M3 Pro, 18 GB | 3/3 | 100 | 6/6 | 100% | 14s | $0.0695 | 0/3 | community |
-| job-application | magic-cursor-apprentice 2.3.2-dev.40d3dff | claude-haiku-5-5 | cloud | Windows 11, AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, ? GB | 3/3 | 100 | 6/6 | 100% | 56s | unknown | 0/3 | community |
-| job-application | magic-cursor-apprentice 2.3.2-dev.40d3dff | claude-sonnet-5-6 | cloud | Windows 11, AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, ? GB | 3/3 | 100 | 6/6 | 100% | 71s | unknown | 0/3 | community |
-| job-application | magic-cursor-apprentice 2.3.2-dev.40d3dff-toolsearch | claude-sonnet-5-6 | cloud | Windows 11, AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, ? GB | 3/3 | 100 | 6/6 | 100% | 68s | unknown | 0/3 | community |
+| job-application | magic-cursor-apprentice 2.3.2-dev.40d3dff | claude-haiku-5-5 | cloud | Windows 11, AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, ? GB | 3/3 | 100 | 6/6 | 100% | 56s | $0.36 [Estimated](SCORING.md#estimated-costs) | 0/3 | community |
+| job-application | magic-cursor-apprentice 2.3.2-dev.40d3dff | claude-sonnet-5-6 | cloud | Windows 11, AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, ? GB | 3/3 | 100 | 6/6 | 100% | 71s | $0.23 [Estimated](SCORING.md#estimated-costs) | 0/3 | community |
+| job-application | magic-cursor-apprentice 2.3.2-dev.40d3dff-toolsearch | claude-sonnet-5-6 | cloud | Windows 11, AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, ? GB | 3/3 | 100 | 6/6 | 100% | 68s | $0.57 [Estimated](SCORING.md#estimated-costs) | 0/3 | community |
 | job-application | moonwalk 0.1.0 build 799 | claude-sonnet-5-6 | cloud | macOS 27.0.1, Apple M4 Pro, 24 GB | 2/3 | 67 | 4/6 | 0% | 23s | subscription | 0/3 | community |
 | job-application | moonwalk 0.1.0 build 799 | gpt-6.2-sol | cloud | macOS 27.0.1, Apple M4 Pro, 24 GB | 3/3 | 100 | 6/6 | 100% | 24s | subscription | 0/3 | community |
 | job-application | oma-use 0.6.2 | qwen4-35b-a3b-nvfp4 | offline | Linux 7.3.0-7-1-ARCH, aarch64, 190 GB | 3/3 | 100 | 6/6 | 100% | 50s | no API cost | 0/3 | community |

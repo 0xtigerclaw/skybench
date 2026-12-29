@@ -25,4 +25,8 @@ Each challenge names a few fields that we expect agents to get wrong. They count
 - Three runs is a very small sample. With three, "3 in a row" is either 100% or 0%, so one unlucky run changes everything. With five, 4 of 5 gives 40%.
 - SkyBench sends the same step limit to every agent that accepts one, but agents count steps differently. The time limit is the same for all.
 - We do not score efficiency yet. [OSWorld-Human](https://arxiv.org/abs/2506.16042) compares an agent's steps with a person's, and that needs a step count we can trust from every agent.
-- Token cost ignores discounts for repeated text. "No API cost" leaves out the computer and electricity.
+- Standard token costs ignore discounts for repeated text. "No API cost" leaves out the computer and electricity.
+
+### Estimated costs
+
+Magic Cursor ran on a Claude subscription. **Estimated** shows what the recorded model calls would have cost at API rates, including cache discounts. We use the contributor’s “With cache discounts” column in [PR #8](https://github.com/0xtigerclaw/skybench/pull/8). We sum [the nine estimates](results/estimates.json) within each setup, divide by correct forms and round to cents. The original charges remain unreported.
