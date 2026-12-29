@@ -8,6 +8,7 @@ The workflow checks out main, uses the repository token, pushes only generated f
 
 ## Verification and recovery
 
-- **Run workflow** on main replays PR 6 on the runner. It checks the existing Fasty URLs, renders both versions and prints a preview. Temporary URLs are never published. No comments are sent.
+- **Run workflow** on main with a blank input replays PR 6 on the runner. It checks the existing Fasty URLs, renders both versions and prints a preview. Temporary URLs are never published. No comments are sent.
+- If only the comment is missing, enter the merged PR number in **Run workflow** on main. This skips publication and runs only the announcement job. It verifies the reviewed file list, published results and live files again. Only this job has PR write access.
 - If publishing fails, inspect the failed step and the PR timeline. After fixing the problem, use **Re-run failed jobs** on the original push. It uses the original PR and the latest main. The job reuses any committed assets and skips an existing announcement.
 - For a local rebuild, run `python3 cloud/publish.py`. To intentionally redraw a specific automated graphic, install Playwright Core 1.58.2 in a temporary npm prefix and run `NODE_PATH=<prefix>/node_modules python3 cloud/publish.py --render <PR-number>` with Chrome available. Review the changed graphic before publishing.

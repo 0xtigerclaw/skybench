@@ -92,6 +92,23 @@ class CommunityRelease(unittest.TestCase):
                 release.notify(6, self.rows, attempts=1)
             announce.assert_not_called()
 
+    def test_announcement_requires_published_pr_and_exact_file_list(self):
+        with patch.object(release, 'notify') as notify, patch.object(release, 'added') as added:
+            for n in (0, 2, 3, 6):
+                with self.assertRaises(ValueError):
+                    release.verify_submission(n)
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp)/'77.json'
+                path.write_text(json.dumps(self.files))
+                with patch.object(release, 'manifest', return_value=path), patch.object(release, 'published', return_value=self.rows):
+                    added.return_value = self.files[:-1]
+                    with self.assertRaises(ValueError):
+                        release.verify_submission(77)
+                    notify.assert_not_called()
+                    added.return_value = self.files
+                    release.verify_submission(77)
+                    notify.assert_called_once_with(77, self.rows)
+
     def test_retries_post_just_once(self):
         comments=[]
         def api(path, payload=None, paginate=False):

@@ -175,10 +175,21 @@ def notify(number, rows, attempts=45):
     announce(number, rows)
 
 
+def verify_submission(number):
+    path = manifest(number)
+    if number <= 0 or number in HISTORICAL or not path.is_file():
+        raise ValueError('Only published automatic submissions can be announced')
+    if added(number) != json.loads(path.read_text()):
+        raise ValueError('Published files differ from the merged PR')
+    notify(number, published(number))
+
+
 if __name__ == '__main__':
     dry = os.environ['GITHUB_EVENT_NAME']=='workflow_dispatch'
     step = sys.argv[1]
-    if step=='prepare':
+    if step=='notify':
+        verify_submission(int(os.environ['PR']))
+    elif step=='prepare':
         prepare(6 if dry else identify(os.environ['GITHUB_SHA']), dry)
     else:
         number = int(os.environ['PR'])
@@ -188,4 +199,3 @@ if __name__ == '__main__':
             print(message(number, 'example', rows))
         elif step=='release':
             commit(number, rows)
-            notify(number, rows)

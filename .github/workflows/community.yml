@@ -3,7 +3,12 @@ on:
   push:
     branches: [main]
     paths: ['results/community/*.json']
-  workflow_dispatch: {} # Read-only replay of merged PR 6
+  workflow_dispatch:
+    inputs:
+      retry_pr:
+        description: 'Leave empty for a read-only replay. Enter a merged PR number to retry its missing announcement.'
+        required: false
+        type: string
 
 permissions: {}
 concurrency:
@@ -12,14 +17,15 @@ concurrency:
 
 jobs:
   release:
-    if: github.repository == '0xtigerclaw/skybench' && github.ref == 'refs/heads/main'
+    if: github.repository == '0xtigerclaw/skybench' && github.ref == 'refs/heads/main' && !inputs.retry_pr
+    outputs:
+      pr: ${{ steps.submission.outputs.pr }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     permissions:
       contents: write
       pages: write
       pull-requests: read
-      issues: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -52,9 +58,32 @@ jobs:
           python cloud/publish.py
           python -m unittest discover tests
           git diff --exit-code -- README.md LINUX-RESULTS.md RESULTS.md
-      - name: Publish, verify live bytes and comment once (manual runs only preview)
+      - name: Publish the release or preview a dry run
         if: steps.submission.outputs.pr
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ steps.submission.outputs.pr }}
         run: python -m cloud.release release
+
+  announce:
+    needs: release
+    if: >-
+      ${{ !cancelled() && github.repository == '0xtigerclaw/skybench' && github.ref == 'refs/heads/main' &&
+          ((github.event_name == 'push' && needs.release.result == 'success' && needs.release.outputs.pr != '') ||
+           (github.event_name == 'workflow_dispatch' && inputs.retry_pr != '' && needs.release.result == 'skipped')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify the merged files and live pages, then announce once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.release.outputs.pr || inputs.retry_pr }}
+        run: python3 -m cloud.release notify
