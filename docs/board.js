@@ -25,6 +25,7 @@ const price = g => g.total == null || !g.full ? null : g.total/g.full;
 const label = g => g.model === 'not stated' ? 'Undisclosed' : safe(g.model);
 const metric = {success:rate,fields:g=>g.fields/g.of,price,seconds:g=>g.seconds,agent:g=>g.agent,model:g=>g.model};
 const ascending = key => ['success','fields'].includes(key) ? -1 : 1;
+const systemFilters = ['all','mac','linux','windows'];
 let view = 'all', sort = 'success', direction = -1;
 const outcomes = {submitted:'Saved',timeout:'Timed out',agent_ended:'Agent stopped',stopped:'Stopped'};
 
@@ -127,7 +128,7 @@ const reportOnly = new Set([
 
 // Shared by the static publication and the interactive leaderboard.
 function results(data, selected='success'){
-  const keys=view==='planted'?[]:view==='all'?['mac','communityMac','linux']:view==='mac'?['mac','communityMac']:[view];
+  const keys=['planted','windows'].includes(view)?[]:view==='all'?['mac','communityMac','linux']:view==='mac'?['mac','communityMac']:[view];
   const runs=groups=>groups.reduce((n,g)=>n+g.n,0);
   const sections=keys.map(key=>({
     key, sorted:data[key].filter(g=>!reportOnly.has(runId(key,g))).sort(compare)
@@ -135,8 +136,8 @@ function results(data, selected='success'){
   const task=view==='jump'?'jump-desk':view==='planted'?'planted-line':'job-application';
   for (const g of data.community||[]) {
     if (view==='small' || g.challenge!==task) continue;
-    const os=g.platform==='macOS'?'mac':g.platform==='Linux'?'linux':'other';
-    if (['mac','linux'].includes(view) && view!==os) continue;
+    const os=g.platform==='macOS'?'mac':g.platform==='Linux'?'linux':g.platform==='Windows'?'windows':'other';
+    if (view!=='all' && systemFilters.includes(view) && view!==os) continue;
     const key=os==='mac' && task==='job-application'?'communityMac':'community';
     let section=sections.find(s=>s.key===key && (key==='communityMac'||s.system===g.platform));
     if (!section) {
@@ -201,8 +202,8 @@ function draw(){
   $('summary').textContent=result.summary;
   $('limit').innerHTML=result.limit;
   $('dates').textContent=boards.community?'Study · Dec 2026':['all','mac'].includes(view)?'Dec 22–28, 2026':'Dec 22–25, 2026';
-  for(const key of ['all','mac','linux']){
-    $(key).setAttribute('aria-pressed',view===key);
+  for(const key of systemFilters){
+    $(key)?.setAttribute('aria-pressed',view===key);
   }
   $('mac').parentElement.hidden=['jump','planted','small'].includes(view);
   for(const button of document.querySelectorAll('[data-sort]')){
@@ -243,7 +244,7 @@ function upgradeLegacyPage(){
 
 function activate(){
   upgradeLegacyPage();
-  for(const key of ['all','mac','linux']) $(key).onclick=()=>change(key);
+  for(const key of systemFilters) $(key)?.addEventListener('click',()=>change(key));
   $('task').onchange=e=>change(e.target.value==='cv'?'all':e.target.value);
   document.querySelectorAll('[data-sort]').forEach(button=>button.onclick=()=>{
     const key=button.dataset.sort;
@@ -256,6 +257,7 @@ function activate(){
     sort=e.target.value; direction=ascending(sort); draw();
   };
   const community=boards.community||[];
+  if ($('windows')) $('windows').hidden=!community.some(g=>g.challenge==='job-application' && g.platform==='Windows');
   if(community.some(g=>g.challenge==='planted-line')){
     $('task').add(new Option('The Planted Line','planted'));
   }

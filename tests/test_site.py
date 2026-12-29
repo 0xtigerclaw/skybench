@@ -30,7 +30,7 @@ class PublishedBoard(unittest.TestCase):
                 additions.setdefault(g['platform'], []).append(g)
         sections_expected[1][2].extend(additions.pop('macOS', []))
         for os, setups in additions.items():
-            sections_expected.append(('linux' if os=='Linux' else 'other', 'community', setups))
+            sections_expected.append(({'Linux':'linux','Windows':'windows'}.get(os,'other'), 'community', setups))
         groups = [g for _, _, setups in sections_expected
                   for g in sorted(setups, key=lambda g: -g['full']/g['n'])]
         self.assertIn(f"{len(groups)} setups  ·  {sum(g['n'] for g in groups)} runs", page)
@@ -53,7 +53,10 @@ class PublishedBoard(unittest.TestCase):
             heading = section.split('</th>', 1)[0]
             self.assertIn('scope="rowgroup"', heading)
             if key != 'other':
-                self.assertIn('macOS' if key == 'mac' else 'Linux', heading)
+                self.assertIn({'mac':'macOS','linux':'Linux','windows':'Windows'}[key], heading)
+                self.assertIn(f'href="#{key}-icon"', heading)
+                self.assertIn(f'id="{key}-icon"', page)
+                self.assertRegex(page, f'<button id="{key}"[^>]*><svg[^>]*><use href="#{key}-icon"')
             self.assertIn(f'{len(setups)} setups · {runs} runs', heading)
             self.assertEqual(section.count('class="entry"'), len(setups))
         self.assertNotIn('class="attempt"', scores)
