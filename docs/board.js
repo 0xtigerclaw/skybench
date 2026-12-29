@@ -37,7 +37,7 @@ function compare(a,b) {
 const precision = g => g.attempts[0].file.startsWith('results/community/') ? 4 : 2;
 
 const dedicatedGPU = g => g.pr===7 && g.key==='oma-use';
-const hardwareNote = '† <strong>oma-use</strong> ran Chromium on an M2 Ultra and Qwen4 on a dedicated RTX PRO 6000 workstation. No API fee was reported. Hardware and electricity are excluded.';
+const hardwareNote = '† <strong>oma-use</strong> used <a href="https://omarchy.org/manual/ai/">Omarchy Linux</a> on both machines. An M2 Ultra ran Chromium and a dedicated RTX PRO 6000 ran Qwen4. The test did not isolate the effect of the OS on speed. No API fee was reported. Hardware and electricity are excluded.';
 
 function billing(g) {
   if (dedicatedGPU(g)) return 'Local GPU†';

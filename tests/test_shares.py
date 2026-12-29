@@ -30,7 +30,9 @@ class CommunityShares(unittest.TestCase):
                 self.assertEqual(sum(agent in row for _,row in rows),1)
             self.assertIn('Linux', rows[0][1])
             self.assertIn('Local GPU†', rows[0][1])
-            self.assertIn('dedicated RTX PRO 6000', tools['card'](data,spec,featured))
+            card = tools['card'](data,spec,featured)
+            self.assertIn('dedicated RTX PRO 6000', card)
+            self.assertIn('oma-use on Omarchy Linux', card)
             self.assertIn('macOS', rows[3][1])
             highlighted, = [row for focus, row in rows if focus]
             self.assertIn(featured['agent'], highlighted)
@@ -38,6 +40,19 @@ class CommunityShares(unittest.TestCase):
             self.assertIn(f"{featured['median']:.2f} s", highlighted)
             self.assertEqual([re.search(r'([0-9.]+) s</span>', row)[1] for _, row in rows],
                              ['9.22', '13.82', '23.89', '24.14', '35.70', '67.85', '71.31'])
+
+    def test_oma_disclosure_stays_with_the_submitted_setup(self):
+        data = json.loads((DOCS/'data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
+        rows = [g for g in data['community'] if g['pr']==7]
+        self.assertEqual(len(rows), 4)
+        for g in rows:
+            self.assertEqual(g['platform'], 'Linux')
+            page = (DOCS/(g['share']+'.html')).read_text()
+            self.assertIn('Both machines ran Omarchy', page)
+            self.assertIn('dedicated RTX PRO 6000', page)
+            self.assertIn('do not isolate the effect of Omarchy', page)
+            intent = html.unescape(re.search('href="(https://twitter.com/intent/tweet[^"]+)"',page)[1])
+            self.assertLessEqual(len(parse_qs(urlsplit(intent).query)['text'][0])+24,280)
 
     def test_pages_badges_and_share_intents(self):
         board = (DOCS/'index.html').read_text()

@@ -139,9 +139,11 @@ def automatic(g):
     conditions = (f"Reported inference location: {g['where']}. Billing: {g['billing']}. "
                   "Median time includes every attempt. See the PR for the author’s setup.")
     if dedicated_gpu(g):
-        post += " Chromium ran on an M2 Ultra. A dedicated RTX PRO 6000 ran the model."
-        conditions = ("† The author ran Chromium on an M2 Ultra and served Qwen4 35B A3B NVFP4 on a dedicated "
-                      "RTX PRO 6000 over the local network. The agent used screenshots and visible DOM geometry. "
+        post += " Both machines ran Omarchy Linux. Chromium ran on an M2 Ultra and Qwen4 on a dedicated RTX PRO 6000."
+        conditions = ("† Both machines ran Omarchy, an Arch Linux distribution with built-in AI agent tools. "
+                      "The author ran oma-use and Chromium in an isolated Wayland session on an M2 Ultra. "
+                      "A dedicated RTX PRO 6000 workstation served Qwen4 35B A3B NVFP4 over the local network. "
+                      "The agent used screenshots and visible DOM geometry. These runs do not isolate the effect of Omarchy on speed. "
                       "No API fee was reported. Hardware and electricity are excluded.")
         if g['challenge'] == 'job-application':
             conditions += (" Both versions used the same three CVs. The author reports background GPU load "
@@ -158,11 +160,11 @@ def card(boards, spec, g):
     scores = leaderboard(boards, g)
     hardware = ''
     if 'Local GPU†' in scores:
-        hardware = ('<small><b>† oma-use</b> ran Chromium on an M2 Ultra and Qwen4 on a dedicated RTX PRO 6000. '
-                    'Hardware and power costs excluded.</small>')
+        hardware = ('<small><b>† oma-use on Omarchy Linux</b> · M2 Ultra (Chromium) + dedicated RTX PRO 6000 (Qwen4). '
+                    'Hardware and power excluded.</small>')
     return (DOCS.parent/'cloud/share-card.html').read_text().format(
         name=html.escape(spec['name']), detail=html.escape(spec['detail']),
-        docs=DOCS.as_uri(), task=task, platform=html.escape(platform), note=text,
+        docs=DOCS.as_uri(), task=task, platform='Omarchy Linux' if dedicated_gpu(g) else html.escape(platform), note=text,
         scores=scores, hardware_note=hardware)
 
 
@@ -178,7 +180,9 @@ def publish(boards, masthead, stylesheet, analytics, footer):
         hardware = html.escape(g['chip']) if 'share' in g else 'Apple '+spec['chip']
         project = ''
         if dedicated_gpu(g):
-            project = '<a href="https://github.com/itskaitou/oma-use">oma-use ↗</a> · '
+            hardware = 'Omarchy Linux · M2 Ultra + RTX PRO 6000'
+            project = ('<a href="https://github.com/itskaitou/oma-use">oma-use ↗</a> · '
+                       '<a href="https://omarchy.org/manual/ai/">Omarchy ↗</a> · ')
         if 'project' in spec:
             project = f'<a href="https://github.com/{spec["project"]}">{name} ↗</a> · '
         if key == 'openskydive':

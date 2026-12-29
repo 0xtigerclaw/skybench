@@ -8,7 +8,7 @@ const local=['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname);
 const repo='https://github.com/0xtigerclaw/skybench';
 const money=(v,d=2)=>v==null?'—':'$'+v.toFixed(d);
 const dedicatedGPU=r=>r.agent==='oma-use'&&['0.6.2','0.6.3'].includes(r.agent_version)&&r.platform==='Linux'&&r.model_id==='qwen4-35b-a3b-nvfp4';
-const hardwareNote='† <strong>oma-use</strong> ran Chromium on an M2 Ultra and Qwen4 on a dedicated RTX PRO 6000 workstation. No API fee was reported. Hardware and electricity are excluded.';
+const hardwareNote='† <strong>oma-use</strong> used <a href="https://omarchy.org/manual/ai/">Omarchy Linux</a> on both machines. An M2 Ultra ran Chromium and a dedicated RTX PRO 6000 ran Qwen4. The test did not isolate the effect of the OS on speed. No API fee was reported. Hardware and electricity are excluded.';
 const billingLabel=r=>dedicatedGPU(r)?'Local GPU†':r.billing==='subscription'?'Plan':r.billing==='local'?'Local':'Unreported';
 const pct=g=>Math.round(g.correct/g.attempts*100);
 const model=g=>g.model==='not stated'?'Undisclosed':g.model;
