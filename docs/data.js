@@ -2509,6 +2509,162 @@ const boards = {
           "cost_usd": ""
         }
       ]
+    },
+    {
+      "key": "magic-cursor-apprentice",
+      "agent": "Magic Cursor Apprentice",
+      "model": "Claude Sonnet 5.6",
+      "version": "2.3.2-dev.40d3dff",
+      "versioned": true,
+      "platform": "Windows",
+      "chip": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 8,
+      "share": "pr-8-magic-cursor-apprentice-1",
+      "anchor": "pr-8-magic-cursor-apprentice-1",
+      "where": "cloud",
+      "billing": "unknown",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 71,
+      "median": 71.02,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-2-20261229-114732.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 80.36,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-4-20261229-114909.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 71.02,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-5-20261229-115032.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 56.92,
+          "cost_usd": ""
+        }
+      ],
+      "controller": "Hermes \u00b7 Auto"
+    },
+    {
+      "key": "magic-cursor-apprentice",
+      "agent": "Magic Cursor Apprentice",
+      "model": "Claude Haiku 5.5",
+      "version": "2.3.2-dev.40d3dff",
+      "versioned": true,
+      "platform": "Windows",
+      "chip": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 8,
+      "share": "pr-8-magic-cursor-apprentice-2",
+      "anchor": "pr-8-magic-cursor-apprentice-2",
+      "where": "cloud",
+      "billing": "unknown",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 56,
+      "median": 56.25,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-2-20261229-122645.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 56.25,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-4-20261229-122814.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 56.36,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-5-20261229-122939.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 52.8,
+          "cost_usd": ""
+        }
+      ],
+      "controller": "Claude Code \u00b7 Take over"
+    },
+    {
+      "key": "magic-cursor-apprentice",
+      "agent": "Magic Cursor Apprentice",
+      "model": "Claude Sonnet 5.6",
+      "version": "2.3.2-dev.40d3dff-toolsearch",
+      "versioned": true,
+      "platform": "Windows",
+      "chip": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 8,
+      "share": "pr-8-magic-cursor-apprentice-3",
+      "anchor": "pr-8-magic-cursor-apprentice-3",
+      "where": "cloud",
+      "billing": "unknown",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 68,
+      "median": 68.28,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-2-20261229-125857.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 68.28,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-4-20261229-130009.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 44.83,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-5-20261229-130149.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 71.88,
+          "cost_usd": ""
+        }
+      ],
+      "controller": "Claude Code \u00b7 Auto"
     }
   ]
 };
