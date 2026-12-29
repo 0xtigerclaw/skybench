@@ -39,7 +39,8 @@ const precision = g => g.attempts[0].file.startsWith('results/community/') ? 4 :
 
 const dedicatedGPU = g => g.pr===7 && g.key==='oma-use';
 const fastDeskNote = 'FastDesk used direct DOM form filling in Chromium. Its browser bridge wrote the values chosen by Kimi directly into the fields. Its timing is not directly comparable with agents that type each answer.';
-const method = g => g.input_method || g.controller;
+const method = g => g.input_method || g.controller || g.context;
+const apprentice = '<a href="https://magiccursor.in/apprentice">Magic Cursor Apprentice ↗</a>';
 const hardwareNote = '† <strong>oma-use</strong> used <a href="https://omarchy.org/manual/ai/">Omarchy Linux</a> on both machines. An M2 Ultra ran Chromium and a dedicated RTX PRO 6000 ran Qwen4. The test did not isolate the effect of the OS on speed. No API fee was reported. Hardware and electricity are excluded.';
 
 function billing(g) {
@@ -88,7 +89,7 @@ function runLog(data){
     `<section><h2>${safe(g.task)} · ${safe(g.platform)} · Community</h2>
     <article id="${g.anchor}"><h3>${agentTitle(g)} · ${label(g)}</h3>
     <p>${method(g)?safe(method(g))+' · ':''}${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.median.toFixed(2)} s median</p>
-    <p class="conditions">${dedicatedGPU(g)?hardwareNote:safe(g.chip)} · <a href="https://github.com/0xtigerclaw/skybench/pull/${g.pr}">PR #${g.pr}</a> · <a href="${g.share}.html">Share results and badge ↗</a></p>${details(g)}</article></section>`).join('\n');
+    <p class="conditions">${g.controller?apprentice+' · ':''}${dedicatedGPU(g)?hardwareNote:safe(g.chip)} · <a href="https://github.com/0xtigerclaw/skybench/pull/${g.pr}">PR #${g.pr}</a> · <a href="${g.share}.html">Share results and badge ↗</a></p>${details(g)}</article></section>`).join('\n');
   return submitted+Object.keys(tasks).map(key=>{
     const setups=data[key].map(g=>`<article id="${runId(key,g)}">
       <h3>${agentTitle(g)} · ${label(g)}</h3>
@@ -158,7 +159,10 @@ function results(data, selected='success'){
   const notes=[];
   if (groups.some(g=>g.pr===5 && g.input_method)) notes.push(fastDeskNote+' <a href="pr-5-fastdesk-1.html">FastDesk setup ↗</a><br>');
   if (groups.some(dedicatedGPU)) notes.push(hardwareNote+'<br>');
-  if (groups.some(g=>g.controller)) notes.push('Magic Cursor used development builds. Haiku took control immediately. Sonnet tried background control first. Estimated API costs use the contributor’s token counts with cache discounts. The runs used a Claude subscription. <a href="https://github.com/0xtigerclaw/skybench/pull/8">Costs, modes and earlier attempts ↗</a><br>');
+  if (groups.some(g=>g.controller)) notes.push(apprentice+' used development builds. Haiku took control immediately. Sonnet tried background control first. Estimated API costs use the contributor’s token counts with cache discounts. The runs used a Claude subscription. <a href="https://github.com/0xtigerclaw/skybench/pull/8">Costs, modes and earlier attempts ↗</a><br>');
+  if(groups.some(g=>g.pr===4)) notes.push('ZeroDive repeated the three CVs after fixes. <a href="https://github.com/0xtigerclaw/skybench/pull/4#issuecomment-8189736906">Separate frozen run on ten new CVs ↗</a><br>');
+  if(groups.some(g=>g.pr===9)) notes.push('Syelo’s discounted cost excludes its routing call. Haiku handled one fallback.<br>');
+  if(groups.some(g=>g.pr===11)) notes.push('Deskmage used a preloaded model on a Colab T4. CPU and RAM differed between versions. <a href="https://github.com/0xtigerclaw/skybench/pull/11">Setup and prior exposure ↗</a><br>');
   if(view==='all') notes.push('We ranked macOS and Linux separately because the CVs and hardware differed.');
   if(keys.includes('mac')) notes.push('“Plan” means subscription pricing. Qwen3.8 had one attempt. Other official Mac setups shown had three. The <a href="readme.html#mac-the-job-application">full Mac results</a> include four more Freefall setups with no correct forms.');
   if(keys.includes('linux')) notes.push('Each official Linux setup saw the same five fictional CVs. <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>');

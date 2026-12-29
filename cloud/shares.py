@@ -76,6 +76,8 @@ def oma_pair(boards):
 
 
 def cost_per_success(g, plan="Plan"):
+    if not g['full']:
+        return 'N/A'
     if g.get('estimated_cost_per_success_usd') is not None:
         return f"${g['estimated_cost_per_success_usd']:.2f} Estimated"
     if dedicated_gpu(g):
@@ -110,11 +112,16 @@ def reference_rows(boards):
 
 def score_row(g, featured=None):
     name = g['agent'] + (' ' + g['version'] if g.get('versioned') else '')
+    if g.get('pr') == 4:
+        name = 'ZeroDive' + (' · retest' if '+' in g['version'] else ' · first run')
+    if g.get('pr') == 11:
+        name = 'Deskmage ' + g['version']
     if g.get('controller'):
         name = 'Magic Cursor'
     if g.get('input_method'):
         name = 'FastDesk · DOM'
     model = 'Undisclosed' if g['model']=='not stated' else g['model']
+    model = {4:'V4.1 Flash', 9:'Flash + Haiku 5.5', 11:'Gemma 4 E2B · T4'}.get(g.get('pr'), model)
     source = '' if g.get('official') else '<sup>*</sup>'
     style = 'score focus' if g == featured else 'score'
     size = ' style="font-size:18px"' if g.get('estimated_cost_per_success_usd') is not None else ''
@@ -156,6 +163,25 @@ def automatic(g):
             f"({g['task'].lower()}) with {model[:55]}. Median time was {g['median']:.2f}s.")
     conditions = (f"Reported inference location: {g['where']}. Billing: {g['billing']}. "
                   "Median time includes every attempt. See the PR for the author’s setup.")
+    if g['pr'] == 4:
+        conditions = ("The original Windows build got 0/3. The author fixed form handling after seeing those failures, "
+                      "then repeated the same three CVs and got 3/3. Separately, the frozen build e8d67a8 got 9/10 "
+                      "on ten new CVs (149/150 fields). The missed field was the start date. "
+                      "SkyBench regraded those files separately. The median here covers all three attempts.")
+    if g['pr'] == 9:
+        conditions = ("Private Fedora build using accessibility controls and key events in Chrome. Claude Haiku 5.5 "
+                      "handled one fallback on seed 4. Reported costs include cache and promotional discounts "
+                      "and exclude a Gemini routing call on each attempt. Median time includes all three attempts.")
+    if g['pr'] == 10:
+        conditions = ("The author tested 1.0.6-dev just before release on an M3 Pro in Safari, using a text prompt "
+                      "through the command line. The job application repeats the CVs used for earlier versions. "
+                      "Reported costs include checks after saving.")
+    if g['pr'] == 11:
+        conditions = ("The author preloaded a Gemma 4 E2B model with the Deskmage add-on on a Colab T4. "
+                      "The agent used Linux accessibility, clicks and keys. Version 0.3.2 had 2 vCPUs and 13 GB RAM. "
+                      "Version 0.3.3 had 8 vCPUs and 51 GB. The timing difference cannot be attributed to the version. "
+                      "The author tested the text questions for seeds 1–30 before building the form filler. "
+                      "The agent filters instructions in source text before sending it to the model.")
     if g.get('input_method'):
         method = g['input_method']
         conditions = ("The authors report that Kimi chose all 15 answers from visible page text and field labels. "
@@ -215,6 +241,12 @@ def card(boards, spec, g, *, portrait=False):
         text = 'Magic Cursor ran on a Claude subscription. Estimated API cost includes cache discounts.'
     if g.get('input_method'):
         text = 'Same three CVs. Hardware varies. FastDesk wrote fields directly, skipping typing time.'
+    if g.get('pr') == 4:
+        text = 'ZeroDive got 0/3 first, then 3/3 after fixes on the same CVs. Hardware varies.'
+    if g.get('pr') == 9:
+        text = 'Syelo used discounted rates. Cost excludes routing. Hardware varies.'
+    if g.get('pr') == 11:
+        text = 'Deskmage used a preloaded model on a Colab T4. CPU and RAM differed by run group.'
     title = html.escape(spec['name'])
     detail = html.escape(spec['detail']) + ' · ' + ('Omarchy Linux' if dedicated_gpu(g) else html.escape(platform))
     feature = ''
@@ -246,11 +278,20 @@ def publish(boards, masthead, stylesheet, analytics, footer):
         planted = g.get('challenge') == 'planted-line'
         hardware = html.escape(g['chip']) if 'share' in g else 'Apple '+spec['chip']
         project = ''
+        if g.get('pr') == 4:
+            project = ('<a href="https://github.com/ZeroTheGOAT/zero-dive">ZeroDive ↗</a> · '
+                       '<a href="https://github.com/0xtigerclaw/skybench/pull/4#issuecomment-8189736906">10 new CVs ↗</a> · ')
+        if g.get('pr') == 9:
+            project = '<a href="https://axdsan.github.io/syelo/">Syelo ↗</a> · '
+        if g.get('pr') == 10:
+            project = '<a href="https://github.com/PixelpathStudio/fasty">Fasty ↗</a> · '
+        if g.get('pr') == 11:
+            project = '<a href="https://github.com/SiluPanda/deskmage">Deskmage ↗</a> · '
         if g.get('input_method'):
             hardware = f"Private build {g['version']} · Chromium · {g['chip']}, 16 GB"
         if g.get('controller'):
             hardware = f"{g['version']} · Edge · Windows 11"
-            project = '<a href="https://magiccursor.in/">Magic Cursor ↗</a> · '
+            project = '<a href="https://magiccursor.in/apprentice">Magic Cursor Apprentice ↗</a> · '
         if dedicated_gpu(g):
             hardware = 'Omarchy Linux · M2 Ultra + RTX PRO 6000'
             project = ('<a href="https://github.com/itskaitou/oma-use">oma-use ↗</a> · '

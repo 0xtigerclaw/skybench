@@ -173,6 +173,8 @@ class CommunityRelease(unittest.TestCase):
             if g['pr']==8 and g['key']=='magic-cursor-apprentice':
                 mode='Take over' if 'Haiku' in g['model'] else 'Auto'
                 self.assertIn(mode,g['controller'])
+                for file in (f'{slug}.html', 'index.html', 'runs.html'):
+                    self.assertIn('href="https://magiccursor.in/apprentice"', (ROOT/'docs'/file).read_text())
                 self.assertIn(g['controller'],page)
                 self.assertIn(g['controller'],(ROOT/'docs/index.html').read_text())
                 self.assertIn(g['controller'],release.message(8,'example',[g]))
