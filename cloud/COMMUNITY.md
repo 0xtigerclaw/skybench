@@ -2,7 +2,7 @@
 
 Merge the reviewed PR into main with complete new JSON files in `results/community/` and a regenerated `RESULTS.md`. Keep separate versions, models, platforms and billing arrangements in complete batches. The [release workflow](../.github/workflows/community.yml) uses GitHub’s associated merged PR and compares each new blob with the reviewed version. Direct commits, edits to existing runs and PRs without new scores do not announce anything. Earlier PRs 2, 3 and 6 keep their hand-written pages.
 
-The bot records each PR’s filenames in `cloud/accepted/`. The site generator reads those lists and regrades the original files. A PR can include multiple setups. Each page, PNG and SVG has its own stable URL. The graphic is a snapshot. Rebuilding the site later does not redraw it. The study, manual pages and community results remain distinct. Only the two existing challenges have share templates.
+The bot records each PR’s filenames in `cloud/accepted/`. The site generator reads those lists and regrades the original files. A PR can include multiple setups. Each page, PNG and SVG has its own stable URL. The graphic is a snapshot. Rebuilding the site later does not redraw it. The study, manual pages and community results remain distinct. Job application, Parachute booking and The Planted Line each have a separate community view.
 
 The workflow checks out main, uses the repository token, pushes only generated files and explicitly requests a Pages build from `main/docs`. It checks the public board, run log, data, sharing controls and every new page, PNG and badge before posting. A hidden marker on the bot's comment prevents duplicate announcements. No personal access token or X credentials are needed.
 

@@ -20,12 +20,16 @@ small{{display:block;padding:20px 12px 0;font-size:21px;font-weight:510;color:#4
 h1,.top p{{max-width:710px}}
 .line span{{max-width:600px}}
 .score>*:nth-child(-n+2){{padding-right:10px}}
+.times{{display:grid;grid-template-columns:repeat(3,1fr);margin:26px 10px 4px;font-size:21px;font-weight:550;color:#415574}}
+.times div+div{{border-left:2px solid #dce6f2;padding-left:42px}}
+.times strong{{display:block;font-size:42px;letter-spacing:-.04em;color:var(--ink);margin-top:5px}}
 </style>
 <div class="top"><div class="brand"><img src="{docs}/mark.svg" width="33" height="33" alt="">SkyBench</div>
 <h1>{name}<span>.</span></h1><p>{detail}</p></div>
 <section><div class="line"><b>Community leaderboard</b><span>{task} · {platform}</span></div>
 <div class="score head"><span>Agent</span><span>Model</span><span>Forms right</span><span>Fields</span><span>Median</span><span>Cost / success</span></div>
 {scores}
+{attempts}
 <small>{note}</small></section>
 <script>document.fonts.ready.then(()=>document.body.id='ready')</script>
 </html>

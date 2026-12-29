@@ -146,7 +146,7 @@ def message(number, author, rows):
     lines = [f'Hey @{author}, your results are live on SkyBench! Thanks for contributing.', '']
     for g in rows:
         setup = re.sub(r'[^A-Za-z0-9 .+·/-]', '', g['version']+' · '+g['model'])[:85]
-        lines.append(f"- [{g['agent']} {setup}]({SITE}{g['share']}.html) "
+        lines.append(f"- [{g['agent']} {setup} · {g['task']}]({SITE}{g['share']}.html) "
                      f"got {g['full']}/{g['n']} drafts right, with {g['fields']}/{g['of']} fields correct "
                      f"and a median time of {g['median']:.2f}s.")
     lines.extend(['', 'Each page has a leaderboard graphic for X and a badge for your GitHub README. '

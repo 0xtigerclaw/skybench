@@ -14,7 +14,7 @@ MODELS = {'claude-opus-5-6': 'Claude Opus 5.6', 'claude-sonnet-5-6': 'Claude Son
           'muse-spark-open': 'Muse Spark open', 'Inkling-2-Small': 'Inkling 2 Small', 'Kimi-K3.1-Pro': 'Kimi K3.1 Pro',
           'Qwen3.8-27B': 'Qwen3.8-27B', 'Nemotron-3.5-Super-VL': 'Nemotron 3.5 Super VL', 'gpt-6-luna': 'GPT-6 Luna',
           'gpt-6.3-astra': 'GPT-6.3 Astra', 'gpt-6.2-sol': 'GPT-6.2 Sol', 'Qwen3.5-9B': 'Qwen3.5 9B',
-          'qwen4-35b-a3b': 'Qwen4 35B', 'gpt-6.1-terra': 'GPT-6.1 Terra', 'default': 'not stated'}
+          'qwen4-35b-a3b-nvfp4': 'Qwen4 35B NVFP4', 'qwen4-35b-a3b': 'Qwen4 35B', 'gpt-6.1-terra': 'GPT-6.1 Terra', 'default': 'not stated'}
 
 
 def model(name): return MODELS[name.split('/')[-1].split(':')[-1]]

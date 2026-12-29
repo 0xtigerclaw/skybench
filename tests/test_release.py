@@ -63,6 +63,19 @@ class CommunityRelease(unittest.TestCase):
             self.assertNotIn('<example>',markup)
             ET.fromstring(shares.badge(shares.automatic(row),row))
 
+    def test_each_challenge_has_a_distinct_result(self):
+        challenges = {p.parent.name for p in (ROOT/'challenges').glob('*/challenge.json')}
+        self.assertEqual(set(community.TASKS), challenges)
+        rows = [dict(self.rows[0], challenge=key, task=title, share=f'pr-8-example-{i}', pr=8)
+                for i, (key, title) in enumerate(community.TASKS.items(), 1)]
+        self.data['community'] = rows
+        comment = release.message(8, 'example', rows)
+        for g in rows:
+            self.assertIn(g['task'], comment)
+            self.assertIn(g['task'], shares.automatic(g)['badge'])
+            if g['challenge'] != 'job-application':
+                self.assertEqual(shares.leaderboard(self.data, g).count('<div class="score'), 1)
+
     def test_featured_result_always_in_five_rows(self):
         row = dict(self.rows[0],pr=20,full=0)
         self.data['community']=[row]

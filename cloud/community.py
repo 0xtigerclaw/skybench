@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import skybench
 
-TASKS = {'job-application': 'Job application', 'jump-desk': 'Parachute booking'}
+TASKS = {'job-application': 'Job application', 'jump-desk': 'Parachute booking',
+         'planted-line': 'The Planted Line'}
 FILE = re.compile(r'results/community/[a-zA-Z0-9.+_-]+\.json')
 
 
