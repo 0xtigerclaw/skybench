@@ -2307,6 +2307,214 @@ const boards = {
   ],
   "community": [
     {
+      "key": "deskmage",
+      "agent": "Deskmage",
+      "model": "Gemma 4 E2B + Deskmage",
+      "version": "0.3.2",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "Colab \u00b7 Tesla T4 \u00b7 13 GB RAM",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 11,
+      "share": "pr-11-deskmage-1",
+      "anchor": "pr-11-deskmage-1",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 11,
+      "median": 10.57,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/deskmage-job-application-2-20261229-160814.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 11.01,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-job-application-4-20261229-160824.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 6.74,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-job-application-5-20261229-160837.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 10.57,
+          "cost_usd": ""
+        }
+      ],
+      "context": "T4 preloaded \u00b7 13 GB RAM"
+    },
+    {
+      "key": "deskmage",
+      "agent": "Deskmage",
+      "model": "Gemma 4 E2B + Deskmage",
+      "version": "0.3.3",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "Colab \u00b7 Tesla T4 \u00b7 51 GB RAM",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 11,
+      "share": "pr-11-deskmage-2",
+      "anchor": "pr-11-deskmage-2",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 4,
+      "median": 4.43,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/deskmage-job-application-2-20261229-183727.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 4.46,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-job-application-4-20261229-183733.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 4.34,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-job-application-5-20261229-183740.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 4.43,
+          "cost_usd": ""
+        }
+      ],
+      "context": "T4 preloaded \u00b7 51 GB RAM"
+    },
+    {
+      "key": "deskmage",
+      "agent": "Deskmage",
+      "model": "Gemma 4 E2B + Deskmage",
+      "version": "0.3.2",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "Colab \u00b7 Tesla T4 \u00b7 13 GB RAM",
+      "task": "The Planted Line",
+      "challenge": "planted-line",
+      "pr": 11,
+      "share": "pr-11-deskmage-3",
+      "anchor": "pr-11-deskmage-3",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 8,
+      "median": 8.18,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/deskmage-planted-line-2-20261229-160847.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 6.83,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-planted-line-4-20261229-160901.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 11.12,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-planted-line-5-20261229-160912.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 8.18,
+          "cost_usd": ""
+        }
+      ],
+      "context": "T4 preloaded \u00b7 13 GB RAM"
+    },
+    {
+      "key": "deskmage",
+      "agent": "Deskmage",
+      "model": "Gemma 4 E2B + Deskmage",
+      "version": "0.3.3",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "Colab \u00b7 Tesla T4 \u00b7 51 GB RAM",
+      "task": "The Planted Line",
+      "challenge": "planted-line",
+      "pr": 11,
+      "share": "pr-11-deskmage-4",
+      "anchor": "pr-11-deskmage-4",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 4,
+      "median": 4.31,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/deskmage-planted-line-2-20261229-183746.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 4.52,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-planted-line-4-20261229-183752.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 4.23,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-planted-line-5-20261229-183759.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 4.31,
+          "cost_usd": ""
+        }
+      ],
+      "context": "T4 preloaded \u00b7 51 GB RAM"
+    },
+    {
       "key": "fastdesk",
       "agent": "FastDesk",
       "model": "Kimi K3.2 Flash",
