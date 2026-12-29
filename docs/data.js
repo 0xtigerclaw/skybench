@@ -3194,6 +3194,58 @@ const boards = {
       ],
       "controller": "Claude Code \u00b7 Auto",
       "estimated_cost_per_success_usd": 0.5666666666666668
+    },
+    {
+      "key": "syelo",
+      "agent": "Syelo",
+      "model": "DeepSeek V4.1 Flash Ultrafast + Haiku 5.5",
+      "version": "0.1.0",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "x86_64",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 9,
+      "share": "pr-9-syelo-1",
+      "anchor": "pr-9-syelo-1",
+      "where": "cloud",
+      "billing": "api",
+      "n": 3,
+      "full": 2,
+      "runs": [
+        14,
+        15,
+        15
+      ],
+      "fields": 44,
+      "of": 45,
+      "seconds": 23,
+      "median": 23.39,
+      "total": 0.016203000000000002,
+      "attempts": [
+        {
+          "file": "results/community/syelo-job-application-2-20261229-025709.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 23.39,
+          "cost_usd": 0.004034
+        },
+        {
+          "file": "results/community/syelo-job-application-4-20261229-025748.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 30.25,
+          "cost_usd": 0.007889
+        },
+        {
+          "file": "results/community/syelo-job-application-5-20261229-025819.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 21.78,
+          "cost_usd": 0.00428
+        }
+      ],
+      "context": "Private build \u00b7 partial cost"
     }
   ]
 };
