@@ -2515,6 +2515,110 @@ const boards = {
       "context": "T4 preloaded \u00b7 51 GB RAM"
     },
     {
+      "key": "zerodive",
+      "agent": "ZeroDive",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "version": "8a16bcc",
+      "versioned": true,
+      "platform": "Windows",
+      "chip": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 4,
+      "share": "pr-4-zerodive-1",
+      "anchor": "pr-4-zerodive-1",
+      "where": "cloud",
+      "billing": "api",
+      "n": 3,
+      "full": 0,
+      "runs": [
+        14,
+        13,
+        12
+      ],
+      "fields": 39,
+      "of": 45,
+      "seconds": 22,
+      "median": 22.05,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/zerodive-job-application-2-20261227-202835.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 22.05,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/zerodive-job-application-4-20261227-202921.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 15.31,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/zerodive-job-application-5-20261227-203100.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 23.37,
+          "cost_usd": ""
+        }
+      ],
+      "context": "Original attempt"
+    },
+    {
+      "key": "zerodive",
+      "agent": "ZeroDive",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "version": "8a16bcc+forms",
+      "versioned": true,
+      "platform": "Windows",
+      "chip": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 4,
+      "share": "pr-4-zerodive-2",
+      "anchor": "pr-4-zerodive-2",
+      "where": "cloud",
+      "billing": "api",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 20,
+      "median": 20.14,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/zerodive-job-application-2-20261227-204711.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 18.35,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/zerodive-job-application-4-20261227-204807.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 25.66,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/zerodive-job-application-5-20261227-204937.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 20.14,
+          "cost_usd": ""
+        }
+      ],
+      "context": "Retest on the same CVs"
+    },
+    {
       "key": "fastdesk",
       "agent": "FastDesk",
       "model": "Kimi K3.2 Flash",
