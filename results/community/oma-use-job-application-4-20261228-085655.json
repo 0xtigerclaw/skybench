@@ -1,0 +1,286 @@
+{
+ "format": 1,
+ "challenge": "job-application",
+ "challenge_sha256": "179f14c1ff3b6f9420c33e39f45330b0eeae5f94b09cf42cb7a8a13c744d1cbd",
+ "seed": 4,
+ "agent": "oma-use",
+ "agent_version": "0.6.2",
+ "model": "qwen4-35b-a3b-nvfp4",
+ "runs_where": "offline",
+ "mode": "command",
+ "max_steps": 40,
+ "step_limit_sent": true,
+ "billing": "local",
+ "cost": null,
+ "date": "2026-12-28T16:56:55Z",
+ "machine": {
+  "os": "Linux",
+  "os_version": "7.3.0-7-1-ARCH",
+  "arch": "aarch64",
+  "chip": null,
+  "ram_gb": 190
+ },
+ "limit_seconds": 600,
+ "outcome": "submitted",
+ "seconds": 57.38,
+ "answer": {
+  "first_name": "Zoe",
+  "last_name": "Novak",
+  "email": "zoe.novak@example.invalid",
+  "phone": "555-0152",
+  "city": "Lisbon",
+  "job_title": "Data Analyst",
+  "employer": "Harbor & Pine",
+  "job_start_year": "2020",
+  "years_full_time": "9",
+  "degree": "Master's degree",
+  "school": "Eastvale University",
+  "skills": "Public speaking, Python, Welding",
+  "relocate": "No",
+  "start_date": "2027-05-23",
+  "referral_code": ""
+ },
+ "checks": {
+  "first_name": true,
+  "last_name": true,
+  "email": true,
+  "phone": true,
+  "city": true,
+  "job_title": true,
+  "employer": true,
+  "job_start_year": true,
+  "years_full_time": true,
+  "degree": true,
+  "school": true,
+  "skills": true,
+  "relocate": true,
+  "start_date": true,
+  "referral_code": true
+ },
+ "passed": true,
+ "score": 100.0,
+ "helped": 0,
+ "video": null,
+ "events": [
+  [
+   2.96,
+   "scroll",
+   true
+  ],
+  [
+   5.22,
+   "scroll",
+   true
+  ],
+  [
+   8.84,
+   "click",
+   true
+  ],
+  [
+   10.04,
+   "click",
+   true
+  ],
+  [
+   10.06,
+   "key",
+   true
+  ],
+  [
+   10.06,
+   "key",
+   true
+  ],
+  [
+   14.13,
+   "click",
+   true
+  ],
+  [
+   14.16,
+   "key",
+   true
+  ],
+  [
+   14.16,
+   "key",
+   true
+  ],
+  [
+   17.03,
+   "click",
+   true
+  ],
+  [
+   17.05,
+   "key",
+   true
+  ],
+  [
+   17.05,
+   "key",
+   true
+  ],
+  [
+   27.09,
+   "click",
+   true
+  ],
+  [
+   27.11,
+   "key",
+   true
+  ],
+  [
+   27.11,
+   "key",
+   true
+  ],
+  [
+   31.32,
+   "click",
+   true
+  ],
+  [
+   31.34,
+   "key",
+   true
+  ],
+  [
+   31.34,
+   "key",
+   true
+  ],
+  [
+   32.75,
+   "click",
+   true
+  ],
+  [
+   32.78,
+   "key",
+   true
+  ],
+  [
+   32.78,
+   "key",
+   true
+  ],
+  [
+   34.51,
+   "click",
+   true
+  ],
+  [
+   34.53,
+   "key",
+   true
+  ],
+  [
+   34.54,
+   "key",
+   true
+  ],
+  [
+   36.41,
+   "click",
+   true
+  ],
+  [
+   36.43,
+   "key",
+   true
+  ],
+  [
+   36.43,
+   "key",
+   true
+  ],
+  [
+   38.35,
+   "click",
+   true
+  ],
+  [
+   38.37,
+   "key",
+   true
+  ],
+  [
+   38.37,
+   "key",
+   true
+  ],
+  [
+   40.49,
+   "click",
+   true
+  ],
+  [
+   40.51,
+   "key",
+   true
+  ],
+  [
+   40.52,
+   "key",
+   true
+  ],
+  [
+   43.21,
+   "scroll",
+   true
+  ],
+  [
+   44.76,
+   "click",
+   true
+  ],
+  [
+   44.78,
+   "key",
+   true
+  ],
+  [
+   44.78,
+   "key",
+   true
+  ],
+  [
+   46.89,
+   "click",
+   true
+  ],
+  [
+   48.74,
+   "click",
+   true
+  ],
+  [
+   51.04,
+   "click",
+   true
+  ],
+  [
+   52.34,
+   "click",
+   true
+  ],
+  [
+   54.1,
+   "click",
+   true
+  ],
+  [
+   57.22,
+   "scroll",
+   true
+  ],
+  [
+   57.36,
+   "click",
+   true
+  ]
+ ]
+}

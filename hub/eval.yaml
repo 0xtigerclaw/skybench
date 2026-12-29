@@ -1,0 +1,20 @@
+name: SkyBench
+description: >-
+  Can a computer-use agent read a fictional CV and fill out a job application?
+  Each task fixes the agent and browser platform. The score is the percentage
+  of attempts that save a draft with all 15 fields correct within 10 minutes.
+tasks:
+  - id: cv_linux_kalino
+    config: cvs
+    split: linux
+  - id: cv_linux_opensky
+    config: cvs
+    split: linux
+  - id: cv_linux_turix
+    config: cvs
+    split: linux
+  - id: cv_macos_kalino
+    config: cvs
+    split: macos
+leaderboard:
+  base_models_only: false

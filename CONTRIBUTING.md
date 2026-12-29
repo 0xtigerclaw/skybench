@@ -44,6 +44,12 @@ git push -u origin test-my-agent
 
 The checker regrades answers and the table command checks for complete seed sets. Neither proves who did the work. Community runs stay separate from the five-CV Linux benchmark. Only maintainers mark results **reproduced** after an independent repeat. Leave the official results, CSV and site unchanged in a result PR.
 
+## After your results merge
+
+SkyBench checks the new community runs again and publishes a result page, a downloadable leaderboard graphic and a GitHub README badge for each setup. GitHub Actions posts one comment with the links on the merged PR after verifying the public files. You can share the result on X from your page. Nothing posts to X automatically.
+
+The CV graphic shows your setup and up to three other community agents, alongside OpenAI Skydive and two leading agents from SkyBench’s three-CV macOS study. Each agent appears once. Your submitted version is highlighted. We select the other setups by success rate, breaking ties by median time across all attempts. Each row lists its OS. Hardware and browsers vary. For the booking and Planted Line tasks, the three study results appear in a separate CV section. The badge links to the original submission’s page, even after a newer version appears.
+
 ## Add an agent
 
 Any agent that takes a typed instruction can run the task above. For an optional launcher, copy a similar JSON file in [agents/](agents/) and name it after your lowercase agent ID. Document the repository, version and installation requirements. Use `{prompt}` once in the command array. SkyBench can also fill `{url}`, `{model}` and `{steps}`.

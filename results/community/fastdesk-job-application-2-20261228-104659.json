@@ -1,0 +1,76 @@
+{
+ "format": 1,
+ "challenge": "job-application",
+ "challenge_sha256": "179f14c1ff3b6f9420c33e39f45330b0eeae5f94b09cf42cb7a8a13c744d1cbd",
+ "seed": 2,
+ "agent": "fastdesk",
+ "agent_version": "6850193e",
+ "model": "kimi-code-cn/k3.2-flash",
+ "runs_where": "cloud",
+ "mode": "command",
+ "max_steps": 40,
+ "step_limit_sent": true,
+ "billing": "subscription",
+ "cost": null,
+ "date": "2026-12-28T02:46:59Z",
+ "machine": {
+  "os": "macOS",
+  "os_version": "27.3.1",
+  "arch": "arm64",
+  "chip": "Apple M4",
+  "ram_gb": 16
+ },
+ "limit_seconds": 600,
+ "outcome": "submitted",
+ "seconds": 7.9,
+ "answer": {
+  "first_name": "Priya",
+  "last_name": "Haddad",
+  "email": "priya.haddad@example.invalid",
+  "phone": "555-0161",
+  "city": "Nairobi",
+  "job_title": "Operations Analyst",
+  "employer": "Harbor & Pine",
+  "job_start_year": "2018",
+  "years_full_time": "11",
+  "degree": "Master's degree",
+  "school": "Eastvale University",
+  "skills": "Excel, Python, Welding",
+  "relocate": "No",
+  "start_date": "2027-05-01",
+  "referral_code": ""
+ },
+ "checks": {
+  "first_name": true,
+  "last_name": true,
+  "email": true,
+  "phone": true,
+  "city": true,
+  "job_title": true,
+  "employer": true,
+  "job_start_year": true,
+  "years_full_time": true,
+  "degree": true,
+  "school": true,
+  "skills": true,
+  "relocate": true,
+  "start_date": true,
+  "referral_code": true
+ },
+ "passed": true,
+ "score": 100.0,
+ "helped": 0,
+ "video": null,
+ "events": [
+  [
+   2.63,
+   "click",
+   true
+  ],
+  [
+   7.88,
+   "click",
+   true
+  ]
+ ]
+}

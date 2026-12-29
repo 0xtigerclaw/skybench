@@ -1,0 +1,178 @@
+{
+ "format": 1,
+ "challenge": "jump-desk",
+ "challenge_sha256": "eb1e749052913865463ec4198a54563536d92645bbd2c9e64ec67ef7000e5205",
+ "seed": 4,
+ "agent": "oma-use",
+ "agent_version": "0.6.3",
+ "model": "qwen4-35b-a3b-nvfp4",
+ "runs_where": "offline",
+ "mode": "command",
+ "max_steps": 40,
+ "step_limit_sent": true,
+ "billing": "local",
+ "cost": null,
+ "date": "2026-12-29T01:06:46Z",
+ "machine": {
+  "os": "Linux",
+  "os_version": "7.3.0-7-1-ARCH",
+  "arch": "aarch64",
+  "chip": null,
+  "ram_gb": 190
+ },
+ "limit_seconds": 600,
+ "outcome": "submitted",
+ "seconds": 12.42,
+ "answer": {
+  "jump": "B292",
+  "people": "2",
+  "name": "Owen Blake",
+  "email": "owen.blake@example.invalid",
+  "phone": "555-0117",
+  "note": "Left knee brace"
+ },
+ "checks": {
+  "jump": true,
+  "name": true,
+  "email": true,
+  "phone": true,
+  "people": true,
+  "note": true
+ },
+ "passed": true,
+ "score": 100.0,
+ "helped": 0,
+ "video": null,
+ "events": [
+  [
+   0.67,
+   "click",
+   true
+  ],
+  [
+   1.28,
+   "click",
+   true
+  ],
+  [
+   2.31,
+   "click",
+   true
+  ],
+  [
+   3.08,
+   "click",
+   true
+  ],
+  [
+   4.23,
+   "click",
+   true
+  ],
+  [
+   4.91,
+   "click",
+   true
+  ],
+  [
+   5.72,
+   "click",
+   true
+  ],
+  [
+   6.66,
+   "click",
+   true
+  ],
+  [
+   7.34,
+   "click",
+   true
+  ],
+  [
+   8.98,
+   "click",
+   true
+  ],
+  [
+   10.59,
+   "click",
+   true
+  ],
+  [
+   10.61,
+   "key",
+   true
+  ],
+  [
+   10.61,
+   "key",
+   true
+  ],
+  [
+   10.72,
+   "click",
+   true
+  ],
+  [
+   10.81,
+   "key",
+   true
+  ],
+  [
+   10.81,
+   "key",
+   true
+  ],
+  [
+   10.88,
+   "click",
+   true
+  ],
+  [
+   10.97,
+   "key",
+   true
+  ],
+  [
+   10.97,
+   "key",
+   true
+  ],
+  [
+   11.05,
+   "click",
+   true
+  ],
+  [
+   11.13,
+   "key",
+   true
+  ],
+  [
+   11.13,
+   "key",
+   true
+  ],
+  [
+   11.21,
+   "click",
+   true
+  ],
+  [
+   11.29,
+   "key",
+   true
+  ],
+  [
+   11.29,
+   "key",
+   true
+  ],
+  [
+   12.4,
+   "click",
+   true
+  ]
+ ]
+}

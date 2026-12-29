@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyBench · Computer-use agents</title>
+<meta name="description" content="Compare Skydive and other computer-use agents, inspect their mistakes and try the 15-field job application yourself.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="tiles.js" defer></script><script src="grading.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8z"/></symbol>
+<symbol id="xlogo" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M18.5 2H22l-7.6 8.65L23.3 22h-7l-5.5-7.2L4.5 22H1l8.2-9.4L.7 2H8l5 6.6zm-1.2 18h1.9L7 3.9H4.9z"/></symbol>
+<symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3.3"/><path d="M3.5 5v14a8.5 3.3 0 0 0 17 0V5m-17 7a8.5 3.3 0 0 0 17 0"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 5q-5-3-10-1v15q5-2 10 1 5-3 10-1V4q-5-2-10 1v15"/></symbol>
+</svg>
+<header><div class="wrap mast">
+<a href="#board" class="brand"><img width="32" height="32" src="mark.svg" alt="">SkyBench</a>
+<nav aria-label="Space"><a href="#board">Leaderboard</a><a href="#try">Try the task</a><a href="#dataset">Dataset</a></nav>
+<a class="btn contribute" href="https://github.com/0xtigerclaw/skybench/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Submit results <svg><use href="#arrow"/></svg></a>
+</div></header>
+<main id="app"><p class="wrap loading" role="status">Loading SkyBench…</p></main>
+<footer><div class="wrap">
+<span>SkyBench · December 2026</span>
+<a href="https://0xtigerclaw.github.io/skybench/readme.html" target="_blank" rel="noopener">Full report ↗</a>
+<a href="https://github.com/0xtigerclaw/skybench" target="_blank" rel="noopener">GitHub ↗</a>
+<a href="https://x.com/0xsuperagent/status/2136968574795501596" target="_blank" rel="noopener noreferrer">Launch post on X ↗</a>
+</div></footer>
+<dialog aria-labelledby="detailTitle"><form method="dialog"><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></form><div id="detail"></div></dialog>
+</body></html>

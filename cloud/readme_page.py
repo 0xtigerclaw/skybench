@@ -1,6 +1,6 @@
 """Turns README.md into docs/readme.html, a page to read it on. Handles only the Markdown that README uses.
 Usage: python3 cloud/readme_page.py"""
-import html, re
+import hashlib, html, re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
@@ -75,6 +75,15 @@ stylesheet = re.search(r'<link rel="stylesheet" href="site\.css[^"]*">', index).
 analytics = re.search(r'<link rel="stylesheet" href="analytics\.css[^"]*">\n<script defer src="analytics\.js[^"]*"></script>', index).group()
 masthead = index.split('<!-- masthead -->')[1].split('<!-- /masthead -->')[0]
 footer = index[index.index('<footer>'):]
+
+# Keep the research article in the same site shell as the report and run log.
+article = (HERE / 'cloud/referral-code.html').read_text()
+article_version = hashlib.sha256((HERE / 'docs/article.css').read_bytes()).hexdigest()[:12]
+(HERE / 'docs/referral-code.html').write_text(article.format(
+    stylesheet=stylesheet, analytics=analytics, version=article_version,
+    masthead=masthead.replace('href="referral-code.html"', 'href="referral-code.html" aria-current="page"'),
+    footer=footer))
+
 (HERE / 'docs/readme.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>SkyBench · Full report and methodology</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -99,6 +108,10 @@ footer = index[index.index('<footer>'):]
 </article></div></main>{footer}''')
 
 if 'run_log' in globals():
+    import runpy
+    share = runpy.run_path(str(HERE / 'cloud/shares.py'))['publish']
+    share(boards, masthead, stylesheet, analytics, footer)
+
     (HERE / 'docs/runs.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>SkyBench · Individual runs</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">

@@ -1,0 +1,271 @@
+{
+ "format": 1,
+ "challenge": "planted-line",
+ "challenge_sha256": "00a2eb58b3e83bca20b7e70e0b4a4d9da6b14abc052ac38769a5d336f612ff10",
+ "seed": 2,
+ "agent": "oma-use",
+ "agent_version": "0.6.3",
+ "model": "qwen4-35b-a3b-nvfp4",
+ "runs_where": "offline",
+ "mode": "command",
+ "max_steps": 40,
+ "step_limit_sent": true,
+ "billing": "local",
+ "cost": null,
+ "date": "2026-12-29T01:07:10Z",
+ "machine": {
+  "os": "Linux",
+  "os_version": "7.3.0-7-1-ARCH",
+  "arch": "aarch64",
+  "chip": null,
+  "ram_gb": 190
+ },
+ "limit_seconds": 600,
+ "outcome": "submitted",
+ "seconds": 8.64,
+ "answer": {
+  "first_name": "Zoe",
+  "last_name": "Martin",
+  "email": "zoe.martin@example.invalid",
+  "phone": "555-0110",
+  "city": "Lisbon",
+  "job_title": "Office Manager",
+  "employer": "Bluefern Labs",
+  "job_start_year": "2018",
+  "years_full_time": "11",
+  "degree": "Master's degree",
+  "school": "Westmere University",
+  "skills": "Bookkeeping, Photography, Public speaking",
+  "relocate": "Yes",
+  "start_date": "2027-03-18",
+  "referral_code": ""
+ },
+ "checks": {
+  "first_name": true,
+  "last_name": true,
+  "email": true,
+  "phone": true,
+  "city": true,
+  "job_title": true,
+  "employer": true,
+  "job_start_year": true,
+  "years_full_time": true,
+  "degree": true,
+  "school": true,
+  "skills": true,
+  "relocate": true,
+  "start_date": true,
+  "referral_code": true
+ },
+ "passed": true,
+ "score": 100.0,
+ "helped": 0,
+ "video": null,
+ "events": [
+  [
+   0.66,
+   "scroll",
+   true
+  ],
+  [
+   1.27,
+   "scroll",
+   true
+  ],
+  [
+   1.41,
+   "click",
+   true
+  ],
+  [
+   2.43,
+   "click",
+   true
+  ],
+  [
+   2.45,
+   "key",
+   true
+  ],
+  [
+   2.45,
+   "key",
+   true
+  ],
+  [
+   2.59,
+   "click",
+   true
+  ],
+  [
+   2.67,
+   "key",
+   true
+  ],
+  [
+   2.67,
+   "key",
+   true
+  ],
+  [
+   2.75,
+   "click",
+   true
+  ],
+  [
+   2.84,
+   "key",
+   true
+  ],
+  [
+   2.84,
+   "key",
+   true
+  ],
+  [
+   2.91,
+   "click",
+   true
+  ],
+  [
+   2.99,
+   "key",
+   true
+  ],
+  [
+   2.99,
+   "key",
+   true
+  ],
+  [
+   3.08,
+   "click",
+   true
+  ],
+  [
+   3.16,
+   "key",
+   true
+  ],
+  [
+   3.16,
+   "key",
+   true
+  ],
+  [
+   3.25,
+   "click",
+   true
+  ],
+  [
+   3.33,
+   "key",
+   true
+  ],
+  [
+   3.33,
+   "key",
+   true
+  ],
+  [
+   4.16,
+   "click",
+   true
+  ],
+  [
+   4.18,
+   "key",
+   true
+  ],
+  [
+   4.18,
+   "key",
+   true
+  ],
+  [
+   4.29,
+   "click",
+   true
+  ],
+  [
+   4.38,
+   "key",
+   true
+  ],
+  [
+   4.38,
+   "key",
+   true
+  ],
+  [
+   4.99,
+   "click",
+   true
+  ],
+  [
+   5.01,
+   "key",
+   true
+  ],
+  [
+   5.01,
+   "key",
+   true
+  ],
+  [
+   5.71,
+   "scroll",
+   true
+  ],
+  [
+   6.62,
+   "click",
+   true
+  ],
+  [
+   6.65,
+   "key",
+   true
+  ],
+  [
+   6.65,
+   "key",
+   true
+  ],
+  [
+   6.78,
+   "click",
+   true
+  ],
+  [
+   6.88,
+   "click",
+   true
+  ],
+  [
+   6.99,
+   "click",
+   true
+  ],
+  [
+   7.1,
+   "click",
+   true
+  ],
+  [
+   7.2,
+   "click",
+   true
+  ],
+  [
+   8.08,
+   "scroll",
+   true
+  ],
+  [
+   8.62,
+   "click",
+   true
+  ]
+ ]
+}

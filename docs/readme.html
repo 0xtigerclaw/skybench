@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://0xtigerclaw.github.io/skybench/readme.html">
 <meta name="description" content="How SkyBench scores computer-use agents on fictional job applications. Compare results, inspect the runs and test your own agent.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="site.css?v=db0ade491745">
+<link rel="stylesheet" href="site.css?v=0861d4107701">
 <link rel="stylesheet" href="analytics.css?v=3a391888c2ce">
 <script defer src="analytics.js?v=9f4b51f6b9a3"></script>
 <link rel="stylesheet" href="report.css">
@@ -28,9 +28,10 @@
 <a href="index.html#leaderboard">Leaderboard</a>
 <a href="index.html#findings">Key findings</a>
 <a href="readme.html#how-it-is-scored">Methodology</a>
+<a href="referral-code.html" data-analytics="research_click">Research</a>
 </nav>
 <a class="directory" data-analytics="skyindex_click" href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex <svg><use href="#arrow"/></svg></a>
-<a class="button git" data-analytics="github_click" href="https://github.com/0xtigerclaw/skybench"><svg><use href="#github"/></svg> GitHub</a>
+<a class="button git" data-analytics="github_click" href="https://github.com/0xtigerclaw/skybench"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
 </div></header>
 
 <main>
@@ -45,7 +46,8 @@
 <article>
 <p><strong>How well can a computer-use agent turn a CV into a completed job application?</strong></p>
 <p>We built SkyBench to compare OpenAI Skydive and its alternatives on work that takes more than a few clicks. An agent has to read a CV, carry information between tabs, calculate work experience and recognize when the document leaves a question unanswered.</p>
-<p>On a Mac, <strong>OpenAI Skydive got all three applications right with a median time of 24 seconds per form.</strong> The fastest open-source agent to get all three right was Kalino with Claude Opus 5.6, at 68 seconds per form.</p>
+<p>Try the 15-field application in the <a href="https://huggingface.co/spaces/0xtigerclaw/skybench">Hugging Face Space</a> or <a href="https://huggingface.co/datasets/0xtigerclaw/skybench">explore the dataset</a> of fictional CVs, answer keys and agent runs.</p>
+<p>In our original Mac study, <strong>OpenAI Skydive got all three applications right with a median time of 24 seconds per form.</strong> The fastest open-source agent in that study to get all three right was Kalino with Claude Opus 5.6, at 68 seconds per form.</p>
 <p>In a separate Linux test, we gave ten agent and model combinations the same five CVs. <strong>DeepSeek V4.1 Flash in Kalino got four of five applications right at $0.03 per correct form.</strong> Claude Opus 5.6 in Kalino got all five right at $0.35 each. Their median times were just three seconds apart.</p>
 <p>SkyBench is an open-source companion to <a href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex</a>. We publish the tasks, scoring code and individual runs so anyone can test another agent.</p>
 <h2 id="the-task-and-why-we-chose-it">The task, and why we chose it</h2>
@@ -107,9 +109,12 @@
 <p>Across open models, basic facts were correct in 196 of 208 cases. Skills, relocation and availability were correct in 48 of 78 cases. The final drafts alone cannot tell us whether an agent missed a section while scrolling, forgot a detail or entered it incorrectly.</p>
 <p>A blank referral code also needs context. An agent can earn credit by correctly recognizing that the code is absent or by skipping the field entirely. Requiring a complete, correct draft limits how much that ambiguity affects the main result.</p>
 <h2 id="why-is-skydive-so-fast">Why is Skydive so fast?</h2>
-<p>On a Mac, six setups got every application right. Their median completion times ranged from 24 seconds for Skydive to 207 seconds for TuriX with Opus.</p>
+<p>In the original Mac study, six setups got every application right. Their median completion times ranged from 24 seconds for Skydive to 207 seconds for TuriX with Opus.</p>
 <p>Holding the model fixed gives us one clue. With Claude Opus 5.6, Kalino took 68 seconds, Freefall took 71 and TuriX took 207. Each agent decides what the model sees and how to carry out its next actions. Those choices can affect how long a task takes.</p>
 <p>Skydive does not disclose its model. Our measurements capture the whole system, so they cannot isolate how much of Skydive’s speed comes from the model, the interface or the way it executes actions.</p>
+<h3 id="how-many-fields-can-an-agent-fill-in-one-turn">How many fields can an agent fill in one turn?</h3>
+<p>The <a href="https://github.com/0xtigerclaw/skybench/pull/7">oma-use submission</a> tested two versions on the same three CVs. Version 0.6.2 asked Qwen4 for one action at a time. Version 0.6.3 could <a href="https://github.com/itskaitou/oma-use/releases/tag/v0.6.3">group up to six visible form actions</a> in a single model response, checking safety and layout changes before continuing.</p>
+<p>Both versions got 45/45 fields right. Median time fell from <a href="https://0xtigerclaw.github.io/skybench/pr-7-oma-use-1.html">49.55s</a> to <a href="https://0xtigerclaw.github.io/skybench/pr-7-oma-use-2.html">9.22s</a>, a <strong>5.37× speedup</strong>. Both runs used Omarchy Linux on an M2 Ultra running Chromium and a dedicated RTX PRO 6000 Blackwell serving Qwen4 35B A3B NVFP4. The contributor reported extra GPU load during the first batch. Isolating the effect of batching would require repeating the test under matched load with batching turned on and off.</p>
 <h2 id="test-your-own-agent">Test your own agent</h2>
 <p>You can run SkyBench with Python 3.9 or later, a browser and any agent that accepts written instructions. The benchmark uses the Python standard library. You can test a new agent without writing an integration.</p>
 <p><strong>Use an isolated desktop account.</strong> Close private windows and keep confirmations enabled. An agent can interact with other applications on the desktop, and a remote model may receive screenshots.</p>
