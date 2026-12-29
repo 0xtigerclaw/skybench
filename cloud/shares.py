@@ -1,7 +1,7 @@
 """Static share pages for accepted community PRs. Keep each release tied to its original runs.
 
-For the PNGs run python3 cloud/shares.py <scratch-folder> and capture the resulting
-HTML files at 1200x630 in Chromium after #ready appears. Commit the PNGs in docs/.
+For the PNGs run python3 cloud/shares.py <scratch-folder> followed by
+node cloud/render.cjs <scratch-folder>/*.html. Commit the PNGs in docs/.
 """
 import hashlib
 import html
@@ -66,6 +66,15 @@ def dedicated_gpu(g):
     return g.get('pr') == 7 and g['key'] == 'oma-use'
 
 
+def oma_cv(g):
+    return dedicated_gpu(g) and g['challenge'] == 'job-application'
+
+
+def oma_pair(boards):
+    versions = {r['version']: r for r in boards['community'] if oma_cv(r)}
+    return versions['0.6.2'], versions['0.6.3']
+
+
 def cost_per_success(g, plan="Plan"):
     if dedicated_gpu(g):
         return 'Local GPU†'
@@ -107,7 +116,7 @@ def score_row(g, featured=None):
 <span>{g['median']:.2f} s</span><span>{cost_per_success(g, "Subscription")}</span></div>"""
 
 
-def leaderboard(boards, featured):
+def leaderboard(boards, featured, *, both_versions=False):
     task = featured.get('task', 'Job application')
     rows = [g for g in boards.get('community', []) if g['task']==task]
     refs = reference_rows(boards)
@@ -115,6 +124,8 @@ def leaderboard(boards, featured):
         rows += [g for key, spec in PAGES.items() if spec['pr'] != featured.get('pr')
                  for g in select(boards, key, spec)]
         pool = top_agents(rows, 4, featured)
+        if both_versions:
+            pool.extend(row for row in oma_pair(boards) if row != featured)
         pool += [g for g in refs if g['key'] not in {r['key'] for r in pool}]
         pool.sort(key=lambda g: (-g['full']/g['n'], g['median']))
         return '\n'.join(score_row(g, featured) for g in pool)
@@ -126,7 +137,7 @@ def leaderboard(boards, featured):
 
 
 def table_row(key, g):
-    label = html.escape('Fasty '+g['version'] if key == 'fasty' else g['model'])
+    label = html.escape(g['agent']+' '+g['version'] if key == 'fasty' or oma_cv(g) else g['model'])
     cost = cost_per_success(g)
     return f'''<tr><th scope="row"><a href="runs.html#{g['anchor']}" data-analytics="result_runs_click">{label}&#160;↗</a></th>
 <td>{g['full']}/{g['n']}</td><td>{g['fields']}/{g['of']}</td><td>{g['median']:.2f} s</td><td>{cost}</td></tr>'''
@@ -145,26 +156,45 @@ def automatic(g):
                       "A dedicated RTX PRO 6000 workstation served Qwen4 35B A3B NVFP4 over the local network. "
                       "The agent used screenshots and visible DOM geometry. These runs do not isolate the effect of Omarchy on speed. "
                       "No API fee was reported. Hardware and electricity are excluded.")
-        if g['challenge'] == 'job-application':
-            conditions += (" Both versions used the same three CVs. The author reports background GPU load "
-                           "during the first batch and added action batching in 0.6.3.")
     return dict(name=name, pr=g['pr'], detail=g['version']+' · '+model,
                 badge=name+' '+g['version'][:24]+' · '+g['task'], post=post, chip=g['chip'],
                 conditions=conditions)
 
 
-def card(boards, spec, g):
+def comparison(boards):
+    first, last = oma_pair(boards)
+    before, after = first['median'], last['median']
+    return dict(before=f'{before:.2f}', after=f'{after:.2f}', ratio=f'{before/after:.2f}×',
+                percent=f'{100*after/before:.2f}')
+
+
+def card(boards, spec, g, *, portrait=False):
     task, platform = g.get('task', 'Job application'), g.get('platform', 'macOS')
     text = ('Same three CVs. Hardware and browsers differ.' if task=='Job application' else
             'Skydive was tested on the job application only.')
-    scores = leaderboard(boards, g)
+    paired = oma_cv(g) and not portrait
+    scores = leaderboard(boards, g, both_versions=paired)
     hardware = ''
     if 'Local GPU†' in scores:
         hardware = ('<small><b>† oma-use on Omarchy Linux</b> · M2 Ultra (Chromium) + dedicated RTX PRO 6000 (Qwen4). '
                     'Hardware and power excluded.</small>')
+    title = html.escape(spec['name'])
+    detail = html.escape(spec['detail']) + ' · ' + ('Omarchy Linux' if dedicated_gpu(g) else html.escape(platform))
+    feature = ''
+    if oma_cv(g):
+        numbers = comparison(boards)
+        title = 'oma-use · {before}s → {after}s'.format(**numbers)
+        detail = '{ratio} faster · Up to 6 actions per model turn, up from 1'.format(**numbers)
+        text = 'Same three CVs. Hardware varies. The first oma-use batch had extra GPU load.'
+        if portrait:
+            title = 'Same model.<br>Same hardware.<br>{ratio} faster'.format(**numbers)
+            detail = 'oma-use · Job application · Three fictional CVs'
+            feature = (DOCS.parent/'cloud/oma-comparison.html').read_text().format(docs=DOCS.as_uri(), **numbers)
+            hardware = '<small><b>†</b> Local inference. No API fee reported. Hardware and electricity costs excluded.</small>'
+            text = 'Same three CVs. Agents used different hardware and browsers.'
     return (DOCS.parent/'cloud/share-card.html').read_text().format(
-        name=html.escape(spec['name']), detail=html.escape(spec['detail']),
-        docs=DOCS.as_uri(), task=task, platform='Omarchy Linux' if dedicated_gpu(g) else html.escape(platform), note=text,
+        name=title, detail=detail, feature=feature, layout='paired' if paired else '',
+        docs=DOCS.as_uri(), task=task, note=text,
         scores=scores, hardware_note=hardware)
 
 
@@ -183,6 +213,17 @@ def publish(boards, masthead, stylesheet, analytics, footer):
             hardware = 'Omarchy Linux · M2 Ultra + RTX PRO 6000'
             project = ('<a href="https://github.com/itskaitou/oma-use">oma-use ↗</a> · '
                        '<a href="https://omarchy.org/manual/ai/">Omarchy ↗</a> · ')
+        if oma_cv(g):
+            rows = oma_pair(boards)
+            numbers = comparison(boards)
+            spec['post'] = ('oma-use on SkyBench with local Qwen4 35B. Median time fell from {before}s to {after}s '
+                            '({ratio} faster). Both got 45/45 fields right on the same three CVs. '
+                            'Version 0.6.3 batches up to six actions per turn. The first batch had extra GPU load.').format(**numbers)
+            spec['conditions'] += (' Both versions got 45/45 fields right on the same three CVs. Median time fell from '
+                                   '{before}s to {after}s ({ratio} faster). Version 0.6.2 took one action per model turn. '
+                                   'Version 0.6.3 can group up to six visible form actions per turn. The first batch '
+                                   'had extra GPU load, so we cannot attribute the full speedup to batching.').format(**numbers)
+            project += '<a href="https://github.com/itskaitou/oma-use/releases/tag/v0.6.3">Release notes ↗</a> · '
         if 'project' in spec:
             project = f'<a href="https://github.com/{spec["project"]}">{name} ↗</a> · '
         if key == 'openskydive':
@@ -208,7 +249,7 @@ def publish(boards, masthead, stylesheet, analytics, footer):
                           'Read a fictional CV and save a job application with all 15 fields correct. Leave unknown answers blank.'),
             caveat=('Three scenarios are too few to predict performance on new bookings.' if jump else
                     'Three CVs are too few to predict performance on new applications.'),
-            column='Version' if key=='fasty' else 'Model',
+            column='Version' if key=='fasty' or oma_cv(g) else 'Model',
             table='\n'.join(table_row(key, row) for row in rows),
             other=''.join(f'<a href="{k}.html">{s["name"]} →</a>' for k,s in PAGES.items() if k!=key)))
 
@@ -219,6 +260,9 @@ if __name__ == '__main__':
     data = json.loads((DOCS/'data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
     for g in data.get('community', []):
         (out/(g['share']+'.html')).write_text(card(data, automatic(g), g))
+    if any(oma_cv(g) for g in data.get('community', [])):
+        _, latest = oma_pair(data)
+        (out/'skybench-community.html').write_text(card(data, automatic(latest), latest, portrait=True))
     for key, spec in PAGES.items():
         g = select(data, key, spec)[0]
         (out/f'{key}.html').write_text(card(data, spec, g))

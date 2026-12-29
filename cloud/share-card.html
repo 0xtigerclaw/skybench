@@ -12,6 +12,7 @@ section{{padding:0 36px}}
 .line b{{font-weight:700;color:var(--ink);font-size:34px;letter-spacing:-.036em}}
 .score{{display:grid;grid-template-columns:229px 225px 103px 110px 106px 140px 1fr;align-items:center;padding:0 17px;height:43px;border-bottom:1px solid #dce6f2;font-size:23px;font-weight:520;font-variant-numeric:tabular-nums}}
 .score b{{font-weight:660}}
+.paired .score:not(.head){{height:37px}}
 .score span:nth-child(n+4){{text-align:right}}
 .score.head{{height:40px;background:#f1f5fa;font-size:21px;color:#415574;font-weight:620;border-radius:10px 10px 0 0}}
 .score.focus{{background:#e3f1ff;box-shadow:inset 6px 0 #1763c7;color:#0a50a8;font-weight:680}}
@@ -26,8 +27,9 @@ h1,.top p{{max-width:710px}}
 .note b{{color:#1763c7}}
 </style>
 <div class="top"><div class="brand"><img src="{docs}/mark.svg" width="33" height="33" alt="">SkyBench</div>
-<h1>{name}<span>.</span></h1><p>{detail} · {platform}</p></div>
-<section><div class="line"><b>Community leaderboard</b><span>{task}</span></div>
+<h1>{name}<span>.</span></h1><p>{detail}</p></div>
+{feature}
+<section class="{layout}"><div class="line"><b>Community leaderboard</b><span>{task}</span></div>
 <div class="score head"><span>Agent</span><span>Model</span><span>OS</span><span>Correct</span><span>Fields</span><span>Median</span><span>Cost / success</span></div>
 {scores}
 <div class="note">{hardware_note}<small><b>*</b> Community submission. {note}</small></div></section>

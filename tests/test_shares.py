@@ -16,6 +16,31 @@ BASE = 'https://0xtigerclaw.github.io/skybench/'
 
 
 class CommunityShares(unittest.TestCase):
+    def test_oma_comparison(self):
+        tools = runpy.run_path(str(DOCS.parent/'cloud/shares.py'))
+        data = json.loads((DOCS/'data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
+        pair = tools['oma_pair'](data)
+        medians = []
+        for g in pair:
+            self.assertEqual(sorted(a['seed'] for a in g['attempts']), [2,4,5])
+            self.assertEqual((g['full'],g['fields'],g['of']), (3,45,45))
+            medians.append(statistics.median(a['seconds'] for a in g['attempts']))
+        ratio = f'{medians[0]/medians[1]:.2f}×'
+        for g in pair:
+            page = (DOCS/(g['share']+'.html')).read_text()
+            card = tools['card'](data,tools['automatic'](g),g)
+            for row, median in zip(pair, medians):
+                self.assertIn('runs.html#'+row['anchor'], page)
+                self.assertIn(f'{median:.2f} s', page)
+                self.assertIn('oma-use '+row['version'],card)
+            for text in (page,card):
+                self.assertIn(ratio, text)
+                self.assertIn('extra GPU load', text)
+        readme = (DOCS.parent/'README.md').read_text()
+        self.assertIn(ratio,readme)
+        self.assertIn('(docs/skybench-community.png)',readme)
+        self.assertEqual(struct.unpack('>II',(DOCS/'skybench-community.png').read_bytes()[16:24]), (1200,1350))
+
     def test_graphic_leaderboard(self):
         tools = runpy.run_path(str(DOCS.parent/'cloud/shares.py'))
         data = json.loads((DOCS/'data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
