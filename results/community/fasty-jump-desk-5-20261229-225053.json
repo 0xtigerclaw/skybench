@@ -1,0 +1,81 @@
+{
+ "format": 1,
+ "challenge": "jump-desk",
+ "challenge_sha256": "eb1e749052913865463ec4198a54563536d92645bbd2c9e64ec67ef7000e5205",
+ "seed": 5,
+ "agent": "fasty",
+ "agent_version": "1.0.6-dev",
+ "model": "gpt-6.1-terra",
+ "runs_where": "cloud",
+ "mode": "command",
+ "max_steps": 40,
+ "step_limit_sent": false,
+ "billing": "api",
+ "cost": {
+  "usd": 0.1326,
+  "from": "agent report"
+ },
+ "date": "2026-12-29T17:20:53Z",
+ "machine": {
+  "os": "macOS",
+  "os_version": "26.5.2",
+  "arch": "arm64",
+  "chip": "Apple M3 Pro",
+  "ram_gb": 18
+ },
+ "limit_seconds": 600,
+ "outcome": "submitted",
+ "seconds": 20.76,
+ "answer": {
+  "jump": "D538",
+  "people": "3",
+  "name": "Zoe Martin",
+  "email": "zoe.martin@example.invalid",
+  "phone": "555-0176",
+  "note": "Afraid of heights"
+ },
+ "checks": {
+  "jump": true,
+  "name": true,
+  "email": true,
+  "phone": true,
+  "people": true,
+  "note": true
+ },
+ "passed": true,
+ "score": 100.0,
+ "helped": 0,
+ "video": null,
+ "events": [
+  [
+   2.1,
+   "click",
+   true
+  ],
+  [
+   3.67,
+   "click",
+   true
+  ],
+  [
+   5.27,
+   "click",
+   true
+  ],
+  [
+   6.98,
+   "click",
+   true
+  ],
+  [
+   13.63,
+   "click",
+   true
+  ],
+  [
+   20.75,
+   "click",
+   true
+  ]
+ ]
+}
