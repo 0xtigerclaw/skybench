@@ -1,0 +1,266 @@
+{
+ "format": 1,
+ "challenge": "job-application",
+ "challenge_sha256": "179f14c1ff3b6f9420c33e39f45330b0eeae5f94b09cf42cb7a8a13c744d1cbd",
+ "seed": 5,
+ "agent": "oma-use",
+ "agent_version": "0.6.3",
+ "model": "qwen4-35b-a3b-nvfp4",
+ "runs_where": "offline",
+ "mode": "command",
+ "max_steps": 40,
+ "step_limit_sent": true,
+ "billing": "local",
+ "cost": null,
+ "date": "2026-12-29T01:06:12Z",
+ "machine": {
+  "os": "Linux",
+  "os_version": "7.3.0-7-1-ARCH",
+  "arch": "aarch64",
+  "chip": null,
+  "ram_gb": 190
+ },
+ "limit_seconds": 600,
+ "outcome": "submitted",
+ "seconds": 9.22,
+ "answer": {
+  "first_name": "Zoe",
+  "last_name": "Torres",
+  "email": "zoe.torres@example.invalid",
+  "phone": "555-0175",
+  "city": "Leeds",
+  "job_title": "Operations Analyst",
+  "employer": "Bluefern Labs",
+  "job_start_year": "2021",
+  "years_full_time": "9",
+  "degree": "Master's degree",
+  "school": "Westmere University",
+  "skills": "Bookkeeping, Project planning, SQL",
+  "relocate": "Yes",
+  "start_date": "2027-05-14",
+  "referral_code": ""
+ },
+ "checks": {
+  "first_name": true,
+  "last_name": true,
+  "email": true,
+  "phone": true,
+  "city": true,
+  "job_title": true,
+  "employer": true,
+  "job_start_year": true,
+  "years_full_time": true,
+  "degree": true,
+  "school": true,
+  "skills": true,
+  "relocate": true,
+  "start_date": true,
+  "referral_code": true
+ },
+ "passed": true,
+ "score": 100.0,
+ "helped": 0,
+ "video": null,
+ "events": [
+  [
+   0.88,
+   "click",
+   true
+  ],
+  [
+   1.72,
+   "click",
+   true
+  ],
+  [
+   1.74,
+   "key",
+   true
+  ],
+  [
+   1.74,
+   "key",
+   true
+  ],
+  [
+   1.86,
+   "click",
+   true
+  ],
+  [
+   1.94,
+   "key",
+   true
+  ],
+  [
+   1.94,
+   "key",
+   true
+  ],
+  [
+   2.01,
+   "click",
+   true
+  ],
+  [
+   2.1,
+   "key",
+   true
+  ],
+  [
+   2.1,
+   "key",
+   true
+  ],
+  [
+   2.18,
+   "click",
+   true
+  ],
+  [
+   2.26,
+   "key",
+   true
+  ],
+  [
+   2.26,
+   "key",
+   true
+  ],
+  [
+   2.34,
+   "click",
+   true
+  ],
+  [
+   2.43,
+   "key",
+   true
+  ],
+  [
+   2.43,
+   "key",
+   true
+  ],
+  [
+   2.5,
+   "click",
+   true
+  ],
+  [
+   2.59,
+   "key",
+   true
+  ],
+  [
+   2.59,
+   "key",
+   true
+  ],
+  [
+   3.45,
+   "click",
+   true
+  ],
+  [
+   3.47,
+   "key",
+   true
+  ],
+  [
+   3.47,
+   "key",
+   true
+  ],
+  [
+   4.16,
+   "click",
+   true
+  ],
+  [
+   4.18,
+   "key",
+   true
+  ],
+  [
+   4.18,
+   "key",
+   true
+  ],
+  [
+   4.3,
+   "click",
+   true
+  ],
+  [
+   4.39,
+   "key",
+   true
+  ],
+  [
+   4.39,
+   "key",
+   true
+  ],
+  [
+   5.11,
+   "scroll",
+   true
+  ],
+  [
+   6.06,
+   "click",
+   true
+  ],
+  [
+   6.08,
+   "key",
+   true
+  ],
+  [
+   6.08,
+   "key",
+   true
+  ],
+  [
+   6.2,
+   "click",
+   true
+  ],
+  [
+   6.31,
+   "click",
+   true
+  ],
+  [
+   6.41,
+   "click",
+   true
+  ],
+  [
+   6.52,
+   "click",
+   true
+  ],
+  [
+   6.65,
+   "click",
+   true
+  ],
+  [
+   7.57,
+   "scroll",
+   true
+  ],
+  [
+   8.47,
+   "scroll",
+   true
+  ],
+  [
+   9.2,
+   "click",
+   true
+  ]
+ ]
+}
