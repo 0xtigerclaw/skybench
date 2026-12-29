@@ -1081,6 +1081,49 @@ const boards = {
   ],
   "communityMac": [
     {
+      "agent": "Fasty",
+      "version": "1.0.4",
+      "model": "GPT-6.1 Terra",
+      "open": false,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "full": 3,
+      "n": 3,
+      "fields": 45,
+      "of": 45,
+      "seconds": 14,
+      "total": 0.2086,
+      "cost": 0.0361,
+      "key": "fasty",
+      "attempts": [
+        {
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 24.8,
+          "cost_usd": 0.1365,
+          "file": "results/community/fasty-job-application-2-20261229-031751.json"
+        },
+        {
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 13.82,
+          "cost_usd": 0.0361,
+          "file": "results/community/fasty-job-application-4-20261229-031853.json"
+        },
+        {
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 12.99,
+          "cost_usd": 0.036,
+          "file": "results/community/fasty-job-application-5-20261229-031939.json"
+        }
+      ],
+      "versioned": true
+    },
+    {
       "agent": "Moonwalk",
       "version": "0.1.0 build 799",
       "model": "GPT-6.2 Sol",
@@ -1121,6 +1164,49 @@ const boards = {
           "file": "results/community/moonwalk-job-application-5-20261227-140233.json"
         }
       ]
+    },
+    {
+      "agent": "Fasty",
+      "version": "1.0.3",
+      "model": "GPT-6.1 Terra",
+      "open": false,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "full": 3,
+      "n": 3,
+      "fields": 45,
+      "of": 45,
+      "seconds": 29,
+      "total": 0.34550000000000003,
+      "cost": 0.1078,
+      "key": "fasty",
+      "attempts": [
+        {
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 28.84,
+          "cost_usd": 0.1324,
+          "file": "results/community/fasty-job-application-2-20261229-005711.json"
+        },
+        {
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 25.65,
+          "cost_usd": 0.1078,
+          "file": "results/community/fasty-job-application-4-20261229-005939.json"
+        },
+        {
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 29.94,
+          "cost_usd": 0.1053,
+          "file": "results/community/fasty-job-application-5-20261229-010213.json"
+        }
+      ],
+      "versioned": true
     },
     {
       "agent": "openSkydive",
@@ -2217,6 +2303,368 @@ const boards = {
           3
         ]
       ]
+    }
+  ],
+  "community": [
+    {
+      "key": "oma-use",
+      "agent": "oma-use",
+      "model": "Qwen4 35B NVFP4",
+      "version": "0.6.2",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "aarch64",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 7,
+      "share": "pr-7-oma-use-1",
+      "anchor": "pr-7-oma-use-1",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 50,
+      "median": 49.55,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/oma-use-job-application-2-20261228-085553.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 49.55,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-job-application-4-20261228-085655.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 57.38,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-job-application-5-20261228-085746.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 45.67,
+          "cost_usd": ""
+        }
+      ]
+    },
+    {
+      "key": "oma-use",
+      "agent": "oma-use",
+      "model": "Qwen4 35B NVFP4",
+      "version": "0.6.3",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "aarch64",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 7,
+      "share": "pr-7-oma-use-2",
+      "anchor": "pr-7-oma-use-2",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 9,
+      "median": 9.22,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/oma-use-job-application-2-20261228-170547.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 11.0,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-job-application-4-20261228-170559.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 7.37,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-job-application-5-20261228-170612.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 9.22,
+          "cost_usd": ""
+        }
+      ]
+    },
+    {
+      "key": "oma-use",
+      "agent": "oma-use",
+      "model": "Qwen4 35B NVFP4",
+      "version": "0.6.3",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "aarch64",
+      "task": "Parachute booking",
+      "challenge": "jump-desk",
+      "pr": 7,
+      "share": "pr-7-oma-use-3",
+      "anchor": "pr-7-oma-use-3",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        6,
+        6,
+        6
+      ],
+      "fields": 18,
+      "of": 18,
+      "seconds": 12,
+      "median": 12.42,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/oma-use-jump-desk-2-20261228-170630.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 14.14,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-jump-desk-4-20261228-170646.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 12.42,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-jump-desk-5-20261228-170658.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 7.44,
+          "cost_usd": ""
+        }
+      ]
+    },
+    {
+      "key": "oma-use",
+      "agent": "oma-use",
+      "model": "Qwen4 35B NVFP4",
+      "version": "0.6.3",
+      "versioned": true,
+      "platform": "Linux",
+      "chip": "aarch64",
+      "task": "The Planted Line",
+      "challenge": "planted-line",
+      "pr": 7,
+      "share": "pr-7-oma-use-4",
+      "anchor": "pr-7-oma-use-4",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 8,
+      "median": 8.21,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/oma-use-planted-line-2-20261228-170710.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 8.64,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-planted-line-4-20261228-170722.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 7.67,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/oma-use-planted-line-5-20261228-170734.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 8.21,
+          "cost_usd": ""
+        }
+      ]
+    },
+    {
+      "key": "magic-cursor-apprentice",
+      "agent": "Magic Cursor Apprentice",
+      "model": "Claude Sonnet 5.6",
+      "version": "2.3.2-dev.40d3dff",
+      "versioned": true,
+      "platform": "Windows",
+      "chip": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 8,
+      "share": "pr-8-magic-cursor-apprentice-1",
+      "anchor": "pr-8-magic-cursor-apprentice-1",
+      "where": "cloud",
+      "billing": "unknown",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 71,
+      "median": 71.02,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-2-20261229-114732.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 80.36,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-4-20261229-114909.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 71.02,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-5-20261229-115032.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 56.92,
+          "cost_usd": ""
+        }
+      ],
+      "controller": "Hermes \u00b7 Auto"
+    },
+    {
+      "key": "magic-cursor-apprentice",
+      "agent": "Magic Cursor Apprentice",
+      "model": "Claude Haiku 5.5",
+      "version": "2.3.2-dev.40d3dff",
+      "versioned": true,
+      "platform": "Windows",
+      "chip": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 8,
+      "share": "pr-8-magic-cursor-apprentice-2",
+      "anchor": "pr-8-magic-cursor-apprentice-2",
+      "where": "cloud",
+      "billing": "unknown",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 56,
+      "median": 56.25,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-2-20261229-122645.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 56.25,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-4-20261229-122814.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 56.36,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-5-20261229-122939.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 52.8,
+          "cost_usd": ""
+        }
+      ],
+      "controller": "Claude Code \u00b7 Take over"
+    },
+    {
+      "key": "magic-cursor-apprentice",
+      "agent": "Magic Cursor Apprentice",
+      "model": "Claude Sonnet 5.6",
+      "version": "2.3.2-dev.40d3dff-toolsearch",
+      "versioned": true,
+      "platform": "Windows",
+      "chip": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 8,
+      "share": "pr-8-magic-cursor-apprentice-3",
+      "anchor": "pr-8-magic-cursor-apprentice-3",
+      "where": "cloud",
+      "billing": "unknown",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 68,
+      "median": 68.28,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-2-20261229-125857.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 68.28,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-4-20261229-130009.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 44.83,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/magic-cursor-apprentice-job-application-5-20261229-130149.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 71.88,
+          "cost_usd": ""
+        }
+      ],
+      "controller": "Claude Code \u00b7 Auto"
     }
   ]
 };

@@ -1,0 +1,198 @@
+{
+ "format": 1,
+ "challenge": "jump-desk",
+ "challenge_sha256": "eb1e749052913865463ec4198a54563536d92645bbd2c9e64ec67ef7000e5205",
+ "seed": 2,
+ "agent": "oma-use",
+ "agent_version": "0.6.3",
+ "model": "qwen4-35b-a3b-nvfp4",
+ "runs_where": "offline",
+ "mode": "command",
+ "max_steps": 40,
+ "step_limit_sent": true,
+ "billing": "local",
+ "cost": null,
+ "date": "2026-12-29T01:06:30Z",
+ "machine": {
+  "os": "Linux",
+  "os_version": "7.3.0-7-1-ARCH",
+  "arch": "aarch64",
+  "chip": null,
+  "ram_gb": 190
+ },
+ "limit_seconds": 600,
+ "outcome": "submitted",
+ "seconds": 14.14,
+ "answer": {
+  "jump": "F401",
+  "people": "2",
+  "name": "Priya Raman",
+  "email": "priya.raman@example.invalid",
+  "phone": "555-0196",
+  "note": "Left knee brace"
+ },
+ "checks": {
+  "jump": true,
+  "name": true,
+  "email": true,
+  "phone": true,
+  "people": true,
+  "note": true
+ },
+ "passed": true,
+ "score": 100.0,
+ "helped": 0,
+ "video": null,
+ "events": [
+  [
+   0.65,
+   "click",
+   true
+  ],
+  [
+   1.29,
+   "click",
+   true
+  ],
+  [
+   2.01,
+   "click",
+   true
+  ],
+  [
+   3.14,
+   "click",
+   true
+  ],
+  [
+   4.04,
+   "click",
+   true
+  ],
+  [
+   4.69,
+   "click",
+   true
+  ],
+  [
+   5.52,
+   "click",
+   true
+  ],
+  [
+   6.32,
+   "click",
+   true
+  ],
+  [
+   6.96,
+   "click",
+   true
+  ],
+  [
+   7.71,
+   "click",
+   true
+  ],
+  [
+   8.68,
+   "click",
+   true
+  ],
+  [
+   9.74,
+   "click",
+   true
+  ],
+  [
+   10.5,
+   "click",
+   true
+  ],
+  [
+   11.43,
+   "click",
+   true
+  ],
+  [
+   12.83,
+   "click",
+   true
+  ],
+  [
+   12.85,
+   "key",
+   true
+  ],
+  [
+   12.85,
+   "key",
+   true
+  ],
+  [
+   12.98,
+   "click",
+   true
+  ],
+  [
+   13.07,
+   "key",
+   true
+  ],
+  [
+   13.07,
+   "key",
+   true
+  ],
+  [
+   13.14,
+   "click",
+   true
+  ],
+  [
+   13.23,
+   "key",
+   true
+  ],
+  [
+   13.23,
+   "key",
+   true
+  ],
+  [
+   13.3,
+   "click",
+   true
+  ],
+  [
+   13.38,
+   "key",
+   true
+  ],
+  [
+   13.38,
+   "key",
+   true
+  ],
+  [
+   13.45,
+   "click",
+   true
+  ],
+  [
+   13.54,
+   "key",
+   true
+  ],
+  [
+   13.54,
+   "key",
+   true
+  ],
+  [
+   14.11,
+   "click",
+   true
+  ]
+ ]
+}

@@ -50,6 +50,7 @@ h2{font-size:clamp(27px,2.2vw,34px);line-height:1.2;letter-spacing:-.031em}
 select{appearance:none;width:207px;padding:0 32px 0 40px;height:39px}
 .switch{padding:3px;background:#f2f5f9;box-shadow:none;border-color:var(--line);height:41px}
 .switch button{display:flex;align-items:center;justify-content:center;gap:6px;height:100%;width:91px;border-radius:6px;color:var(--grey);border:1px solid transparent}
+#windows{width:108px}
 .switch svg,.platform-label svg{stroke:none;shape-rendering:crispEdges}
 .switch button:hover{background:#fff;color:var(--ink)}
 .switch [aria-pressed=true],.switch [aria-pressed=true]:hover{background:var(--ink);color:white}
@@ -186,12 +187,11 @@ h1{font-size:49px}
 #leaderboard .jump{top:7px}
 #leaderboard .toolbar{align-items:flex-start;flex-direction:column;gap:15px}
 .controls{width:100%;justify-content:space-between;gap:8px;font-size:13px}
-.switch svg{display:none}
+.switch svg{width:16px;height:16px}
 .platform-label{gap:7px;padding:7px 12px;min-height:46px;font-size:12px}
 .platform-label strong{font-size:18px}
 .platform-label svg{width:24px;height:24px}
 .platform-label .browser{padding-left:7px}
-.switch button{width:55px}#all{width:38px}
 select{width:180px;padding:0 19px 0 33px}.picker svg{left:9px;width:16px}.picker svg:last-child{right:7px}
 .meta,.caption,.limit,.context{font-size:13px}.meta{margin:13px 0}
 .meta span,.num,#scores thead th:first-child,.time{display:none}
@@ -233,7 +233,6 @@ strong.metric{font-size:14px;color:var(--ink)}
 @media(max-width:415px){
 .mast .git span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mast{gap:10px}.directory svg,.actions .button svg{display:none}
-.switch button{width:50px}#all{width:34px}
 select{width:155px;padding-left:12px}.picker svg:first-child{display:none}
 .actions .button{padding:7px 11px}
 #scores tr>:nth-child(2){padding-left:9px}
@@ -252,6 +251,22 @@ select{width:155px;padding-left:12px}.picker svg:first-child{display:none}
 #community-mac .counts{display:none}
 .platform-label .browser{display:none}
 .controls{font-size:12px;gap:4px}
-.switch button{width:45px}#all{width:31px}
 select{width:149px;padding-left:7px}
 }
+#scores [data-os=windows],#scores [data-os=other]{--band:#e2f6ee;--accent:#167a58;--title:#11543e;--rule:#b0dfcf}
+@media(max-width:890px){
+.controls{gap:8px}.switch button{width:76px;gap:4px}#all{width:38px}#windows{width:94px}
+}
+@media(max-width:890px) and (min-width:721px){
+.controls{font-size:13px}
+.picker select{width:178px;padding-left:32px;padding-right:20px}.picker svg{left:8px}.picker svg:last-child{right:6px}
+}
+@media(max-width:540px){
+.controls{flex-direction:column;align-items:stretch;gap:8px}
+.picker select,.switch{width:100%}
+.switch button,#all,#windows{width:auto;flex:auto}
+.platform-label{flex-wrap:wrap}
+}
+#scores tr[id]{scroll-margin-top:70px}
+#scores tr[id] .agent div,#scores tr[id] .model,.runlog article h3{overflow-wrap:anywhere}
+.platform-label .browser:empty{display:none}

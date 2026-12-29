@@ -6,7 +6,7 @@ We built SkyBench to compare OpenAI Skydive and its alternatives on work that ta
 
 Try the 15-field application in the [Hugging Face Space](https://huggingface.co/spaces/0xtigerclaw/skybench) or [explore the dataset](https://huggingface.co/datasets/0xtigerclaw/skybench) of fictional CVs, answer keys and agent runs.
 
-On a Mac, **OpenAI Skydive got all three applications right with a median time of 24 seconds per form.** The fastest open-source agent to get all three right was Kalino with Claude Opus 5.6, at 68 seconds per form.
+In our original Mac study, **OpenAI Skydive got all three applications right with a median time of 24 seconds per form.** The fastest open-source agent in that study to get all three right was Kalino with Claude Opus 5.6, at 68 seconds per form.
 
 In a separate Linux test, we gave ten agent and model combinations the same five CVs. **DeepSeek V4.1 Flash in Kalino got four of five applications right at $0.03 per correct form.** Claude Opus 5.6 in Kalino got all five right at $0.35 each. Their median times were just three seconds apart.
 
@@ -15,13 +15,23 @@ SkyBench is an open-source companion to [SkyIndex](https://0xtigerclaw.github.io
 <!-- github-preview -->
 [**Test a new variant**](CONTRIBUTING.md) · [Read the full report](https://0xtigerclaw.github.io/skybench/readme.html) · [Download the run data](https://raw.githubusercontent.com/0xtigerclaw/skybench/main/results/runs.csv)
 
-**[Community result](RESULTS.md) on macOS.** [openSkydive](https://github.com/ThinkFlowLab/openSkydive) with Qwen4 35B got all 45 fields right across three applications in Safari. [Nullius](https://github.com/ThinkFlowLab/nullius) ran the [patched build](https://github.com/ThinkFlowLab/openSkydive/pull/798) on an M5 Max. Median time was 35.7 seconds per application. Model cost averaged $0.0052 per application.
+### Community results · Same model, same hardware, 5.37× faster
+
+[oma-use](https://github.com/itskaitou/oma-use) cut median time from [49.55s in 0.6.2](https://0xtigerclaw.github.io/skybench/pr-7-oma-use-1.html) to [9.22s in 0.6.3](https://0xtigerclaw.github.io/skybench/pr-7-oma-use-2.html). Both versions got **45/45 fields right on the same three CVs**. The new harness can execute up to six form actions per model turn, up from one. The first batch also ran under background GPU load, so the runs can't tell us how much of the speedup came from batching.
+
+Both machines ran Omarchy Linux. An M2 Ultra ran the agent and Chromium. A dedicated RTX PRO 6000 Blackwell served Qwen4 35B A3B NVFP4 over the local network. [Setup and run files](https://github.com/0xtigerclaw/skybench/pull/7)
+
+[![SkyBench community results. With local Qwen4 35B, oma-use completed three applications in a median 9.22s, down from 49.55s. The first batch had extra GPU load. Hardware and browsers differ across agents.](docs/skybench-community.png)](https://0xtigerclaw.github.io/skybench/pr-7-oma-use-2.html)
+
+**Can you get all three right with a median under 10 seconds on consumer hardware?** [Run the benchmark](CONTRIBUTING.md) and open a PR with your hardware, model and all three attempts.
+
+**On macOS**, [openSkydive](https://github.com/ThinkFlowLab/openSkydive) with Qwen4 35B got all 45 fields right across three applications in Safari. [Nullius](https://github.com/ThinkFlowLab/nullius) ran the [patched build](https://github.com/ThinkFlowLab/openSkydive/pull/798) on an M5 Max. Median time was 35.7 seconds per application. Model cost averaged $0.0052 per application. [All community results](RESULTS.md)
 
 <p align="center">
   <a href="https://0xtigerclaw.github.io/skybench/" title="Open the interactive SkyBench leaderboard"><img src="docs/expand.svg" width="248" height="48" alt="Expand to full page"></a>
 </p>
 
-[![SkyBench results. In Kalino on Linux, DeepSeek got 4 of 5 forms right at $0.03 per success and Opus got 5 of 5 at $0.35. On Mac, Skydive had a median time of 24 seconds.](docs/skybench-results.png)](https://0xtigerclaw.github.io/skybench/)
+[Original study graphic · Linux costs and Mac timings](docs/skybench-results.png)
 <!-- /github-preview -->
 
 **Contents:** [The task](#the-task-and-why-we-chose-it) · [What we found](#what-we-found) · [Which one to use](#which-one-to-use) · [Inside the task](#inside-the-task) · [Results](#results) · [Each model](#what-each-model-did-well) · [Why Skydive is fast](#why-is-skydive-so-fast) · [Test your own agent](#test-your-own-agent) · [Run it on Modal](#run-it-on-modal) · [Scoring](#how-it-is-scored) · [Limits](#limits) · [Check our work](#check-our-work) · [What is in this folder](#what-is-in-this-folder)
@@ -227,11 +237,17 @@ A blank referral code also needs context. An agent can earn credit by correctly 
 
 ## Why is Skydive so fast?
 
-On a Mac, six setups got every application right. Their median completion times ranged from 24 seconds for Skydive to 207 seconds for TuriX with Opus.
+In the original Mac study, six setups got every application right. Their median completion times ranged from 24 seconds for Skydive to 207 seconds for TuriX with Opus.
 
 Holding the model fixed gives us one clue. With Claude Opus 5.6, Kalino took 68 seconds, Freefall took 71 and TuriX took 207. Each agent decides what the model sees and how to carry out its next actions. Those choices can affect how long a task takes.
 
 Skydive does not disclose its model. Our measurements capture the whole system, so they cannot isolate how much of Skydive’s speed comes from the model, the interface or the way it executes actions.
+
+### How many fields can an agent fill in one turn?
+
+The [oma-use submission](https://github.com/0xtigerclaw/skybench/pull/7) tested two versions on the same three CVs. Version 0.6.2 asked Qwen4 for one action at a time. Version 0.6.3 could [group up to six visible form actions](https://github.com/itskaitou/oma-use/releases/tag/v0.6.3) in a single model response, checking safety and layout changes before continuing.
+
+Both versions got 45/45 fields right. Median time fell from [49.55s](https://0xtigerclaw.github.io/skybench/pr-7-oma-use-1.html) to [9.22s](https://0xtigerclaw.github.io/skybench/pr-7-oma-use-2.html), a **5.37× speedup**. Both runs used Omarchy Linux on an M2 Ultra running Chromium and a dedicated RTX PRO 6000 Blackwell serving Qwen4 35B A3B NVFP4. The contributor reported extra GPU load during the first batch. Isolating the effect of batching would require repeating the test under matched load with batching turned on and off.
 
 ## Test your own agent
 

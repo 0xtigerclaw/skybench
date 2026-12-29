@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<link rel="stylesheet" href="{docs}/site.css">
+<style>
+body{{width:1200px;height:630px;background:white;letter-spacing:-.023em;line-height:1.15}}
+.top{{background:#eef9ff url({docs}/sky.svg) right center/auto 100% no-repeat;height:154px;padding:17px 46px;border-bottom:1px solid #c7dfee}}
+.brand{{font-size:29px;gap:9px;line-height:1}}
+h1{{font-size:56px;margin:5px 0 4px;letter-spacing:-.05em}}
+p{{font-size:25px;font-weight:550;color:#354b67}}
+section{{padding:0 36px}}
+.line{{display:flex;justify-content:space-between;align-items:center;font-weight:550;font-size:24px;color:#425977;height:60px;padding:3px 12px 0}}
+.line b{{font-weight:700;color:var(--ink);font-size:34px;letter-spacing:-.036em}}
+.score{{display:grid;grid-template-columns:229px 225px 103px 110px 106px 140px 1fr;align-items:center;padding:0 17px;height:43px;border-bottom:1px solid #dce6f2;font-size:23px;font-weight:520;font-variant-numeric:tabular-nums}}
+.score b{{font-weight:660}}
+.paired .score:not(.head){{height:37px}}
+.score span:nth-child(n+4){{text-align:right}}
+.score.head{{height:40px;background:#f1f5fa;font-size:21px;color:#415574;font-weight:620;border-radius:10px 10px 0 0}}
+.score.focus{{background:#e3f1ff;box-shadow:inset 6px 0 #1763c7;color:#0a50a8;font-weight:680}}
+small{{display:block;padding:0 12px;font-size:19px;font-weight:510;color:#465c78}}
+.score>*,h1,.top p,.line span{{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+h1,.top p{{max-width:710px}}
+.line span{{max-width:600px}}
+.score>*:nth-child(-n+2){{padding-right:10px}}
+.score sup{{font-size:17px;color:#1763c7;vertical-align:top;margin-left:2px}}
+.reference{{height:42px;display:flex;align-items:center;font-size:23px;font-weight:650;background:#f1f5fa;color:#405878;padding:0 17px;margin-top:8px}}
+.note{{position:absolute;bottom:12px;left:36px;right:36px;display:grid;gap:5px}}
+.note b{{color:#1763c7}}
+</style>
+<div class="top"><div class="brand"><img src="{docs}/mark.svg" width="33" height="33" alt="">SkyBench</div>
+<h1>{name}<span>.</span></h1><p>{detail}</p></div>
+{feature}
+<section class="{layout}"><div class="line"><b>Community leaderboard</b><span>{task}</span></div>
+<div class="score head"><span>Agent</span><span>Model</span><span>OS</span><span>Correct</span><span>Fields</span><span>Median</span><span>Cost / success</span></div>
+{scores}
+<div class="note">{hardware_note}<small><b>*</b> Community submission. {note}</small></div></section>
+<script>document.fonts.ready.then(()=>document.body.id='ready')</script>
+</html>

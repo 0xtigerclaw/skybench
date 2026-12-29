@@ -22,28 +22,41 @@ class PublishedBoard(unittest.TestCase):
             for run in group['attempts']:
                 self.assertIn(run['file'], log)
         boards['mac'] = [g for g in boards['mac'] if g not in omitted]
-        groups = boards['mac'] + boards['communityMac'] + boards['linux']
+        sections_expected = [('mac','mac',boards['mac']), ('mac','communityMac',boards['communityMac'][:]),
+                             ('linux','linux',boards['linux'])]
+        additions = {}
+        for g in boards.get('community', []):
+            if g['challenge'] == 'job-application':
+                additions.setdefault(g['platform'], []).append(g)
+        sections_expected[1][2].extend(additions.pop('macOS', []))
+        for os, setups in additions.items():
+            sections_expected.append(({'Linux':'linux','Windows':'windows'}.get(os,'other'), 'community', setups))
+        groups = [g for _, _, setups in sections_expected
+                  for g in sorted(setups, key=lambda g: -g['full']/g['n'])]
         self.assertIn(f"{len(groups)} setups  ·  {sum(g['n'] for g in groups)} runs", page)
         scores = page.split('<table id="scores">')[1].split('</table>')[0]
-        rows = scores.split('<tr class="entry">')[1:]
+        rows = re.split(r'<tr class="entry"[^>]*>', scores)[1:]
         self.assertIn('Freefall', scores)
         self.assertIn('OpenAI Skydive', scores)
         sections = re.findall(r'<tbody data-os="(\w+)"[^>]*>(.*?)</tbody>', scores, re.S)
-        self.assertEqual([key for key, _ in sections], ['mac', 'mac', 'linux'])
-        for cohort, (key, section) in zip(('mac', 'communityMac', 'linux'), sections):
-            setups = boards[cohort]
+        self.assertEqual([key for key, _ in sections], [os for os, _, _ in sections_expected])
+        for (_, cohort, setups), (key, section) in zip(sections_expected, sections):
             if cohort == 'communityMac':
                 self.assertIn('macOS · Community', section)
                 self.assertEqual(section.count('class="num"></td>'), len(setups))
                 self.assertIn('Moonwalk', section)
                 self.assertIn('openSkydive', section)
-            else:
+            elif cohort != 'community':
                 self.assertNotIn('Moonwalk', section)
                 self.assertNotIn('openSkydive', section)
             runs = sum(group['n'] for group in setups)
             heading = section.split('</th>', 1)[0]
             self.assertIn('scope="rowgroup"', heading)
-            self.assertIn('macOS' if key == 'mac' else 'Linux', heading)
+            if key != 'other':
+                self.assertIn({'mac':'macOS','linux':'Linux','windows':'Windows'}[key], heading)
+                self.assertIn(f'href="#{key}-icon"', heading)
+                self.assertIn(f'id="{key}-icon"', page)
+                self.assertRegex(page, f'<button id="{key}"[^>]*><svg[^>]*><use href="#{key}-icon"')
             self.assertIn(f'{len(setups)} setups · {runs} runs', heading)
             self.assertEqual(section.count('class="entry"'), len(setups))
         self.assertNotIn('class="attempt"', scores)
@@ -87,6 +100,28 @@ class PublishedBoard(unittest.TestCase):
             self.assertIn(value, article)
         self.assertEqual(article.count('results/community/openskydive-'), 3)
         self.assertNotIn('Moonwalk', article)
+
+    def test_fasty_versions_have_distinct_runs_and_hub_ids(self):
+        import skybench
+        from hub.records import batches
+        data = json.loads((DOCS / 'data.js').read_text().split(' = ', 1)[1].rstrip(';\n'))
+        setups = [g for g in data['communityMac'] if g['key'] == 'fasty']
+        self.assertEqual(len(setups), 2)
+        site = (DOCS / 'index.html').read_text().split('id="community-mac">')[1].split('</tbody>')[0]
+        log = (DOCS / 'runs.html').read_text()
+        hub = {base['agent_version']: (base['setup_id'], [path for path, _ in runs])
+               for base, runs in batches(DOCS.parent, data, skybench) if base['agent'] == 'Fasty'}
+        self.assertEqual(len({uid for uid, _ in hub.values()}), 2)
+        for version, seconds, price in [('1.0.3', 29, '$0.1152'), ('1.0.4', 14, '$0.0695')]:
+            group, = [g for g in setups if g['version'] == version]
+            self.assertEqual([r['file'] for r in group['attempts']], hub[version][1])
+            anchor = 'communitymac-fasty-gpt-6-1-terra-' + version.replace('.', '-')
+            row = site.split('runs.html#' + anchor + '"')[1].split('</tr>')[0]
+            for value in (version, 'GPT-6.1 Terra', '3/3', '45/45', f'{seconds} s', price):
+                self.assertIn(value, row)
+            article = log.split(f'<article id="{anchor}">')[1].split('</article>')[0]
+            self.assertIn('regular Safari profile', article)
+            self.assertEqual(article.count('results/community/fasty-'), 3)
 
     def test_research_links_and_evidence(self):
         for name in ('index.html', 'readme.html', 'runs.html'):

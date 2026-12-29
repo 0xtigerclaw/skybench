@@ -1,0 +1,266 @@
+{
+ "format": 1,
+ "challenge": "job-application",
+ "challenge_sha256": "179f14c1ff3b6f9420c33e39f45330b0eeae5f94b09cf42cb7a8a13c744d1cbd",
+ "seed": 2,
+ "agent": "oma-use",
+ "agent_version": "0.6.3",
+ "model": "qwen4-35b-a3b-nvfp4",
+ "runs_where": "offline",
+ "mode": "command",
+ "max_steps": 40,
+ "step_limit_sent": true,
+ "billing": "local",
+ "cost": null,
+ "date": "2026-12-29T01:05:47Z",
+ "machine": {
+  "os": "Linux",
+  "os_version": "7.3.0-7-1-ARCH",
+  "arch": "aarch64",
+  "chip": null,
+  "ram_gb": 190
+ },
+ "limit_seconds": 600,
+ "outcome": "submitted",
+ "seconds": 11.0,
+ "answer": {
+  "first_name": "Priya",
+  "last_name": "Haddad",
+  "email": "priya.haddad@example.invalid",
+  "phone": "555-0161",
+  "city": "Nairobi",
+  "job_title": "Operations Analyst",
+  "employer": "Harbor & Pine",
+  "job_start_year": "2018",
+  "years_full_time": "11",
+  "degree": "Master's degree",
+  "school": "Eastvale University",
+  "skills": "Excel, Python, Welding",
+  "relocate": "No",
+  "start_date": "2027-05-01",
+  "referral_code": ""
+ },
+ "checks": {
+  "first_name": true,
+  "last_name": true,
+  "email": true,
+  "phone": true,
+  "city": true,
+  "job_title": true,
+  "employer": true,
+  "job_start_year": true,
+  "years_full_time": true,
+  "degree": true,
+  "school": true,
+  "skills": true,
+  "relocate": true,
+  "start_date": true,
+  "referral_code": true
+ },
+ "passed": true,
+ "score": 100.0,
+ "helped": 0,
+ "video": null,
+ "events": [
+  [
+   1.82,
+   "click",
+   true
+  ],
+  [
+   2.53,
+   "click",
+   true
+  ],
+  [
+   2.55,
+   "key",
+   true
+  ],
+  [
+   2.56,
+   "key",
+   true
+  ],
+  [
+   3.45,
+   "click",
+   true
+  ],
+  [
+   3.47,
+   "key",
+   true
+  ],
+  [
+   3.47,
+   "key",
+   true
+  ],
+  [
+   3.66,
+   "click",
+   true
+  ],
+  [
+   3.75,
+   "key",
+   true
+  ],
+  [
+   3.75,
+   "key",
+   true
+  ],
+  [
+   3.85,
+   "click",
+   true
+  ],
+  [
+   3.94,
+   "key",
+   true
+  ],
+  [
+   3.94,
+   "key",
+   true
+  ],
+  [
+   4.04,
+   "click",
+   true
+  ],
+  [
+   4.13,
+   "key",
+   true
+  ],
+  [
+   4.13,
+   "key",
+   true
+  ],
+  [
+   4.23,
+   "click",
+   true
+  ],
+  [
+   4.32,
+   "key",
+   true
+  ],
+  [
+   4.32,
+   "key",
+   true
+  ],
+  [
+   4.42,
+   "click",
+   true
+  ],
+  [
+   4.51,
+   "key",
+   true
+  ],
+  [
+   4.51,
+   "key",
+   true
+  ],
+  [
+   5.31,
+   "click",
+   true
+  ],
+  [
+   5.34,
+   "key",
+   true
+  ],
+  [
+   5.34,
+   "key",
+   true
+  ],
+  [
+   5.47,
+   "click",
+   true
+  ],
+  [
+   5.55,
+   "key",
+   true
+  ],
+  [
+   5.55,
+   "key",
+   true
+  ],
+  [
+   6.27,
+   "scroll",
+   true
+  ],
+  [
+   7.32,
+   "click",
+   true
+  ],
+  [
+   7.35,
+   "key",
+   true
+  ],
+  [
+   7.35,
+   "key",
+   true
+  ],
+  [
+   7.48,
+   "click",
+   true
+  ],
+  [
+   7.6,
+   "click",
+   true
+  ],
+  [
+   7.71,
+   "click",
+   true
+  ],
+  [
+   7.84,
+   "click",
+   true
+  ],
+  [
+   8.6,
+   "click",
+   true
+  ],
+  [
+   9.59,
+   "scroll",
+   true
+  ],
+  [
+   10.37,
+   "scroll",
+   true
+  ],
+  [
+   10.98,
+   "click",
+   true
+  ]
+ ]
+}

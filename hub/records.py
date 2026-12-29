@@ -36,7 +36,7 @@ def batches(source, boards, checker):
         items.sort(key=lambda pair: (pair[1]['seed'], pair[0]))
         label = next((labels[path] for path, _ in items if path in labels), None)
         # Preserve original IDs. New batches get stable IDs even on repeated hardware tests.
-        if label:
+        if label and not label.get('versioned'):
             uid = re.sub('[^a-z0-9]+', '-', f"communitymac-{agent}-{label['model']}".lower())
         else:
             digest = hashlib.sha256(json.dumps(key).encode()).hexdigest()[:16]

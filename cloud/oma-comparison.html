@@ -1,0 +1,34 @@
+<style>
+body{{height:1350px}}
+.top{{height:330px;padding:23px 52px;background:linear-gradient(90deg,#eef9ff 32%,transparent 61%),#eef9ff url({docs}/sky.svg) right bottom/auto 100% no-repeat}}
+.brand{{font-size:35px}}
+.brand img{{width:40px;height:40px}}
+h1{{font-size:66px;margin:12px 0 14px;line-height:.99}}
+.top p{{font-size:26px}}
+.study{{margin:32px 48px 10px;border-bottom:1px solid #cedded;padding-bottom:22px}}
+.study h2{{font-size:40px;line-height:1.06;margin-bottom:10px}}
+.study p{{line-height:1.34;font-size:25px}}
+.timing{{display:grid;grid-template-columns:275px 1fr 152px;align-items:center;margin:17px 0;font-size:28px}}
+.timing div{{display:grid;gap:4px;font-size:28px;font-weight:680}}
+.timing span{{font-size:21px;color:#425977;font-weight:520}}
+.timing i{{height:31px;border-radius:6px;background:#95c3f7}}
+.timing strong{{text-align:right;font-variant-numeric:tabular-nums}}
+.timing.new i{{background:var(--blue);width:{percent}%}}
+.timing.new strong{{color:var(--blue)}}
+.study .caution{{font-size:22px;color:#425977}}
+.line{{height:68px}}
+.line b{{font-size:38px}}
+.note{{bottom:145px;gap:8px}}
+.note small{{font-size:21px}}
+.challenge{{position:absolute;bottom:0;width:100%;background:var(--ink);padding:24px 48px;height:123px;color:white;font-weight:650;font-size:32px;line-height:1.32}}
+.challenge span{{display:block;font-size:24px;color:#bad9ff;font-weight:540}}
+</style>
+<div class="study">
+<h2>Both versions of oma-use got all 45 fields right.</h2>
+<p>Qwen4 35B NVFP4 ran on a dedicated RTX PRO 6000. The M2 Ultra ran Chromium.<br>Both machines used Omarchy Linux.</p>
+<div class="timing"><div>oma-use 0.6.2<span>1 action per turn</span></div><i></i><strong>{before} s</strong></div>
+<div class="timing new"><div>oma-use 0.6.3<span>Up to 6 actions per turn</span></div><i></i><strong>{after} s</strong></div>
+<p class="caution">Median time per application. Extra GPU load during the first batch may explain part of the speedup.</p>
+</div>
+<div class="challenge">Can you get all three right with a median under 10s on a consumer GPU?
+<span>Run SkyBench and open a PR · github.com/0xtigerclaw/skybench</span></div>
