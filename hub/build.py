@@ -46,10 +46,11 @@ for path in ['sky.svg','mark.svg','fonts/instrument.woff2','fonts/OFL.txt']:
 (SPACE/'LICENSE').write_bytes(source('LICENSE'))
 js=source('docs/board.js').decode()
 (SPACE/'tiles.js').write_text(js.split('const $ =')[0]+re.search('const marks = [^;]+;',js)[0]+'\n')
-spec=importlib.util.spec_from_file_location('skybench',DATA/'harness'/'skybench.py')
+# RESULTS.md spans all challenges. Regrade it with the complete source checkout
+# before records.batches selects only CV runs for the Hub export.
+spec=importlib.util.spec_from_file_location('skybench',SOURCE/'skybench.py')
 sb=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sb)
-sb.RESULTS = SOURCE/'results'
 info,make,_,digest=sb.load('job-application')
 fields=list(make(1)[1])
 names=['First name','Last name','Email','Phone','City','Current job title','Current employer','Year you started your current job','Total years of full-time work','Highest level of education','Where you earned it','Skills','Open to relocating','Earliest start date','Referral code']
