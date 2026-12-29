@@ -108,6 +108,8 @@ def reference_rows(boards):
 
 def score_row(g, featured=None):
     name = g['agent'] + (' ' + g['version'] if g.get('versioned') else '')
+    if g.get('controller'):
+        name = 'Magic Cursor'
     model = 'Undisclosed' if g['model']=='not stated' else g['model']
     source = '' if g.get('official') else '<sup>*</sup>'
     style = 'score focus' if g == featured else 'score'
@@ -149,6 +151,16 @@ def automatic(g):
             f"({g['task'].lower()}) with {model[:55]}. Median time was {g['median']:.2f}s.")
     conditions = (f"Reported inference location: {g['where']}. Billing: {g['billing']}. "
                   "Median time includes every attempt. See the PR for the author’s setup.")
+    if g.get('controller'):
+        setup = g['controller']
+        conditions = (f"{setup} on Windows 11 in an Edge guest window. The author used unreleased builds "
+                      "and a Claude subscription with no per-run price. Auto tried background control before "
+                      "using the mouse and keyboard. Take over used them immediately. Compare timings within "
+                      "each mode. The author disclosed earlier rounds outside these three submitted runs.")
+        return dict(name=name, pr=g['pr'], detail=f"{model} · {setup}", chip=g['chip'],
+                    badge=f"Magic Cursor · {setup}", conditions=conditions,
+                    post=f"{name} with {model} ({setup}) got {g['full']}/{g['n']} job applications right "
+                         f"on SkyBench. Median time on Windows was {g['median']:.2f}s.")
     if dedicated_gpu(g):
         post += " Both machines ran Omarchy Linux. Chromium ran on an M2 Ultra and Qwen4 on a dedicated RTX PRO 6000."
         conditions = ("† Both machines ran Omarchy, an Arch Linux distribution with built-in AI agent tools. "
@@ -178,6 +190,8 @@ def card(boards, spec, g, *, portrait=False):
     if 'Local GPU†' in scores:
         hardware = ('<small><b>† oma-use on Omarchy Linux</b> · M2 Ultra (Chromium) + dedicated RTX PRO 6000 (Qwen4). '
                     'Hardware and power excluded.</small>')
+    if g.get('controller'):
+        text = 'Same three CVs. Hardware varies. Magic Cursor used a development build.'
     title = html.escape(spec['name'])
     detail = html.escape(spec['detail']) + ' · ' + ('Omarchy Linux' if dedicated_gpu(g) else html.escape(platform))
     feature = ''
@@ -209,6 +223,9 @@ def publish(boards, masthead, stylesheet, analytics, footer):
         planted = g.get('challenge') == 'planted-line'
         hardware = html.escape(g['chip']) if 'share' in g else 'Apple '+spec['chip']
         project = ''
+        if g.get('controller'):
+            hardware = f"{g['version']} · Edge · Windows 11"
+            project = '<a href="https://magiccursor.in/">Magic Cursor ↗</a> · '
         if dedicated_gpu(g):
             hardware = 'Omarchy Linux · M2 Ultra + RTX PRO 6000'
             project = ('<a href="https://github.com/itskaitou/oma-use">oma-use ↗</a> · '

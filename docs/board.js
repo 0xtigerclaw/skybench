@@ -82,7 +82,7 @@ function runLog(data){
   const submitted=(data.community||[]).map(g=>
     `<section><h2>${safe(g.task)} · ${safe(g.platform)} · Community</h2>
     <article id="${g.anchor}"><h3>${agentTitle(g)} · ${label(g)}</h3>
-    <p>${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.median.toFixed(2)} s median</p>
+    <p>${g.controller?safe(g.controller)+' · ':''}${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.median.toFixed(2)} s median</p>
     <p class="conditions">${dedicatedGPU(g)?hardwareNote:safe(g.chip)} · <a href="https://github.com/0xtigerclaw/skybench/pull/${g.pr}">PR #${g.pr}</a> · <a href="${g.share}.html">Share results and badge ↗</a></p>${details(g)}</article></section>`).join('\n');
   return submitted+Object.keys(tasks).map(key=>{
     const setups=data[key].map(g=>`<article id="${runId(key,g)}">
@@ -102,7 +102,7 @@ function row(key,g,index,selected) {
   const runs = `runs.html#${runId(key,g)}`;
   const description = `View runs for ${agentTitle(g)} with ${label(g)} on ${platform[key]}`;
   const identity = g.share
-    ? `<div class="agent linked">${tile(Number.isInteger(marks[g.key])?marks[g.key]:g.pr)}<div><a href="${runs}">${safe(agent)} ${icon('arrow')}</a><small>${safe(g.version)} · <a href="${g.share}.html">Share ↗</a></small><small class="compact">${label(g)}</small></div></div>`
+    ? `<div class="agent linked">${tile(Number.isInteger(marks[g.key])?marks[g.key]:g.pr)}<div><a href="${runs}">${safe(agent)} ${icon('arrow')}</a>${g.controller?'<small>'+safe(g.controller)+'</small>':''}<small>${safe(g.version)} · <a href="${g.share}.html">Share ↗</a></small><small class="compact">${label(g)}</small></div></div>`
     : g.key==='openskydive'
     ? `<div class="agent linked">${tile(marks[g.key])}<div>${openSkydive}
         <small class="compact">${label(g)}</small>
@@ -150,6 +150,7 @@ function results(data, selected='success'){
   const summary=groups.length+' setups  ·  '+runs(groups)+' runs  ·  '+groups[0].of/groups[0].n+' fields per form  ·  10 min limit';
   const notes=[];
   if (groups.some(dedicatedGPU)) notes.push(hardwareNote+'<br>');
+  if (groups.some(g=>g.controller)) notes.push('Magic Cursor used development builds. Haiku took control immediately. Sonnet tried background control first. <a href="https://github.com/0xtigerclaw/skybench/pull/8">Modes and earlier attempts ↗</a><br>');
   if(view==='all') notes.push('We ranked macOS and Linux separately because the CVs and hardware differed.');
   if(keys.includes('mac')) notes.push('“Plan” means subscription pricing. Qwen3.8 had one attempt. Other official Mac setups shown had three. The <a href="readme.html#mac-the-job-application">full Mac results</a> include four more Freefall setups with no correct forms.');
   if(keys.includes('linux')) notes.push('Each official Linux setup saw the same five fictional CVs. <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>');

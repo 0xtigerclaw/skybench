@@ -57,5 +57,14 @@ def batches(root, number, files, agents, models):
 def accepted(agents, models):
     results = []
     for file in sorted((ROOT / 'cloud/accepted').glob('*.json')):
-        results.extend(batches(ROOT, int(file.stem), json.loads(file.read_text()), agents, models))
+        for row in batches(ROOT, int(file.stem), json.loads(file.read_text()), agents, models):
+            # PR 8 documents controller and input mode separately from the raw run files.
+            if row['pr'] == 8 and row['key'] == 'magic-cursor-apprentice':
+                mode = {
+                    ('2.3.2-dev.40d3dff', 'Claude Sonnet 5.6'): 'Hermes · Auto',
+                    ('2.3.2-dev.40d3dff-toolsearch', 'Claude Sonnet 5.6'): 'Claude Code · Auto',
+                    ('2.3.2-dev.40d3dff', 'Claude Haiku 5.5'): 'Claude Code · Take over',
+                }[row['version'], row['model']]
+                row.update(agent='Magic Cursor Apprentice', controller=mode)
+            results.append(row)
     return results

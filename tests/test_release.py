@@ -135,6 +135,12 @@ class CommunityRelease(unittest.TestCase):
         for g in self.data.get('community', []):
             slug=g['share']
             page=(ROOT/'docs'/f'{slug}.html').read_text()
+            if g['pr']==8 and g['key']=='magic-cursor-apprentice':
+                mode='Take over' if 'Haiku' in g['model'] else 'Auto'
+                self.assertIn(mode,g['controller'])
+                self.assertIn(g['controller'],page)
+                self.assertIn(g['controller'],(ROOT/'docs/index.html').read_text())
+                self.assertIn(g['controller'],release.message(8,'example',[g]))
             self.assertIn(f'runs.html#{slug}',page)
             self.assertIn(f'pull/{g["pr"]}"',page)
             self.assertIn(f"{g['median']:.2f} s",page)
