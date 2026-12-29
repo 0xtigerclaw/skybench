@@ -58,6 +58,17 @@ def accepted(agents, models):
     results = []
     for file in sorted((ROOT / 'cloud/accepted').glob('*.json')):
         for row in batches(ROOT, int(file.stem), json.loads(file.read_text()), agents, models):
+            # These disclosures describe the submitted builds only.
+            if row['pr'] == 4 and row['key'] == 'zerodive':
+                row.update(agent='ZeroDive', model='DeepSeek V4.1 Flash 1214',
+                           context='Retest on the same CVs' if '+' in row['version'] else 'Original attempt')
+            if row['pr'] == 9 and row['key'] == 'syelo':
+                row.update(agent='Syelo', model='DeepSeek V4.1 Flash Ultrafast + Haiku 5.5',
+                           context='Private build · partial cost')
+            if row['pr'] == 11 and row['key'] == 'deskmage':
+                ram = '51 GB' if row['version'] == '0.3.3' else '13 GB'
+                row.update(agent='Deskmage', model='Gemma 4 E2B + Deskmage',
+                           chip=f'Colab · Tesla T4 · {ram} RAM', context=f'T4 preloaded · {ram} RAM')
             # Only the three submitted runs in PR 5 use this documented input method.
             if row['pr'] == 5 and row['key'] == 'fastdesk':
                 row.update(agent='FastDesk', model='Kimi K3.2 Flash', input_method='Direct DOM form filling')
