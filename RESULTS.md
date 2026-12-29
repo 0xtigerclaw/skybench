@@ -12,6 +12,7 @@ Speed depends on the computer, so only compare times from the same hardware.
 
 | Challenge | Agent | Model | Runs where | Computer | Completed | Score | Hard fields | 3 in a row | Median time | Cost per completion | Needed help | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| job-application | fastdesk 6850193e | kimi-code-cn/k3.2-flash | cloud | macOS 27.3.1, Apple M4, 16 GB | 3/3 | 100 | 6/6 | 100% | 12s | subscription | 0/3 | community |
 | job-application | fasty 1.0.3 | gpt-6.1-terra | cloud | macOS 26.5.2, Apple M3 Pro, 18 GB | 3/3 | 100 | 6/6 | 100% | 29s | $0.1152 | 0/3 | community |
 | job-application | fasty 1.0.4 | gpt-6.1-terra | cloud | macOS 26.5.2, Apple M3 Pro, 18 GB | 3/3 | 100 | 6/6 | 100% | 14s | $0.0695 | 0/3 | community |
 | job-application | magic-cursor-apprentice 2.3.2-dev.40d3dff | claude-haiku-5-5 | cloud | Windows 11, AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, ? GB | 3/3 | 100 | 6/6 | 100% | 56s | unknown | 0/3 | community |
