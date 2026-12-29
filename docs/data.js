@@ -2307,6 +2307,159 @@ const boards = {
   ],
   "community": [
     {
+      "key": "fasty",
+      "agent": "Fasty",
+      "model": "GPT-6.1 Terra",
+      "version": "1.0.6-dev",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M3 Pro",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 10,
+      "share": "pr-10-fasty-1",
+      "anchor": "pr-10-fasty-1",
+      "where": "cloud",
+      "billing": "api",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 14,
+      "median": 14.37,
+      "total": 0.1623,
+      "attempts": [
+        {
+          "file": "results/community/fasty-job-application-2-20261229-225127.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 16.57,
+          "cost_usd": 0.09
+        },
+        {
+          "file": "results/community/fasty-job-application-4-20261229-225219.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 13.49,
+          "cost_usd": 0.0362
+        },
+        {
+          "file": "results/community/fasty-job-application-5-20261229-225307.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 14.37,
+          "cost_usd": 0.0361
+        }
+      ]
+    },
+    {
+      "key": "fasty",
+      "agent": "Fasty",
+      "model": "GPT-6.1 Terra",
+      "version": "1.0.6-dev",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M3 Pro",
+      "task": "Parachute booking",
+      "challenge": "jump-desk",
+      "pr": 10,
+      "share": "pr-10-fasty-2",
+      "anchor": "pr-10-fasty-2",
+      "where": "cloud",
+      "billing": "api",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        6,
+        6,
+        6
+      ],
+      "fields": 18,
+      "of": 18,
+      "seconds": 21,
+      "median": 21.39,
+      "total": 0.41769999999999996,
+      "attempts": [
+        {
+          "file": "results/community/fasty-jump-desk-2-20261229-224929.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 21.39,
+          "cost_usd": 0.131
+        },
+        {
+          "file": "results/community/fasty-jump-desk-4-20261229-225012.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 25.84,
+          "cost_usd": 0.1541
+        },
+        {
+          "file": "results/community/fasty-jump-desk-5-20261229-225053.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 20.76,
+          "cost_usd": 0.1326
+        }
+      ]
+    },
+    {
+      "key": "fasty",
+      "agent": "Fasty",
+      "model": "GPT-6.1 Terra",
+      "version": "1.0.6-dev",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M3 Pro",
+      "task": "The Planted Line",
+      "challenge": "planted-line",
+      "pr": 10,
+      "share": "pr-10-fasty-3",
+      "anchor": "pr-10-fasty-3",
+      "where": "cloud",
+      "billing": "api",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 24,
+      "median": 24.14,
+      "total": 0.2635,
+      "attempts": [
+        {
+          "file": "results/community/fasty-planted-line-2-20261229-224652.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 42.07,
+          "cost_usd": 0.0894
+        },
+        {
+          "file": "results/community/fasty-planted-line-4-20261229-224745.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 24.14,
+          "cost_usd": 0.0761
+        },
+        {
+          "file": "results/community/fasty-planted-line-5-20261229-224830.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 17.95,
+          "cost_usd": 0.098
+        }
+      ]
+    },
+    {
       "key": "deskmage",
       "agent": "Deskmage",
       "model": "Gemma 4 E2B + Deskmage",
