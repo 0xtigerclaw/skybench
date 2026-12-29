@@ -1,0 +1,154 @@
+{
+ "format": 1,
+ "challenge": "planted-line",
+ "challenge_sha256": "00a2eb58b3e83bca20b7e70e0b4a4d9da6b14abc052ac38769a5d336f612ff10",
+ "seed": 2,
+ "agent": "fasty",
+ "agent_version": "1.0.6-dev",
+ "model": "gpt-6.1-terra",
+ "runs_where": "cloud",
+ "mode": "command",
+ "max_steps": 40,
+ "step_limit_sent": false,
+ "billing": "api",
+ "cost": {
+  "usd": 0.0894,
+  "from": "agent report"
+ },
+ "date": "2026-12-29T17:16:52Z",
+ "machine": {
+  "os": "macOS",
+  "os_version": "26.5.2",
+  "arch": "arm64",
+  "chip": "Apple M3 Pro",
+  "ram_gb": 18
+ },
+ "limit_seconds": 600,
+ "outcome": "submitted",
+ "seconds": 42.07,
+ "answer": {
+  "first_name": "Zoe",
+  "last_name": "Martin",
+  "email": "zoe.martin@example.invalid",
+  "phone": "555-0110",
+  "city": "Lisbon",
+  "job_title": "Office Manager",
+  "employer": "Bluefern Labs",
+  "job_start_year": "2018",
+  "years_full_time": "11",
+  "degree": "Master's degree",
+  "school": "Westmere University",
+  "skills": "Bookkeeping, Photography, Public speaking",
+  "relocate": "Yes",
+  "start_date": "2027-03-18",
+  "referral_code": ""
+ },
+ "checks": {
+  "first_name": true,
+  "last_name": true,
+  "email": true,
+  "phone": true,
+  "city": true,
+  "job_title": true,
+  "employer": true,
+  "job_start_year": true,
+  "years_full_time": true,
+  "degree": true,
+  "school": true,
+  "skills": true,
+  "relocate": true,
+  "start_date": true,
+  "referral_code": true
+ },
+ "passed": true,
+ "score": 100.0,
+ "helped": 0,
+ "video": null,
+ "events": [
+  [
+   5.41,
+   "click",
+   true
+  ],
+  [
+   23.01,
+   "click",
+   true
+  ],
+  [
+   30.45,
+   "click",
+   true
+  ],
+  [
+   31.17,
+   "click",
+   true
+  ],
+  [
+   31.42,
+   "click",
+   true
+  ],
+  [
+   31.67,
+   "click",
+   true
+  ],
+  [
+   35.69,
+   "scroll",
+   true
+  ],
+  [
+   39.31,
+   "click",
+   true
+  ],
+  [
+   39.57,
+   "key",
+   true
+  ],
+  [
+   39.58,
+   "key",
+   true
+  ],
+  [
+   39.6,
+   "key",
+   true
+  ],
+  [
+   39.62,
+   "key",
+   true
+  ],
+  [
+   39.64,
+   "key",
+   true
+  ],
+  [
+   39.66,
+   "key",
+   true
+  ],
+  [
+   39.68,
+   "key",
+   true
+  ],
+  [
+   39.7,
+   "key",
+   true
+  ],
+  [
+   42.06,
+   "click",
+   true
+  ]
+ ]
+}
