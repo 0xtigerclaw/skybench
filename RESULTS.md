@@ -12,6 +12,8 @@ Speed depends on the computer, so only compare times from the same hardware.
 
 | Challenge | Agent | Model | Runs where | Computer | Completed | Score | Hard fields | 3 in a row | Median time | Cost per completion | Needed help | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| job-application | deskmage 0.3.2 | deskmage-e2b | offline | Linux 6.6.159+, x86\_64, 13 GB | 3/3 | 100 | 6/6 | 100% | 11s | no API cost | 0/3 | community |
+| job-application | deskmage 0.3.3 | deskmage-e2b | offline | Linux 6.6.159+, x86\_64, 51 GB | 3/3 | 100 | 6/6 | 100% | 4s | no API cost | 0/3 | community |
 | job-application | fastdesk 6850193e | kimi-code-cn/k3.2-flash | cloud | macOS 27.3.1, Apple M4, 16 GB | 3/3 | 100 | 6/6 | 100% | 12s | subscription | 0/3 | community |
 | job-application | fasty 1.0.3 | gpt-6.1-terra | cloud | macOS 26.5.2, Apple M3 Pro, 18 GB | 3/3 | 100 | 6/6 | 100% | 29s | $0.1152 | 0/3 | community |
 | job-application | fasty 1.0.4 | gpt-6.1-terra | cloud | macOS 26.5.2, Apple M3 Pro, 18 GB | 3/3 | 100 | 6/6 | 100% | 14s | $0.0695 | 0/3 | community |
@@ -26,4 +28,6 @@ Speed depends on the computer, so only compare times from the same hardware.
 | job-application | zerodive 8a16bcc | deepseek/deepseek-v4.1-flash-1214 | cloud | Windows 11, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, ? GB | 0/3 | 43 | 3/6 | 0% | n/a | not reported | 0/3 | community |
 | job-application | zerodive 8a16bcc+forms | deepseek/deepseek-v4.1-flash-1214 | cloud | Windows 11, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, ? GB | 3/3 | 100 | 6/6 | 100% | 20s | not reported | 0/3 | community |
 | jump-desk | oma-use 0.6.3 | qwen4-35b-a3b-nvfp4 | offline | Linux 7.3.0-7-1-ARCH, aarch64, 190 GB | 3/3 | 100 | 3/3 | 100% | 12s | no API cost | 0/3 | community |
+| planted-line | deskmage 0.3.2 | deskmage-e2b | offline | Linux 6.6.159+, x86\_64, 13 GB | 3/3 | 100 | 6/6 | 100% | 8s | no API cost | 0/3 | community |
+| planted-line | deskmage 0.3.3 | deskmage-e2b | offline | Linux 6.6.159+, x86\_64, 51 GB | 3/3 | 100 | 6/6 | 100% | 4s | no API cost | 0/3 | community |
 | planted-line | oma-use 0.6.3 | qwen4-35b-a3b-nvfp4 | offline | Linux 7.3.0-7-1-ARCH, aarch64, 190 GB | 3/3 | 100 | 6/6 | 100% | 8s | no API cost | 0/3 | community |
