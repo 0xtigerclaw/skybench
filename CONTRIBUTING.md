@@ -48,7 +48,7 @@ The checker regrades answers and the table command checks for complete seed sets
 
 SkyBench checks the new community runs again and publishes a result page, a downloadable leaderboard graphic and a GitHub README badge for each setup. GitHub Actions posts one comment with the links on the merged PR after verifying the public files. You can share the result on X from your page. Nothing posts to X automatically.
 
-The graphic shows up to five community setups on the same task and operating system at the time of publication. It sorts by accuracy and then by median time across all attempts, including failures. If your setup falls outside the top five, the graphic shows the first four and your result. Differences in hardware, settings and sample size matter. The badge links to the original submission’s page, even after a newer version appears.
+The CV graphic shows your setup and up to three other community agents, alongside OpenAI Skydive and two leading agents from SkyBench’s three-CV macOS study. Each agent appears once. Your submitted version is highlighted. We select the other setups by success rate, breaking ties by median time across all attempts. Each row lists its OS. Hardware and browsers vary. For the booking and Planted Line tasks, the three study results appear in a separate CV section. The badge links to the original submission’s page, even after a newer version appears.
 
 ## Add an agent
 

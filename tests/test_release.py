@@ -59,7 +59,7 @@ class CommunityRelease(unittest.TestCase):
             self.data['community']=[row]
             markup=shares.card(self.data,shares.automatic(row),row)
             self.assertIn('&lt;example&gt;',markup)
-            self.assertNotIn('Fasty',markup)
+            self.assertIn('OpenAI Skydive',markup)
             self.assertNotIn('<example>',markup)
             ET.fromstring(shares.badge(shares.automatic(row),row))
 
@@ -74,13 +74,19 @@ class CommunityRelease(unittest.TestCase):
             self.assertIn(g['task'], comment)
             self.assertIn(g['task'], shares.automatic(g)['badge'])
             if g['challenge'] != 'job-application':
-                self.assertEqual(shares.leaderboard(self.data, g).count('<div class="score'), 1)
+                task, reference = shares.leaderboard(self.data, g).split('<div class="reference">')
+                self.assertEqual(task.count('<div class="score'), 1)
+                self.assertNotIn('OpenAI Skydive', task)
+                self.assertIn('OpenAI Skydive', reference)
+                self.assertNotIn('focus', reference)
 
-    def test_featured_result_always_in_five_rows(self):
+    def test_featured_result_survives_faster_version(self):
         row = dict(self.rows[0],pr=20,full=0)
         self.data['community']=[row]
         card = shares.leaderboard(self.data, row)
-        self.assertEqual(card.count('<div class="score'),5)
+        self.assertLessEqual(card.count('<div class="score'),7)
+        self.assertEqual(card.count('Fasty'),1)
+        self.assertIn('OpenAI Skydive', card)
         self.assertEqual(card.count('class="score focus"'),1)
         self.assertIn('0/3',card)
         self.assertIn('N/A',card)

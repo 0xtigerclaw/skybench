@@ -19,19 +19,23 @@ class CommunityShares(unittest.TestCase):
     def test_graphic_leaderboard(self):
         tools = runpy.run_path(str(DOCS.parent/'cloud/shares.py'))
         data = json.loads((DOCS/'data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
-        data.pop('community', None)  # Reconstruct the launch snapshot.
+        # Freeze the comparison at PR 7 so future submissions cannot reorder the fixture.
+        data['community'] = [g for g in data.get('community', []) if g['pr'] == 7]
         for key, spec in tools['PAGES'].items():
             featured = tools['select'](data, key, spec)[0]
             markup = tools['leaderboard'](data, featured)
             rows = re.findall(r'<div class="score( focus)?">(.*?)</div>', markup, re.S)
-            self.assertEqual(len(rows), 5)
+            self.assertEqual(len(rows), 7)
+            for agent in ('OpenAI Skydive','Freefall','Kalino','oma-use','Moonwalk','openSkydive','Fasty'):
+                self.assertEqual(sum(agent in row for _,row in rows),1)
+            self.assertIn('Linux', rows[0][1])
+            self.assertIn('macOS', rows[3][1])
             highlighted, = [row for focus, row in rows if focus]
             self.assertIn(featured['agent'], highlighted)
             self.assertIn(featured['model'], highlighted)
             self.assertIn(f"{featured['median']:.2f} s", highlighted)
             self.assertEqual([re.search(r'([0-9.]+) s</span>', row)[1] for _, row in rows],
-                             ['13.82', '23.89', '28.84', '35.70', '23.36'])
-            self.assertIn('2/3', rows[-1][1])
+                             ['9.22', '13.82', '23.89', '24.14', '35.70', '67.85', '71.31'])
 
     def test_pages_badges_and_share_intents(self):
         board = (DOCS/'index.html').read_text()

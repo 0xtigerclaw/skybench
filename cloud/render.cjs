@@ -14,8 +14,9 @@ const path = require('node:path');
         await document.fonts.ready;
         await Promise.all(Array.from(document.images, i => i.decode()));
         const rows = document.querySelectorAll('.score:not(.head)');
-        return document.fonts.check('25px Instrument') && rows.length >= 1 && rows.length <= 5 &&
+        return document.fonts.check('25px Instrument') && rows.length >= 1 && rows.length <= 7 &&
           document.querySelectorAll('.score.focus').length === 1 &&
+          rows[rows.length-1].getBoundingClientRect().bottom < document.querySelector('.note').getBoundingClientRect().top &&
           document.body.scrollHeight <= 630 && document.body.scrollWidth <= 1200;
       });
       if (!ok) throw Error('Card did not fit or the featured setup was missing');

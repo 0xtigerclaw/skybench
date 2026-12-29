@@ -68,23 +68,55 @@ def cost_per_success(g, plan="Plan"):
     return f"${g['total']/g['full']:.4f}" if g['full'] else 'N/A'
 
 
+def top_agents(rows, limit, featured=None):
+    # Keep the highlighted version, even if a faster version of that agent exists.
+    order = lambda g: (-g['full']/g['n'], g['median'])
+    selected = {featured['key']: featured} if featured else {}
+    for g in sorted(rows, key=order):
+        if len(selected) >= limit:
+            break
+        selected.setdefault(g['key'], g)
+    return sorted(selected.values(), key=order)
+
+
+def reference_rows(boards):
+    # These official macOS runs use the community CV seeds. The five-CV Linux
+    # study, practice runs and partial batches do not belong in this comparison.
+    rows = [dict(g, platform='macOS', official=True,
+                 median=statistics.median(float(a['seconds']) for a in g['attempts']))
+            for g in boards['mac']
+            if g['key'] in ('skydive','kalino','freefall','turix')
+            and sorted(int(a['seed']) for a in g['attempts']) == [2, 4, 5]]
+    skydive, = [g for g in rows if g['key']=='skydive']
+    return top_agents(rows, 3, skydive)
+
+
+def score_row(g, featured=None):
+    name = g['agent'] + (' ' + g['version'] if g.get('versioned') else '')
+    model = 'Undisclosed' if g['model']=='not stated' else g['model']
+    source = '' if g.get('official') else '<sup>*</sup>'
+    style = 'score focus' if g == featured else 'score'
+    return f"""<div class="{style}"><b>{html.escape(name)}{source}</b><span>{html.escape(model)}</span>
+<span>{html.escape(g.get('platform','macOS'))}</span><span>{g['full']}/{g['n']}</span><span>{g['fields']}/{g['of']}</span>
+<span>{g['median']:.2f} s</span><span>{cost_per_success(g, "Subscription")}</span></div>"""
+
+
 def leaderboard(boards, featured):
-    task, platform = featured.get('task', 'Job application'), featured.get('platform', 'macOS')
-    rows = [g for g in boards.get('community', []) if (g['task'],g['platform']) == (task,platform)]
-    if (task, platform) == ('Job application', 'macOS'):
+    task = featured.get('task', 'Job application')
+    rows = [g for g in boards.get('community', []) if g['task']==task]
+    refs = reference_rows(boards)
+    if task == 'Job application':
         rows += [g for key, spec in PAGES.items() if spec['pr'] != featured.get('pr')
                  for g in select(boards, key, spec)]
-    rows.sort(key=lambda g: (-g['full']/g['n'], g['median']))
-    # The first four and the submission itself, even if it finished last.
-    rows = rows[:4] + ([featured] if featured not in rows[:4] else rows[4:5])
-    lines = []
-    for g in rows:
-        label = g['agent'] + (' ' + g['version'] if g.get('versioned') else '')
-        style = 'score focus' if g == featured else 'score'
-        lines.append(f"""<div class="{style}"><b>{html.escape(label)}</b><span>{html.escape(g['model'])}</span>
-<span>{g['full']}/{g['n']}</span><span>{g['fields']}/{g['of']}</span>
-<span>{g['median']:.2f} s</span><span>{cost_per_success(g, "Subscription")}</span></div>""")
-    return '\n'.join(lines)
+        pool = top_agents(rows, 4, featured)
+        pool += [g for g in refs if g['key'] not in {r['key'] for r in pool}]
+        pool.sort(key=lambda g: (-g['full']/g['n'], g['median']))
+        return '\n'.join(score_row(g, featured) for g in pool)
+    # Keep untaken tasks out of Skydive's record.
+    result = [score_row(g, featured) for g in top_agents(rows, 3, featured)]
+    result.append('<div class="reference">Job application · separate CV results</div>')
+    result.extend(score_row(g) for g in refs)
+    return '\n'.join(result)
 
 
 def table_row(key, g):
@@ -114,20 +146,13 @@ def automatic(g):
 
 def card(boards, spec, g):
     task, platform = g.get('task', 'Job application'), g.get('platform', 'macOS')
-    text = 'Three CVs per setup. Hardware and settings differ. Fasty used the same CVs for both versions.'
-    if g.get('share'):
-        text = 'Up to five setups, including this result. Hardware and settings differ. All attempts count.'
+    text = ('Same three CVs. Hardware and browsers differ.' if task=='Job application' else
+            'Skydive was tested on the job application only.')
     scores = leaderboard(boards, g)
-    attempts = ''
-    if scores.count('<div class="score') <= 2 and g['n'] == 3:
-        cells = ''.join(f'<div>Seed {int(a["seed"])} · {n}/{g["of"]//g["n"]} fields<strong>{float(a["seconds"]):.2f} s</strong></div>'
-                        for a,n in zip(g['attempts'], g['runs']))
-        attempts = '<div class="times">'+cells+'</div>'
-        text = 'Times for the highlighted setup. Local means no API fee. Hardware and electricity are excluded.' if g.get('billing')=='local' else 'Times for the highlighted setup. Hardware and settings may differ across submissions.'
     return (DOCS.parent/'cloud/share-card.html').read_text().format(
         name=html.escape(spec['name']), detail=html.escape(spec['detail']),
         docs=DOCS.as_uri(), task=task, platform=html.escape(platform), note=text,
-        scores=scores, attempts=attempts)
+        scores=scores)
 
 
 def publish(boards, masthead, stylesheet, analytics, footer):
@@ -177,6 +202,8 @@ if __name__ == '__main__':
     out = Path(sys.argv[1])
     out.mkdir(exist_ok=True, parents=True)
     data = json.loads((DOCS/'data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
+    for g in data.get('community', []):
+        (out/(g['share']+'.html')).write_text(card(data, automatic(g), g))
     for key, spec in PAGES.items():
         g = select(data, key, spec)[0]
         (out/f'{key}.html').write_text(card(data, spec, g))
