@@ -29,6 +29,8 @@ class CommunityShares(unittest.TestCase):
             for agent in ('OpenAI Skydive','Freefall','Kalino','oma-use','Moonwalk','openSkydive','Fasty'):
                 self.assertEqual(sum(agent in row for _,row in rows),1)
             self.assertIn('Linux', rows[0][1])
+            self.assertIn('Local GPU†', rows[0][1])
+            self.assertIn('dedicated RTX PRO 6000', tools['card'](data,spec,featured))
             self.assertIn('macOS', rows[3][1])
             highlighted, = [row for focus, row in rows if focus]
             self.assertIn(featured['agent'], highlighted)

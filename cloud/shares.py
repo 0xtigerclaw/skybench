@@ -62,7 +62,13 @@ def badge(spec, g):
 '''
 
 
+def dedicated_gpu(g):
+    return g.get('pr') == 7 and g['key'] == 'oma-use'
+
+
 def cost_per_success(g, plan="Plan"):
+    if dedicated_gpu(g):
+        return 'Local GPU†'
     if g['total'] is None:
         return {'local': 'Local', 'unknown': 'Unknown', 'api': 'Unreported'}.get(g.get('billing'), plan)
     return f"${g['total']/g['full']:.4f}" if g['full'] else 'N/A'
@@ -132,8 +138,9 @@ def automatic(g):
             f"({g['task'].lower()}) with {model[:55]}. Median time was {g['median']:.2f}s.")
     conditions = (f"Reported inference location: {g['where']}. Billing: {g['billing']}. "
                   "Median time includes every attempt. See the PR for the author’s setup.")
-    if g['pr'] == 7 and g['key'] == 'oma-use':
-        conditions = ("The author ran Chromium on an M2 Ultra and served Qwen4 35B A3B NVFP4 on a separate "
+    if dedicated_gpu(g):
+        post += " Chromium ran on an M2 Ultra. A dedicated RTX PRO 6000 ran the model."
+        conditions = ("† The author ran Chromium on an M2 Ultra and served Qwen4 35B A3B NVFP4 on a dedicated "
                       "RTX PRO 6000 over the local network. The agent used screenshots and visible DOM geometry. "
                       "No API fee was reported. Hardware and electricity are excluded.")
         if g['challenge'] == 'job-application':
@@ -149,10 +156,14 @@ def card(boards, spec, g):
     text = ('Same three CVs. Hardware and browsers differ.' if task=='Job application' else
             'Skydive was tested on the job application only.')
     scores = leaderboard(boards, g)
+    hardware = ''
+    if 'Local GPU†' in scores:
+        hardware = ('<small><b>† oma-use</b> ran Chromium on an M2 Ultra and Qwen4 on a dedicated RTX PRO 6000. '
+                    'Hardware and power costs excluded.</small>')
     return (DOCS.parent/'cloud/share-card.html').read_text().format(
         name=html.escape(spec['name']), detail=html.escape(spec['detail']),
         docs=DOCS.as_uri(), task=task, platform=html.escape(platform), note=text,
-        scores=scores)
+        scores=scores, hardware_note=hardware)
 
 
 def publish(boards, masthead, stylesheet, analytics, footer):
@@ -166,7 +177,7 @@ def publish(boards, masthead, stylesheet, analytics, footer):
         planted = g.get('challenge') == 'planted-line'
         hardware = html.escape(g['chip']) if 'share' in g else 'Apple '+spec['chip']
         project = ''
-        if g.get('pr') == 7 and g['key'] == 'oma-use':
+        if dedicated_gpu(g):
             project = '<a href="https://github.com/itskaitou/oma-use">oma-use ↗</a> · '
         if 'project' in spec:
             project = f'<a href="https://github.com/{spec["project"]}">{name} ↗</a> · '

@@ -36,7 +36,11 @@ function compare(a,b) {
 // Match the four decimal places in the community cost table.
 const precision = g => g.attempts[0].file.startsWith('results/community/') ? 4 : 2;
 
+const dedicatedGPU = g => g.pr===7 && g.key==='oma-use';
+const hardwareNote = '† <strong>oma-use</strong> ran Chromium on an M2 Ultra and Qwen4 on a dedicated RTX PRO 6000 workstation. No API fee was reported. Hardware and electricity are excluded.';
+
 function billing(g) {
+  if (dedicatedGPU(g)) return 'Local GPU†';
   return ({local:'Local',unknown:'Unknown',api:'Unreported'})[g.billing] || 'Plan';
 }
 
@@ -79,7 +83,7 @@ function runLog(data){
     `<section><h2>${safe(g.task)} · ${safe(g.platform)} · Community</h2>
     <article id="${g.anchor}"><h3>${agentTitle(g)} · ${label(g)}</h3>
     <p>${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.median.toFixed(2)} s median</p>
-    <p class="conditions">${safe(g.chip)} · <a href="https://github.com/0xtigerclaw/skybench/pull/${g.pr}">PR #${g.pr}</a> · <a href="${g.share}.html">Share results and badge ↗</a></p>${details(g)}</article></section>`).join('\n');
+    <p class="conditions">${dedicatedGPU(g)?hardwareNote:safe(g.chip)} · <a href="https://github.com/0xtigerclaw/skybench/pull/${g.pr}">PR #${g.pr}</a> · <a href="${g.share}.html">Share results and badge ↗</a></p>${details(g)}</article></section>`).join('\n');
   return submitted+Object.keys(tasks).map(key=>{
     const setups=data[key].map(g=>`<article id="${runId(key,g)}">
       <h3>${agentTitle(g)} · ${label(g)}</h3>
@@ -145,6 +149,7 @@ function results(data, selected='success'){
   const groups=sections.flatMap(section=>section.sorted);
   const summary=groups.length+' setups  ·  '+runs(groups)+' runs  ·  '+groups[0].of/groups[0].n+' fields per form  ·  10 min limit';
   const notes=[];
+  if (groups.some(dedicatedGPU)) notes.push(hardwareNote+'<br>');
   if(view==='all') notes.push('We ranked macOS and Linux separately because the CVs and hardware differed.');
   if(keys.includes('mac')) notes.push('“Plan” means subscription pricing. Qwen3.8 had one attempt. Other official Mac setups shown had three. The <a href="readme.html#mac-the-job-application">full Mac results</a> include four more Freefall setups with no correct forms.');
   if(keys.includes('linux')) notes.push('Each official Linux setup saw the same five fictional CVs. <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a>');
@@ -154,7 +159,7 @@ function results(data, selected='success'){
 
   if (sections.some(s=>s.sorted.some(g=>g.share))) {
     notes.push('Community submissions use three scenarios per batch. Select Share for a graphic and README badge.');
-    if (sections.some(s=>s.sorted.some(g=>g.billing==='local'))) notes.push('Local means no API fee. Hardware and electricity are excluded.');
+    if (sections.some(s=>s.sorted.some(g=>g.billing==='local'&&!dedicatedGPU(g)))) notes.push('Local means no API fee. Hardware and electricity are excluded.');
   }
   if(keys.includes('communityMac')) notes.push('<br>'+communityNote);
 

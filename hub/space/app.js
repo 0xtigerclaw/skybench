@@ -7,7 +7,9 @@ const hub='https://huggingface.co/datasets/0xtigerclaw/skybench';
 const local=['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname);
 const repo='https://github.com/0xtigerclaw/skybench';
 const money=(v,d=2)=>v==null?'—':'$'+v.toFixed(d);
-const billingLabel=r=>r.billing==='subscription'?'Plan':r.billing==='local'?'Local':'Unreported';
+const dedicatedGPU=r=>r.agent==='oma-use'&&['0.6.2','0.6.3'].includes(r.agent_version)&&r.platform==='Linux'&&r.model_id==='qwen4-35b-a3b-nvfp4';
+const hardwareNote='† <strong>oma-use</strong> ran Chromium on an M2 Ultra and Qwen4 on a dedicated RTX PRO 6000 workstation. No API fee was reported. Hardware and electricity are excluded.';
+const billingLabel=r=>dedicatedGPU(r)?'Local GPU†':r.billing==='subscription'?'Plan':r.billing==='local'?'Local':'Unreported';
 const pct=g=>Math.round(g.correct/g.attempts*100);
 const model=g=>g.model==='not stated'?'Undisclosed':g.model;
 const cohorts={linux:['Linux','official'],mac:['macOS','official'],community:['Community','community']};
@@ -50,6 +52,7 @@ function drawTable(){
   const count=groups.reduce((n,g)=>n+g.attempts,0);
   $('#table').innerHTML=`<p class="meta">${os} · ${groups.length} setups · ${count} runs · 15 fields per form · 10 min limit</p>
   ${community?`<p class="notice">Community runs were regraded from submitted files. Hardware and settings differ. ${ext(repo+'/pull/6','Fasty 1.0.4 ↗')} repeated the CVs used for 1.0.3. ${ext(repo+'/pull/2','Moonwalk ↗')} · ${ext(repo+'/pull/3','openSkydive via Nullius ↗')}</p>`:''}
+  ${community&&db.runs.some(dedicatedGPU)?`<p class="notice">${hardwareNote} ${ext(repo+'/pull/7','Test conditions ↗')}</p>`:''}
   <div class="sheet"><table><thead><tr>${Object.entries(columns).map(([k,v])=>`<th class="c-${k}" aria-sort="${sort===k?(rev?'descending':'ascending'):'none'}"><button data-sort="${k}">${v} <span>${sort===k?(rev?'↓':'↑'):'↕'}</span></button></th>`).join('')}<th aria-label="Details"></th></tr></thead>
   <tbody>${groups.map(g=>{
     const [agent,owner]=g.agent.split(' ('), name=agent==='openSkydive'&&g.agent_version==='0.3.3+mac-parser.8f743f79'?'openSkydive via Nullius':agent;
@@ -80,6 +83,7 @@ function inspect(id){
   <div class="actions seeds">${batch.map(a=>`<button class="btn" data-id="${a.run_id}" aria-pressed="${a===r}">CV ${a.seed} <span class="${a.passed?'good':'bad'}">${a.passed?'✓':'×'}</span></button>`).join('')}</div>
   <h3>${db.cvs[r.seed].name} · ${r.fields_correct}/15 fields right</h3>
   <p class="meta">${outcomes[r.outcome]} · ${r.seconds.toFixed(1)} s · ${r.cost_usd==null?billingLabel(r):money(r.cost_usd,4)} · Score ${r.score}/100</p>
+  ${dedicatedGPU(r)?`<p class="notice">${hardwareNote}</p>`:''}
   ${id===db.example?`<p class="notice">The CV lists no referral. DeepSeek entered <b>${db.code}</b>. It also missed the skills, relocation and start date fields. ${ext(db.post,'Discuss on X ↗')}</p>`:''}
   <div class="checks">${checks.map(c=>`<div><div>${db.labels[c.field]}<small>Expected · ${html(key[c.field]||'Blank')}</small></div><em class="${c.correct?'':'error'}">${verdicts[c.result]}</em></div>`).join('')}</div>
   <div class="actions">${ext(r.source,'Original run JSON '+icon('arrow'),'btn')}<button class="btn" id="seeCV">Read CV</button></div>`);
