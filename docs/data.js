@@ -2307,6 +2307,58 @@ const boards = {
   ],
   "community": [
     {
+      "key": "fastdesk",
+      "agent": "FastDesk",
+      "model": "Kimi K3.2 Flash",
+      "version": "6850193e",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M4",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 5,
+      "share": "pr-5-fastdesk-1",
+      "anchor": "pr-5-fastdesk-1",
+      "where": "cloud",
+      "billing": "subscription",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 12,
+      "median": 12.04,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/fastdesk-job-application-2-20261228-104659.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 7.9,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/fastdesk-job-application-4-20261228-104735.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 29.98,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/fastdesk-job-application-5-20261228-104750.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 12.04,
+          "cost_usd": ""
+        }
+      ],
+      "input_method": "Direct DOM form filling"
+    },
+    {
       "key": "oma-use",
       "agent": "oma-use",
       "model": "Qwen4 35B NVFP4",
