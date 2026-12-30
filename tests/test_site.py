@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import subprocess
 import unittest
 from pathlib import Path
 from urllib.parse import unquote
@@ -137,8 +138,11 @@ class PublishedBoard(unittest.TestCase):
         self.assertIn(f"<dd>{saved['years_full_time']} years</dd>", article)
         self.assertIn(f"<dd>{saved['referral_code']}</dd>", article)
 
+    def test_interactive_comparison(self):
+        subprocess.run(['node', str(Path(__file__).with_name('comparison.cjs'))], check=True)
+
     def test_browser_assets_match_the_release(self):
         page = (DOCS / 'index.html').read_text()
-        for name in ('board.js', 'data.js', 'site.css'):
+        for name in ('board.js', 'data.js', 'site.css', 'comparison.css'):
             digest = hashlib.sha256((DOCS / name).read_bytes()).hexdigest()[:12]
             self.assertIn(f'"{name}?v={digest}"', page)

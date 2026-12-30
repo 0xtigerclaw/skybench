@@ -202,7 +202,7 @@ page = re.sub(r'id="evidence" class="textlink" href="[^"]*"',
               f'id="evidence" class="textlink" href="{html.escape(rendered["evidence"])}"',
               index.read_text())
 # A changed asset gets a fresh URL even if a previous release is still cached.
-for asset in ('board.js', 'data.js', 'site.css', 'analytics.js', 'analytics.css', 'sponsor.js', 'sponsor.css'):
+for asset in ('board.js', 'data.js', 'site.css', 'comparison.css', 'analytics.js', 'analytics.css', 'sponsor.js', 'sponsor.css'):
     version = hashlib.sha256((docs / asset).read_bytes()).hexdigest()[:12]
     page = re.sub(re.escape(asset) + r'(?:\?v=\w+)?(?=")', f'{asset}?v={version}', page)
 if 'community' in boards:
