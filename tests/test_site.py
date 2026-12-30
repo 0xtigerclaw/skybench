@@ -141,6 +141,22 @@ class PublishedBoard(unittest.TestCase):
     def test_interactive_comparison(self):
         subprocess.run(['node', str(Path(__file__).with_name('comparison.cjs'))], check=True)
 
+    def test_deskmage_holdout_is_separate_from_the_public_batch(self):
+        home = (DOCS / 'index.html').read_text()
+        holdout = home.split('id="deskmage-holdout"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('href="deskmage-50.html"', holdout)
+        report = (DOCS / 'deskmage-50.html').read_text()
+        for value in ('47/50', '747/750', '4.44 s', 'Independently graded by SkyBench'):
+            self.assertIn(value, report)
+            self.assertIn(value, holdout)
+        self.assertEqual(re.findall(r'<b>(\d+)/10</b>', report), ['10','10','7','10','10'])
+        self.assertIn('href="deskmage-50.png" download', report)
+        image = (DOCS / 'deskmage-50.png').read_bytes()
+        self.assertEqual(image[16:24], (1200).to_bytes(4,'big') + (630).to_bytes(4,'big'))
+        boards = json.loads((DOCS / 'data.js').read_text().split(' = ', 1)[1].rstrip(';\n'))
+        public, = [r for r in boards['community'] if r['share'] == 'pr-11-deskmage-2']
+        self.assertEqual((public['full'], public['n'], public['median']), (3, 3, 4.43))
+
     def test_browser_assets_match_the_release(self):
         page = (DOCS / 'index.html').read_text()
         for name in ('board.js', 'data.js', 'site.css', 'comparison.css'):

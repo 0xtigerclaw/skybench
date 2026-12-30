@@ -21,8 +21,8 @@
 <link rel="stylesheet" href="analytics.css?v=3a391888c2ce">
 <script defer src="analytics.js?v=9f4b51f6b9a3"></script>
 <script defer src="data.js?v=18dc45386159"></script>
-<script defer src="board.js?v=72cb0f7c8958"></script>
-<link rel="stylesheet" href="comparison.css?v=c8ef0fe2d64f">
+<script defer src="board.js?v=f94c42718af4"></script>
+<link rel="stylesheet" href="comparison.css?v=df67d7b89421">
 <link rel="stylesheet" href="sponsor.css?v=10185eff885a">
 <script defer src="sponsor.js?v=2cd774cd784e"></script>
 </head>
@@ -526,6 +526,17 @@
 FastDesk used direct DOM form filling in Chromium. Its browser bridge wrote the values chosen by Kimi directly into the fields. Its timing is not directly comparable with agents that type each answer. <a href="pr-5-fastdesk-1.html">FastDesk setup ↗</a><br> † <strong>oma-use</strong> used <a href="https://omarchy.org/manual/ai/">Omarchy Linux</a> on both machines. An M2 Ultra ran Chromium and a dedicated RTX PRO 6000 ran Qwen4. The test did not isolate the effect of the OS on speed. No API fee was reported. Hardware and electricity are excluded.<br> <a href="https://magiccursor.in/apprentice">Magic Cursor Apprentice ↗</a> used development builds. Haiku took control immediately. Sonnet tried background control first. Estimated API costs use the contributor’s token counts with cache discounts. The runs used a Claude subscription. <a href="https://github.com/0xtigerclaw/skybench/pull/8">Costs, modes and earlier attempts ↗</a><br> ZeroDive repeated the three CVs after fixes. <a href="https://github.com/0xtigerclaw/skybench/pull/4#issuecomment-8189736906">Separate frozen run on ten new CVs ↗</a><br> Syelo’s discounted cost excludes its routing call. Haiku handled one fallback.<br> Deskmage used a preloaded model on a Colab T4. CPU and RAM differed between versions. <a href="https://github.com/0xtigerclaw/skybench/pull/11">Setup and prior exposure ↗</a><br> We ranked macOS and Linux separately because the CVs and hardware differed. “Plan” means subscription pricing. Qwen3.8 had one attempt. Other official Mac setups shown had three. The <a href="readme.html#mac-the-job-application">full Mac results</a> include four more Freefall setups with no correct forms. Each official Linux setup saw the same five fictional CVs. <a href="https://github.com/0xtigerclaw/skybench/blob/main/LINUX-RESULTS.md#practice-only">See practice-only setups →</a> Community submissions use three scenarios per batch. Select Share for a graphic and README badge. Local means no API fee. Hardware and electricity are excluded. <br>We regraded the community submissions without rerunning the agents. Hardware and settings differ. <a href="https://github.com/0xtigerclaw/skybench/pull/6">Fasty 1.0.4</a> repeated the CVs used for 1.0.3. Share results and badges for <a href="fasty.html">Fasty</a>, <a href="moonwalk.html">Moonwalk</a> or <a href="openskydive.html">openSkydive via Nullius</a>.
 <!-- /limit --></p>
 </div>
+<section id="deskmage-holdout" aria-labelledby="holdout-title">
+  <div class="holdout-label"><h2 id="holdout-title">50 unseen CVs</h2> Independently graded by SkyBench</div>
+  <a class="holdout-result" href="deskmage-50.html">
+    <span><strong>Deskmage 0.3.3</strong><small>Gemma 4 E2B + adapter · Linux · Tesla T4</small></span>
+    <span><strong>47/50</strong><small>Correct drafts</small></span>
+    <span><strong>747/750</strong><small>Correct fields</small></span>
+    <span><strong>4.44 s</strong><small>Median time</small></span>
+    <span>Results and graphic →</span>
+  </a>
+  <p>Silu Panda ran one attempt per CV with the model warmed up. We graded the saved drafts separately from the public leaderboard runs.</p>
+</section>
 </section>
 <section id="findings" class="wrap section">
 <div class="toolbar"><h2>Key findings</h2><span class="context">Job application · Linux</span></div>

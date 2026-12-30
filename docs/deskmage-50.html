@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deskmage on 50 unseen CVs · SkyBench</title>
+<meta name="description" content="SkyBench independently graded 50 job application drafts from Deskmage 0.3.3. It got 47 right with a median time of 4.44 seconds on a warmed-up Tesla T4.">
+<link rel="canonical" href="https://0xtigerclaw.github.io/skybench/deskmage-50.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://0xtigerclaw.github.io/skybench/deskmage-50.html">
+<meta property="og:title" content="Deskmage got 47 of 50 job applications right on unseen CVs">
+<meta property="og:description" content="747 of 750 fields correct at a median of 4.44 seconds. Silu Panda ran Deskmage on a Tesla T4. SkyBench independently graded the drafts.">
+<meta property="og:image" content="https://0xtigerclaw.github.io/skybench/deskmage-50.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deskmage 0.3.3 got 47 of 50 job applications right. All three misses were in the group with only the form layout changed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://0xtigerclaw.github.io/skybench/deskmage-50.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css?v=0861d4107701">
+<link rel="stylesheet" href="analytics.css?v=3a391888c2ce">
+<script defer src="analytics.js?v=9f4b51f6b9a3"></script>
+<style>
+main{max-width:1200px;margin:auto}
+.bar,.credits,.byline,.metrics{display:flex;align-items:center}
+.bar{justify-content:space-between;gap:12px;margin:22px 4%}
+#result{font-variant-numeric:tabular-nums;background:white;letter-spacing:-.015em}
+.banner{height:166px;padding:19px 48px;background:#eef9ff url(sky.svg) right center/auto 100% no-repeat;border-bottom:1px solid #c8deef}
+.byline{gap:16px;font-size:20px;font-weight:550;color:#375575}
+.byline .brand{margin:0;color:var(--ink);font-size:27px}
+.byline .brand:after{content:"";height:23px;width:1px;background:#a3c0d7;margin-left:8px}
+h1{font-size:clamp(44px,4.58vw,55px);margin:6px 0 5px;letter-spacing:-.045em;text-wrap:balance}
+.banner p{font-size:22px;font-weight:540;color:#344965}
+.metrics{height:138px;margin:0 48px;border-bottom:1px solid #cfdeed;gap:6%}
+.metrics p{flex:1;font-size:21px;color:#425a78;font-weight:520}
+.metrics strong{display:block;font-size:54px;line-height:1.17;color:var(--ink);letter-spacing:-.048em}
+.metrics strong span{color:#1665c7;font-size:29px;letter-spacing:-.03em;margin-left:9px}
+.metrics p:first-child strong{color:#1665c7}
+.breakdown{padding:14px 48px 18px}
+.breakdown div{display:grid;grid-template-columns:34% 1fr 14%;align-items:center;gap:10px;min-height:39px;font-size:22px;font-weight:540}
+.breakdown div:first-child{font-size:18px;color:var(--grey);font-weight:600}
+.breakdown b,.breakdown div:first-child span:last-child{text-align:right}
+.marks{display:block;height:19px;background:linear-gradient(to right,#236cd1 var(--right,100%),#ffd3c5 0);mask:repeating-linear-gradient(to right,#000 0 calc(10% - 6px),transparent 0 10%)}
+.miss .marks{--right:70%}
+.miss b{color:#a43412}
+.credits{min-height:60px;background:#f1f6fc;color:#354c68;justify-content:space-between;gap:14px;padding:12px 48px;font-size:19px;font-weight:530}
+.credits b{color:#124e99}
+section{margin:44px 4%;display:grid;grid-template-columns:1fr 1fr;gap:6%}
+section h2{font-size:26px}
+section p{margin-top:12px;color:#384e6b;line-height:1.6}
+section a{font-weight:600;color:var(--blue)}
+section a:hover{text-decoration:underline}
+@media(max-width:1060px){
+.banner{background-size:auto 80%;background-position:right -80px center}
+h1{font-size:44px}
+.banner p,.metrics p,.breakdown div{font-size:18px}
+.metrics strong{font-size:42px}
+.metrics strong span{font-size:26px}
+.credits{font-size:16px}
+}
+@media(max-width:850px){
+.banner,.metrics,.credits{height:auto;min-height:0}
+.banner{padding:22px 4%;background-image:none}
+.byline,.banner p{font-size:15px}
+.byline .brand{font-size:22px}
+h1{font-size:clamp(30px,6vw,42px);margin:14px 0 8px}
+.metrics{margin:0 4%;padding:20px 0;gap:2%;align-items:start}
+.metrics p{font-size:14px}
+.metrics strong{font-size:clamp(22px,5vw,38px);white-space:nowrap}
+.metrics strong span{font-size:16px}
+.breakdown{padding:12px 4%}
+.breakdown div,.breakdown div:first-child{grid-template-columns:42% 1fr 14%;font-size:15px;gap:5px}
+.marks{height:13px;mask:repeating-linear-gradient(to right,#000 0 calc(10% - 3px),transparent 0 10%)}
+.credits{padding:15px 4%;flex-wrap:wrap;gap:3px 12px;font-size:14px}
+section{margin:28px 4%;grid-template-columns:1fr;gap:25px}
+}
+@media(max-width:540px){
+.bar{margin-block:14px}
+.bar a{font-size:13px;padding-inline:6px}
+.metrics p,.breakdown div,.breakdown div:first-child,.byline{font-size:13px}
+.metrics strong span{display:block;font-size:14px;margin:0}
+.metrics p:first-child{display:flex;flex-direction:column}
+.metrics p:first-child strong{display:contents;font-size:23px}
+.metrics p:first-child strong span{order:1}
+.byline{gap:10px}
+.byline .brand{gap:5px;font-size:20px}
+.byline img{width:24px;height:24px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="bar">
+<a class="textlink" href="index.html#deskmage-holdout">← Leaderboard</a>
+<a class="button primary" href="deskmage-50.png" download>Download graphic ↓</a>
+</div>
+<article id="result" aria-label="Independently graded result">
+<div class="banner">
+<div class="byline"><a class="brand" href="index.html"><img src="mark.svg" alt="" width="31" height="31">SkyBench</a> Job application</div>
+<h1>Deskmage on 50 unseen CVs<span>.</span></h1>
+<p>Deskmage 0.3.3 · Gemma 4 E2B + adapter · Linux · Tesla T4</p>
+</div>
+<div class="metrics">
+<p><strong>47/50 <span>94%</span></strong>Correct drafts</p>
+<p><strong>747/750</strong>Correct fields</p>
+<p><strong>4.44 s</strong>Median time</p>
+</div>
+<div class="breakdown">
+<div><span>What changed</span><span>10 CVs per group</span><span>Correct</span></div>
+<div><span>Original layout</span><i aria-hidden="true" class="marks"></i><b>10/10</b></div>
+<div><span>CV layout only</span><i aria-hidden="true" class="marks"></i><b>10/10</b></div>
+<div class="miss"><span>Form layout only</span><i aria-hidden="true" class="marks"></i><b>7/10</b></div>
+<div><span>Field names only</span><i aria-hidden="true" class="marks"></i><b>10/10</b></div>
+<div><span>All three changes</span><i aria-hidden="true" class="marks"></i><b>10/10</b></div>
+</div>
+<div class="credits"><b>Run by Silu Panda · Independently graded by SkyBench</b><span>One try per CV · Model warmed up before timing</span></div>
+</article>
+<section aria-label="Study notes">
+<div><h2>Where the three drafts went wrong</h2>
+<p>Deskmage saved all 50 drafts. It dropped part of an employer’s name once and missed one skill on each of two other forms. It calculated full-time experience correctly and left the unsupported referral code blank on all 50.</p>
+<p>All three misses occurred when only the form layout changed. Each group used different CVs, so we can’t isolate the effect of layout from these results.</p>
+<p>The <a href="pr-11-deskmage-2.html">original three public CVs</a> took a median of 4.43 seconds. We report the two samples separately.</p></div>
+<div><h2>How we checked the result</h2>
+<p>SkyBench prepared 50 fictional CVs and kept the answer key private. <a href="https://github.com/SiluPanda/deskmage">Silu Panda</a> fixed the build and settings before seeing the cases and <a href="https://github.com/0xtigerclaw/skybench/pull/11#issuecomment-8237545863">returned the run logs</a>. We graded all 750 answers against the key. A draft needed all 15 fields correct within ten minutes.</p>
+<p>Silu reported one unassisted attempt per case on a Colab T4 with 51 GB RAM, using Chrome’s Linux accessibility interface. Loading the model and two warm-up queries happened before timing. The median includes every attempt. SkyBench reviewed the logs without rerunning the agent.</p>
+<p><a href="https://github.com/0xtigerclaw/skybench/pull/11#issuecomment-8227019084">Frozen configuration ↗</a></p></div>
+</section>
+</main>
+<footer><div class="wrap"><span>SkyBench · Independent computer-use benchmark</span><a href="deskmage-50.png">Results graphic</a><a href="https://github.com/0xtigerclaw/skybench/blob/main/CONTRIBUTING.md">Test a variant ↗</a><a data-analytics="skyindex_click" href="https://0xtigerclaw.github.io/skydive-alternatives/">SkyIndex ↗</a><a data-analytics="github_click" href="https://github.com/0xtigerclaw/skybench">GitHub ↗</a><button type="button" id="analytics-settings" hidden>Analytics preferences</button></div></footer>
+<aside id="analytics-choice" aria-label="Analytics preferences" hidden>
+<p>Allow Google Analytics cookies to measure visits, traffic sources and link clicks? You can change your choice in the footer. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Learn more</a></p>
+<div><button type="button" data-decline>Decline</button><button type="button" data-allow>Allow</button></div>
+</aside>
+</body></html>

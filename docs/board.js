@@ -299,6 +299,7 @@ function activate(data) {
   };
   function switchView(next,preferred) {
     task=next;
+    $('deskmage-holdout').hidden=task!=='cv';
     const available=rows.filter(r=>r.task===task);
     os=available.some(r=>r.os===preferred)?preferred:available[0].os;
     $('task').value=task;
@@ -401,6 +402,7 @@ function activate(data) {
       <div class="stats">${g.full}/${g.n} correct · ${g.median.toFixed(2)} s median · ${costLabel(g)}</div>
       ${attempts}
       <div class="links"><a href="runs.html#${safe(g.id)}">Run records ↗</a>
+      ${g.share==='pr-11-deskmage-2'?'<a href="deskmage-50.html">50 unseen CVs · 47/50 independently graded →</a>':''}
       ${share?'<a href="'+safe(share)+'.html">Share results and badge ↗</a>':''}
       ${g.pr?'<a href="https://github.com/0xtigerclaw/skybench/pull/'+g.pr+'">PR #'+g.pr+' ↗</a>':''}</div>
       ${info?'<p>'+info+'</p>':''}
@@ -458,7 +460,8 @@ function activate(data) {
     if (target) {
       choices.set(target.group,target);
       switchView(target.task,target.os);
-    } else if (hash==='community-mac') switchView('cv','macOS');
+    } else if (hash==='deskmage-holdout') switchView('cv','Linux');
+    else if (hash==='community-mac') switchView('cv','macOS');
     else return;
     $(hash)?.scrollIntoView({block:'center'});
   }
