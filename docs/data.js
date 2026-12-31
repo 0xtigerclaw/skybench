@@ -2668,6 +2668,108 @@ const boards = {
       "context": "T4 preloaded \u00b7 51 GB RAM"
     },
     {
+      "key": "deskmage",
+      "agent": "deskmage",
+      "model": "deskmage-e2b",
+      "version": "0.3.4",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M4",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 12,
+      "share": "pr-12-deskmage-1",
+      "anchor": "pr-12-deskmage-1",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 8,
+      "median": 7.79,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/deskmage-job-application-2-20261230-213651.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 7.79,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-job-application-4-20261230-213704.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 7.39,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-job-application-5-20261230-213721.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 12.07,
+          "cost_usd": ""
+        }
+      ]
+    },
+    {
+      "key": "deskmage",
+      "agent": "deskmage",
+      "model": "deskmage-e2b",
+      "version": "0.3.4",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M4",
+      "task": "The Planted Line",
+      "challenge": "planted-line",
+      "pr": 12,
+      "share": "pr-12-deskmage-2",
+      "anchor": "pr-12-deskmage-2",
+      "where": "offline",
+      "billing": "local",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 7,
+      "median": 6.53,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/deskmage-planted-line-2-20261230-213733.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 6.53,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-planted-line-4-20261230-213744.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 6.51,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/deskmage-planted-line-5-20261230-213755.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 6.62,
+          "cost_usd": ""
+        }
+      ]
+    },
+    {
       "key": "zerodive",
       "agent": "ZeroDive",
       "model": "DeepSeek V4.1 Flash 1214",
