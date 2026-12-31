@@ -62,20 +62,16 @@
 #insight button{margin-left:auto;white-space:nowrap;font-size:14px;color:var(--blue);font-weight:600}
 
 /* A separate sample with its own denominator, outside the sortable table. */
-#deskmage-holdout{margin-top:32px;border-block:1px solid #d5e1ed;padding-bottom:14px;scroll-margin-top:24px}
-.holdout-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;background:#eef7ff;padding:12px 16px;color:#255992;font-size:14px}
-.holdout-label h2{font-size:20px;color:var(--ink)}
-.holdout-result{display:grid;grid-template-columns:2fr repeat(3,1fr) auto;gap:12px;align-items:center;padding:17px 16px 12px;font-variant-numeric:tabular-nums}
-.holdout-result strong{font-size:19px;letter-spacing:-.02em}
-.holdout-result small,#deskmage-holdout p{display:block;font-size:13px;color:var(--grey)}
-#deskmage-holdout p{padding-inline:16px}
+#deskmage-holdout{margin-top:20px;border-block:1px solid #d5e1ed;scroll-margin-top:24px}
+.holdout-result{display:grid;grid-template-columns:minmax(270px,2.3fr) repeat(3,1fr) auto;gap:12px;align-items:center;padding:15px 10px;font-variant-numeric:tabular-nums}
+.holdout-result strong{font-size:17px;letter-spacing:-.02em}
+.holdout-result small{display:block;font-size:13px;color:var(--grey)}
 .holdout-result span:last-child{color:var(--blue);font-size:15px;font-weight:600}
 .holdout-result:hover span:last-child{text-decoration:underline}
-@media(max-width:760px){
-  .holdout-result{grid-template-columns:repeat(3,1fr);gap:12px 6px}
+@media(max-width:840px){
+  .holdout-result{grid-template-columns:repeat(3,1fr);gap:10px 6px;padding-inline:2px}
   .holdout-result span:is(:first-child,:last-child){grid-column:1/-1}
   .holdout-result small{font-size:12px}
-  .holdout-label,.holdout-result,#deskmage-holdout p{padding-inline:8px}
 }
 
 /* The dialog is independent from the sponsor and consent controls. */

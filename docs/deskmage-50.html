@@ -116,13 +116,16 @@ section{margin:28px 4%;grid-template-columns:1fr;gap:25px}
 <div class="credits"><b>Run by Silu Panda · Independently graded by SkyBench</b><span>One try per CV · Model warmed up before timing</span></div>
 </article>
 <section aria-label="Study notes">
-<div><h2>Where the three drafts went wrong</h2>
-<p>Deskmage saved all 50 drafts. It dropped part of an employer’s name once and missed one skill on each of two other forms. It calculated full-time experience correctly and left the unsupported referral code blank on all 50.</p>
-<p>All three misses occurred when only the form layout changed. Each group used different CVs, so we can’t isolate the effect of layout from these results.</p>
-<p>The <a href="pr-11-deskmage-2.html">original three public CVs</a> took a median of 4.43 seconds. We report the two samples separately.</p></div>
+<div><h2>What caused the three errors?</h2>
+<p>Deskmage saved all 50 drafts. Each of the three incorrect drafts had one wrong field. Silu Panda reviewed the agent’s logs and traced the errors to two steps.</p>
+<p><strong>Skill selection.</strong> On two CVs, Gemma selected only two of the three listed skills. Deskmage clicked exactly the two it selected each time.</p>
+<p><strong>CV parsing.</strong> Deskmage’s code for removing the section heading “Work” also removed those letters from an employer’s name. “Works” became “s”.</p>
+<p>All three errors occurred in the group where only the form layout changed. Each group used different CVs, so this pattern alone can’t establish that layout caused the errors.</p></div>
 <div><h2>How we checked the result</h2>
 <p>SkyBench prepared 50 fictional CVs and kept the answer key private. <a href="https://github.com/SiluPanda/deskmage">Silu Panda</a> fixed the build and settings before seeing the cases and <a href="https://github.com/0xtigerclaw/skybench/pull/11#issuecomment-8237545863">returned the run logs</a>. We graded all 750 answers against the key. A draft needed all 15 fields correct within ten minutes.</p>
-<p>Silu reported one unassisted attempt per case on a Colab T4 with 51 GB RAM, using Chrome’s Linux accessibility interface. Loading the model and two warm-up queries happened before timing. The median includes every attempt. SkyBench reviewed the logs without rerunning the agent.</p>
+<p>All 50 drafts had the correct years of full-time experience and left the referral code blank. None of the CVs supplied a code.</p>
+<p>Silu reported one unassisted attempt per case on a Colab T4 with 51 GB RAM, using Chrome’s Linux accessibility interface. Model loading and two warm-up queries preceded the timer. We graded his logs without rerunning the agent.</p>
+<p>The median was 4.44 seconds across all 50 attempts, compared with 4.43 seconds on the <a href="pr-11-deskmage-2.html">original three public CVs</a>.</p>
 <p><a href="https://github.com/0xtigerclaw/skybench/pull/11#issuecomment-8227019084">Frozen configuration ↗</a></p></div>
 </section>
 </main>
