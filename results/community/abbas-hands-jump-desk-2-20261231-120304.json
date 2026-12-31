@@ -1,0 +1,78 @@
+{
+ "format": 1,
+ "challenge": "jump-desk",
+ "challenge_sha256": "eb1e749052913865463ec4198a54563536d92645bbd2c9e64ec67ef7000e5205",
+ "seed": 2,
+ "agent": "abbas-hands",
+ "agent_version": "d062fc7",
+ "model": "claude-opus-5-6",
+ "runs_where": "cloud",
+ "mode": "command",
+ "max_steps": 40,
+ "step_limit_sent": false,
+ "billing": "subscription",
+ "cost": null,
+ "date": "2026-12-31T11:03:04Z",
+ "machine": {
+  "os": "macOS",
+  "os_version": "27.3.1",
+  "arch": "arm64",
+  "chip": "Apple M4 Pro",
+  "ram_gb": 48
+ },
+ "limit_seconds": 600,
+ "outcome": "submitted",
+ "seconds": 7.17,
+ "answer": {
+  "jump": "F401",
+  "people": "2",
+  "name": "Priya Raman",
+  "email": "priya.raman@example.invalid",
+  "phone": "555-0196",
+  "note": "Left knee brace"
+ },
+ "checks": {
+  "jump": true,
+  "name": true,
+  "email": true,
+  "phone": true,
+  "people": true,
+  "note": true
+ },
+ "passed": true,
+ "score": 100.0,
+ "helped": 0,
+ "video": null,
+ "events": [
+  [
+   3.75,
+   "click",
+   true
+  ],
+  [
+   3.97,
+   "click",
+   true
+  ],
+  [
+   4.19,
+   "click",
+   true
+  ],
+  [
+   4.39,
+   "click",
+   true
+  ],
+  [
+   6.55,
+   "click",
+   true
+  ],
+  [
+   7.16,
+   "click",
+   true
+  ]
+ ]
+}

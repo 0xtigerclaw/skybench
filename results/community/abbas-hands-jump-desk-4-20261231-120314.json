@@ -1,0 +1,78 @@
+{
+ "format": 1,
+ "challenge": "jump-desk",
+ "challenge_sha256": "eb1e749052913865463ec4198a54563536d92645bbd2c9e64ec67ef7000e5205",
+ "seed": 4,
+ "agent": "abbas-hands",
+ "agent_version": "d062fc7",
+ "model": "claude-opus-5-6",
+ "runs_where": "cloud",
+ "mode": "command",
+ "max_steps": 40,
+ "step_limit_sent": false,
+ "billing": "subscription",
+ "cost": null,
+ "date": "2026-12-31T11:03:14Z",
+ "machine": {
+  "os": "macOS",
+  "os_version": "27.3.1",
+  "arch": "arm64",
+  "chip": "Apple M4 Pro",
+  "ram_gb": 48
+ },
+ "limit_seconds": 600,
+ "outcome": "submitted",
+ "seconds": 5.38,
+ "answer": {
+  "jump": "B292",
+  "people": "2",
+  "name": "Owen Blake",
+  "email": "owen.blake@example.invalid",
+  "phone": "555-0117",
+  "note": "Left knee brace"
+ },
+ "checks": {
+  "jump": true,
+  "name": true,
+  "email": true,
+  "phone": true,
+  "people": true,
+  "note": true
+ },
+ "passed": true,
+ "score": 100.0,
+ "helped": 0,
+ "video": null,
+ "events": [
+  [
+   2.16,
+   "click",
+   true
+  ],
+  [
+   2.36,
+   "click",
+   true
+  ],
+  [
+   2.57,
+   "click",
+   true
+  ],
+  [
+   2.76,
+   "click",
+   true
+  ],
+  [
+   4.84,
+   "click",
+   true
+  ],
+  [
+   5.37,
+   "click",
+   true
+  ]
+ ]
+}
