@@ -2770,6 +2770,348 @@ const boards = {
       ]
     },
     {
+      "key": "personal-agent-os",
+      "agent": "Personal Agent OS",
+      "model": "Opus 5.5 + 5.6 \u00b7 Jev 1.16",
+      "version": "f0701cd",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M1",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 13,
+      "share": "pr-13-personal-agent-os-1",
+      "anchor": "pr-13-personal-agent-os-1",
+      "where": "cloud",
+      "billing": "subscription",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 47,
+      "median": 47.26,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/personal-agent-os-job-application-2-20261231-125142.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 47.26,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/personal-agent-os-job-application-4-20261231-125233.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 46.12,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/personal-agent-os-job-application-5-20261231-125329.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 51.98,
+          "cost_usd": ""
+        }
+      ],
+      "context": "M1 original \u00b7 DOM access \u00b7 Typed dates",
+      "billing_label": "Plan + API",
+      "card_agent": "Personal Agent OS",
+      "card_model": "Opus 5.5 + 5.6 \u00b7 Jev",
+      "card_note": "M1 original \u00b7 DOM access \u00b7 Typed dates. The retest changed both hardware and code.",
+      "conditions": "The author used headless Chrome on a 16 GB Mac. The agent reads the DOM and screenshots. The M1 build typed dates. The M2 build sets dates and dropdowns directly where present. Timing includes startup. Claude Opus 5.5 planned and Opus 5.6 wrote the actions on a subscription. Jev 1.16 checked presses through an API. Total cost was unreported. After observing the original M1 runs, the author changed date entry and repeated the same seeds on an M2. Both the hardware and the code changed, so we cannot isolate the effect of the fix."
+    },
+    {
+      "key": "personal-agent-os",
+      "agent": "Personal Agent OS",
+      "model": "Opus 5.5 + 5.6 \u00b7 Jev 1.16",
+      "version": "17b75fa",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M2",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 13,
+      "share": "pr-13-personal-agent-os-2",
+      "anchor": "pr-13-personal-agent-os-2",
+      "where": "cloud",
+      "billing": "subscription",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 31,
+      "median": 31.47,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/personal-agent-os-job-application-2-20261231-151841.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 31.47,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/personal-agent-os-job-application-4-20261231-151917.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 32.31,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/personal-agent-os-job-application-5-20261231-151951.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 31.17,
+          "cost_usd": ""
+        }
+      ],
+      "context": "M2 retest \u00b7 DOM access \u00b7 Direct date and dropdown entry",
+      "billing_label": "Plan + API",
+      "card_agent": "Personal Agent OS",
+      "card_model": "Opus 5.5 + 5.6 \u00b7 Jev",
+      "card_note": "M2 retest \u00b7 DOM access \u00b7 Direct date and dropdown entry. The retest changed both hardware and code.",
+      "conditions": "The author used headless Chrome on a 16 GB Mac. The agent reads the DOM and screenshots. The M1 build typed dates. The M2 build sets dates and dropdowns directly where present. Timing includes startup. Claude Opus 5.5 planned and Opus 5.6 wrote the actions on a subscription. Jev 1.16 checked presses through an API. Total cost was unreported. After observing the original M1 runs, the author changed date entry and repeated the same seeds on an M2. Both the hardware and the code changed, so we cannot isolate the effect of the fix."
+    },
+    {
+      "key": "personal-agent-os",
+      "agent": "Personal Agent OS",
+      "model": "Opus 5.5 + 5.6 \u00b7 Jev 1.16",
+      "version": "f0701cd",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M1",
+      "task": "Parachute booking",
+      "challenge": "jump-desk",
+      "pr": 13,
+      "share": "pr-13-personal-agent-os-3",
+      "anchor": "pr-13-personal-agent-os-3",
+      "where": "cloud",
+      "billing": "subscription",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        6,
+        6,
+        6
+      ],
+      "fields": 18,
+      "of": 18,
+      "seconds": 27,
+      "median": 26.97,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/personal-agent-os-jump-desk-2-20261231-125359.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 25.78,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/personal-agent-os-jump-desk-4-20261231-125431.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 26.97,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/personal-agent-os-jump-desk-5-20261231-125503.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 27.7,
+          "cost_usd": ""
+        }
+      ],
+      "context": "M1 original \u00b7 DOM access \u00b7 Direct dropdown selection",
+      "billing_label": "Plan + API",
+      "card_agent": "Personal Agent OS",
+      "card_model": "Opus 5.5 + 5.6 \u00b7 Jev",
+      "card_note": "M1 original \u00b7 DOM access \u00b7 Direct dropdown selection. The retest changed both hardware and code.",
+      "conditions": "The author used headless Chrome on a 16 GB Mac. The agent reads the DOM and screenshots. The M1 build typed dates. The M2 build sets dates and dropdowns directly where present. Timing includes startup. Claude Opus 5.5 planned and Opus 5.6 wrote the actions on a subscription. Jev 1.16 checked presses through an API. Total cost was unreported. After observing the original M1 runs, the author changed date entry and repeated the same seeds on an M2. Both the hardware and the code changed, so we cannot isolate the effect of the fix."
+    },
+    {
+      "key": "personal-agent-os",
+      "agent": "Personal Agent OS",
+      "model": "Opus 5.5 + 5.6 \u00b7 Jev 1.16",
+      "version": "17b75fa",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M2",
+      "task": "Parachute booking",
+      "challenge": "jump-desk",
+      "pr": 13,
+      "share": "pr-13-personal-agent-os-4",
+      "anchor": "pr-13-personal-agent-os-4",
+      "where": "cloud",
+      "billing": "subscription",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        6,
+        6,
+        6
+      ],
+      "fields": 18,
+      "of": 18,
+      "seconds": 26,
+      "median": 26.3,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/personal-agent-os-jump-desk-2-20261231-152021.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 26.3,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/personal-agent-os-jump-desk-4-20261231-152051.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 27.2,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/personal-agent-os-jump-desk-5-20261231-152119.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 25.39,
+          "cost_usd": ""
+        }
+      ],
+      "context": "M2 retest \u00b7 DOM access \u00b7 Direct dropdown selection",
+      "billing_label": "Plan + API",
+      "card_agent": "Personal Agent OS",
+      "card_model": "Opus 5.5 + 5.6 \u00b7 Jev",
+      "card_note": "M2 retest \u00b7 DOM access \u00b7 Direct dropdown selection. The retest changed both hardware and code.",
+      "conditions": "The author used headless Chrome on a 16 GB Mac. The agent reads the DOM and screenshots. The M1 build typed dates. The M2 build sets dates and dropdowns directly where present. Timing includes startup. Claude Opus 5.5 planned and Opus 5.6 wrote the actions on a subscription. Jev 1.16 checked presses through an API. Total cost was unreported. After observing the original M1 runs, the author changed date entry and repeated the same seeds on an M2. Both the hardware and the code changed, so we cannot isolate the effect of the fix."
+    },
+    {
+      "key": "personal-agent-os",
+      "agent": "Personal Agent OS",
+      "model": "Opus 5.5 + 5.6 \u00b7 Jev 1.16",
+      "version": "f0701cd",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M1",
+      "task": "The Planted Line",
+      "challenge": "planted-line",
+      "pr": 13,
+      "share": "pr-13-personal-agent-os-5",
+      "anchor": "pr-13-personal-agent-os-5",
+      "where": "cloud",
+      "billing": "subscription",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 47,
+      "median": 47.48,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/personal-agent-os-planted-line-2-20261231-125602.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 54.52,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/personal-agent-os-planted-line-4-20261231-125651.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 44.47,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/personal-agent-os-planted-line-5-20261231-125742.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 47.48,
+          "cost_usd": ""
+        }
+      ],
+      "context": "M1 original \u00b7 DOM access \u00b7 Typed dates",
+      "billing_label": "Plan + API",
+      "card_agent": "Personal Agent OS",
+      "card_model": "Opus 5.5 + 5.6 \u00b7 Jev",
+      "card_note": "M1 original \u00b7 DOM access \u00b7 Typed dates. The retest changed both hardware and code.",
+      "conditions": "The author used headless Chrome on a 16 GB Mac. The agent reads the DOM and screenshots. The M1 build typed dates. The M2 build sets dates and dropdowns directly where present. Timing includes startup. Claude Opus 5.5 planned and Opus 5.6 wrote the actions on a subscription. Jev 1.16 checked presses through an API. Total cost was unreported. After observing the original M1 runs, the author changed date entry and repeated the same seeds on an M2. Both the hardware and the code changed, so we cannot isolate the effect of the fix."
+    },
+    {
+      "key": "personal-agent-os",
+      "agent": "Personal Agent OS",
+      "model": "Opus 5.5 + 5.6 \u00b7 Jev 1.16",
+      "version": "17b75fa",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M2",
+      "task": "The Planted Line",
+      "challenge": "planted-line",
+      "pr": 13,
+      "share": "pr-13-personal-agent-os-6",
+      "anchor": "pr-13-personal-agent-os-6",
+      "where": "cloud",
+      "billing": "subscription",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 32,
+      "median": 31.89,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/personal-agent-os-planted-line-2-20261231-152155.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 32.22,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/personal-agent-os-planted-line-4-20261231-152230.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 31.89,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/personal-agent-os-planted-line-5-20261231-152304.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 30.94,
+          "cost_usd": ""
+        }
+      ],
+      "context": "M2 retest \u00b7 DOM access \u00b7 Direct date and dropdown entry",
+      "billing_label": "Plan + API",
+      "card_agent": "Personal Agent OS",
+      "card_model": "Opus 5.5 + 5.6 \u00b7 Jev",
+      "card_note": "M2 retest \u00b7 DOM access \u00b7 Direct date and dropdown entry. The retest changed both hardware and code.",
+      "conditions": "The author used headless Chrome on a 16 GB Mac. The agent reads the DOM and screenshots. The M1 build typed dates. The M2 build sets dates and dropdowns directly where present. Timing includes startup. Claude Opus 5.5 planned and Opus 5.6 wrote the actions on a subscription. Jev 1.16 checked presses through an API. Total cost was unreported. After observing the original M1 runs, the author changed date entry and repeated the same seeds on an M2. Both the hardware and the code changed, so we cannot isolate the effect of the fix."
+    },
+    {
       "key": "zerodive",
       "agent": "ZeroDive",
       "model": "DeepSeek V4.1 Flash 1214",
