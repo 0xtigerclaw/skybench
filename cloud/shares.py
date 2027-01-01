@@ -82,6 +82,8 @@ def cost_per_success(g, plan="Plan"):
         return f"${g['estimated_cost_per_success_usd']:.2f} Estimated"
     if dedicated_gpu(g):
         return 'Local GPU†'
+    if g.get('billing_label'):
+        return g['billing_label']
     if g['total'] is None:
         return {'local': 'Local', 'unknown': 'Unknown', 'api': 'Unreported'}.get(g.get('billing'), plan)
     return f"${g['total']/g['full']:.4f}" if g['full'] else 'N/A'
@@ -122,6 +124,8 @@ def score_row(g, featured=None):
         name = 'FastDesk · DOM'
     model = 'Undisclosed' if g['model']=='not stated' else g['model']
     model = {4:'V4.1 Flash', 9:'Flash + Haiku 5.5', 11:'Gemma 4 E2B · T4'}.get(g.get('pr'), model)
+    name = g.get('card_agent', name)
+    model = g.get('card_model', model)
     source = '' if g.get('official') else '<sup>*</sup>'
     style = 'score focus' if g == featured else 'score'
     size = ' style="font-size:18px"' if g.get('estimated_cost_per_success_usd') is not None else ''
@@ -163,6 +167,9 @@ def automatic(g):
             f"({g['task'].lower()}) with {model[:55]}. Median time was {g['median']:.2f}s.")
     conditions = (f"Reported inference location: {g['where']}. Billing: {g['billing']}. "
                   "Median time includes every attempt. See the PR for the author’s setup.")
+    if g.get('conditions'):
+        conditions = g['conditions']
+        post += f" {g['card_note']}"
     if g['pr'] == 4:
         conditions = ("The original Windows build got 0/3. The author fixed form handling after seeing those failures, "
                       "then repeated the same three CVs and got 3/3. Separately, the frozen build e8d67a8 got 9/10 "
@@ -247,6 +254,8 @@ def card(boards, spec, g, *, portrait=False):
         text = 'Syelo used discounted rates. Cost excludes routing. Hardware varies.'
     if g.get('pr') == 11:
         text = 'Deskmage used a preloaded model on a Colab T4. CPU and RAM differed by run group.'
+    if g.get('card_note'):
+        text = html.escape(g['card_note'])
     title = html.escape(spec['name'])
     detail = html.escape(spec['detail']) + ' · ' + ('Omarchy Linux' if dedicated_gpu(g) else html.escape(platform))
     feature = ''
@@ -278,6 +287,8 @@ def publish(boards, masthead, stylesheet, analytics, footer):
         planted = g.get('challenge') == 'planted-line'
         hardware = html.escape(g['chip']) if 'share' in g else 'Apple '+spec['chip']
         project = ''
+        if g.get('pr') == 13 and g['key'] == 'personal-agent-os':
+            project = '<a href="https://github.com/coderexpert123/personal-agent-os">Personal Agent OS ↗</a> · '
         if g.get('pr') == 4:
             project = ('<a href="https://github.com/ZeroTheGOAT/zero-dive">ZeroDive ↗</a> · '
                        '<a href="https://github.com/0xtigerclaw/skybench/pull/4#issuecomment-8189736906">10 new CVs ↗</a> · ')

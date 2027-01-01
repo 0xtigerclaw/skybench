@@ -144,9 +144,16 @@ def message(number, author, rows):
     if not re.fullmatch(r'[a-zA-Z0-9-]+(?:\[bot\])?', author):
         raise ValueError('Invalid GitHub login')
     lines = [f'Hey @{author}, your results are live on SkyBench! Thanks for contributing.', '']
+    personal = number == 13 and all(g['key']=='personal-agent-os' for g in rows)
+    if personal:
+        lines.extend(['Both setups read the DOM. The original M1 build typed dates. '
+                      'The M2 retest used the same seeds and set dates and dropdowns directly where present. '
+                      'Hardware and code changed together.', ''])
     for g in rows:
         setup = re.sub(r'[^A-Za-z0-9 .+·/-]', '', g['version']+' · '+g['model'])[:85]
-        if method := g.get('input_method') or g.get('controller'):
+        if personal:
+            setup = g['context'].split(' · ')[0] + ' · ' + g['version']
+        elif method := g.get('input_method') or g.get('controller'):
             setup += ' · ' + method
         lines.append(f"- [{g['agent']} {setup} · {g['task']}]({SITE}{g['share']}.html) "
                      f"got {g['full']}/{g['n']} drafts right, with {g['fields']}/{g['of']} fields correct "

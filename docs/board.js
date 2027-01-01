@@ -38,6 +38,7 @@ const apprentice = '<a href="https://magiccursor.in/apprentice">Magic Cursor App
 const hardwareNote = '† <strong>oma-use</strong> used <a href="https://omarchy.org/manual/ai/">Omarchy Linux</a> on both machines. An M2 Ultra ran Chromium and a dedicated RTX PRO 6000 ran Qwen4. The test did not isolate the effect of the OS on speed. No API fee was reported. Hardware and electricity are excluded.';
 
 function billing(g) {
+  if (g.billing_label) return safe(g.billing_label);
   if (dedicatedGPU(g)) return 'Local GPU†';
   return ({local:'Local',unknown:'Unknown',api:'Unreported'})[g.billing] || 'Plan';
 }
@@ -83,7 +84,7 @@ function runLog(data){
     `<section><h2>${safe(g.task)} · ${safe(g.platform)} · Community</h2>
     <article id="${g.anchor}"><h3>${agentTitle(g)} · ${label(g)}</h3>
     <p>${method(g)?safe(method(g))+' · ':''}${g.full}/${g.n} correct · ${g.fields}/${g.of} fields · ${g.median.toFixed(2)} s median</p>
-    <p class="conditions">${g.controller?apprentice+' · ':''}${dedicatedGPU(g)?hardwareNote:safe(g.chip)} · <a href="https://github.com/0xtigerclaw/skybench/pull/${g.pr}">PR #${g.pr}</a> · <a href="${g.share}.html">Share results and badge ↗</a></p>${details(g)}</article></section>`).join('\n');
+    <p class="conditions">${g.controller?apprentice+' · ':''}${dedicatedGPU(g)?hardwareNote:safe(g.conditions || g.chip)} · <a href="https://github.com/0xtigerclaw/skybench/pull/${g.pr}">PR #${g.pr}</a> · <a href="${g.share}.html">Share results and badge ↗</a></p>${details(g)}</article></section>`).join('\n');
   return submitted+Object.keys(tasks).map(key=>{
     const setups=data[key].map(g=>`<article id="${runId(key,g)}">
       <h3>${agentTitle(g)} · ${label(g)}</h3>
@@ -389,7 +390,7 @@ function activate(data) {
     const summary=safe(g.version)+(note?' · '+safe(note):'');
     const share=g.share || (g.source==='communityMac' && sharePages.has(g.key)?g.key:null);
     const onTable=displayed.includes(g);
-    const info=g.source==='communityMac'?conditions[g.key]:
+    const info=g.conditions?safe(g.conditions):g.source==='communityMac'?conditions[g.key]:
       dedicatedGPU(g)?hardwareNote:g.input_method?fastDeskNote:g.controller?apprentice+' · Estimated API costs based on token counts. The runs used a subscription.':
       partial(g)?'Discounted price excludes the routing call. Haiku handled one fallback.':
       g.pr===11?'Preloaded model on a Colab T4. CPU and RAM differed between versions.':g.chip?safe(g.chip):'';

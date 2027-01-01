@@ -54,11 +54,43 @@ def batches(root, number, files, agents, models):
                              for (path, r), cost in zip(pairs, costs)])
 
 
+def describe_personal_agent(row):
+    """Describe the two author-reported setups without changing the submitted runs."""
+    retest = row['version'] == '17b75fa'
+    stage = 'M2 retest' if retest else 'M1 original'
+    if row['challenge'] == 'jump-desk':
+        entry = 'Direct dropdown selection'
+    elif retest:
+        entry = 'Direct date and dropdown entry'
+    else:
+        entry = 'Typed dates'
+    row.update(
+        agent='Personal Agent OS', model='Opus 5.5 + 5.6 · Jev 1.16',
+        context=f'{stage} · DOM access · {entry}',
+        billing_label='Plan + API',
+        card_agent='Personal Agent OS', card_model='Opus 5.5 + 5.6 · Jev',
+        card_note=f'{stage} · DOM access · {entry}. The retest changed both hardware and code.',
+        conditions=(
+            'The author used headless Chrome on a 16 GB Mac. The agent reads the DOM and screenshots. '
+            'The M1 build typed dates. The M2 build sets dates and dropdowns directly where present. '
+            'Timing includes startup. '
+            'Claude Opus 5.5 planned and Opus 5.6 wrote the actions on a subscription. Jev 1.16 checked '
+            'presses through an API. Total cost was unreported. '
+            'After observing the original M1 runs, the author changed date entry and repeated the same '
+            'seeds on an M2. Both the hardware and the code changed, so we cannot isolate the effect of the fix.'
+        ),
+    )
+
+
 def accepted(agents, models):
     results = []
     for file in sorted((ROOT / 'cloud/accepted').glob('*.json')):
         for row in batches(ROOT, int(file.stem), json.loads(file.read_text()), agents, models):
             # These disclosures describe the submitted builds only.
+            if row['pr'] == 13 and row['key'] == 'personal-agent-os':
+                describe_personal_agent(row)
+            if row['pr'] == 14 and row['key'] == 'abbas-hands':
+                row.update(agent='Abba’s Hands', card_agent='Abba’s Hands')
             if row['pr'] == 4 and row['key'] == 'zerodive':
                 row.update(agent='ZeroDive', model='DeepSeek V4.1 Flash 1214',
                            context='Retest on the same CVs' if '+' in row['version'] else 'Original attempt')

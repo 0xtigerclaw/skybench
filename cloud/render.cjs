@@ -16,6 +16,26 @@ const path = require('node:path');
         await document.fonts.ready;
         await Promise.all(Array.from(document.images, i => i.decode()));
         const rows = document.querySelectorAll('.score:not(.head)');
+        // Fit long setup names after the actual font loads. A clipped model
+        // or build would make two different configurations look identical.
+        for (const row of rows) {
+          for (const cell of Array.from(row.children).slice(0, 2)) {
+            let size = parseFloat(getComputedStyle(cell).fontSize);
+            while (cell.scrollWidth > cell.clientWidth && size > 18) {
+              cell.style.fontSize = --size + 'px';
+            }
+            if (cell.scrollWidth > cell.clientWidth) {
+              Object.assign(cell.style, {whiteSpace:'normal', overflowWrap:'anywhere',
+                fontSize:'16px', lineHeight:'1.05'});
+            }
+            if (cell.scrollWidth > cell.clientWidth || cell.scrollHeight > row.clientHeight) {
+              throw Error('Label does not fit the score row: ' + cell.textContent);
+            }
+          }
+        }
+        for (const line of document.querySelectorAll('.note small')) {
+          if (line.getBoundingClientRect().height > 26) line.style.fontSize = '17px';
+        }
         const limit = document.querySelector('.paired') ? 8 : 7;
         return document.fonts.check('25px Instrument') && rows.length >= 1 && rows.length <= limit &&
           document.querySelectorAll('.score.focus').length === 1 &&

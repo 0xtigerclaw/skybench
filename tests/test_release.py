@@ -92,6 +92,28 @@ class CommunityRelease(unittest.TestCase):
         self.assertIn('0/3',card)
         self.assertIn('N/A',card)
 
+    def test_personal_agent_disclosures(self):
+        rows = []
+        for version, stage in [('f0701cd', 'M1 original'), ('17b75fa', 'M2 retest')]:
+            g = dict(self.rows[0], pr=13, key='personal-agent-os', version=version,
+                     total=None, billing='subscription')
+            community.describe_personal_agent(g)
+            rows.append(g)
+            spec = shares.automatic(g)
+            self.assertIn('headless Chrome', spec['conditions'])
+            self.assertIn('seeds on an M2', spec['conditions'])
+            self.assertIn('sets dates and dropdowns directly', spec['conditions'])
+            card = shares.card(self.data, spec, g)
+            self.assertIn(stage, card)
+            self.assertIn('Typed dates' if version=='f0701cd' else 'Direct date and dropdown entry', card)
+            self.assertIn('Plan + API', card)
+            self.assertIn('Opus 5.5 + 5.6 · Jev 1.16', card)
+            self.assertNotIn('FastDesk wrote fields', card)
+        message = release.message(13, 'example', rows)
+        self.assertIn('Hardware and code changed together', message)
+        self.assertIn('M2 retest', message)
+        self.assertIn('M1 original', message)
+
     def test_stale_public_file_blocks_outreach(self):
         with patch.object(release,'live',side_effect=lambda name: not name.endswith('.png')), \
              patch.object(release,'announce') as announce:
