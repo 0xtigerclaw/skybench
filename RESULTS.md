@@ -12,6 +12,7 @@ Speed depends on the computer, so only compare times from the same hardware.
 
 | Challenge | Agent | Model | Runs where | Computer | Completed | Score | Hard fields | 3 in a row | Median time | Cost per completion | Needed help | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| job-application | atlas 0.1.0 | claude-opus-5-6 (low effort) + Sleight-2B | hybrid | macOS 27.3.1, Apple M5 Max, 48 GB | 3/3 | 100 | 6/6 | 100% | 37s | subscription | 0/3 | community |
 | job-application | deskmage 0.3.2 | deskmage-e2b | offline | Linux 6.6.159+, x86\_64, 13 GB | 3/3 | 100 | 6/6 | 100% | 11s | no API cost | 0/3 | community |
 | job-application | deskmage 0.3.3 | deskmage-e2b | offline | Linux 6.6.159+, x86\_64, 51 GB | 3/3 | 100 | 6/6 | 100% | 4s | no API cost | 0/3 | community |
 | job-application | deskmage 0.3.4 | deskmage-e2b | offline | macOS 26.7.3, Apple M4, 16 GB | 3/3 | 100 | 6/6 | 100% | 8s | no API cost | 0/3 | community |
