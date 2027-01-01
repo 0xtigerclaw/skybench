@@ -3112,6 +3112,57 @@ const boards = {
       "conditions": "The author used headless Chrome on a 16 GB Mac. The agent reads the DOM and screenshots. The M1 build typed dates. The M2 build sets dates and dropdowns directly where present. Timing includes startup. Claude Opus 5.5 planned and Opus 5.6 wrote the actions on a subscription. Jev 1.16 checked presses through an API. Total cost was unreported. After observing the original M1 runs, the author changed date entry and repeated the same seeds on an M2. Both the hardware and the code changed, so we cannot isolate the effect of the fix."
     },
     {
+      "key": "atlas",
+      "agent": "atlas",
+      "model": "claude-opus-5-6 (low effort) + Sleight-2B",
+      "version": "0.1.0",
+      "versioned": true,
+      "platform": "macOS",
+      "chip": "Apple M5 Max",
+      "task": "Job application",
+      "challenge": "job-application",
+      "pr": 15,
+      "share": "pr-15-atlas-1",
+      "anchor": "pr-15-atlas-1",
+      "where": "hybrid",
+      "billing": "subscription",
+      "n": 3,
+      "full": 3,
+      "runs": [
+        15,
+        15,
+        15
+      ],
+      "fields": 45,
+      "of": 45,
+      "seconds": 37,
+      "median": 37.06,
+      "total": null,
+      "attempts": [
+        {
+          "file": "results/community/atlas-job-application-2-20270101-212346.json",
+          "seed": 2,
+          "outcome": "submitted",
+          "seconds": 37.06,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/atlas-job-application-4-20270101-212432.json",
+          "seed": 4,
+          "outcome": "submitted",
+          "seconds": 37.66,
+          "cost_usd": ""
+        },
+        {
+          "file": "results/community/atlas-job-application-5-20270101-212516.json",
+          "seed": 5,
+          "outcome": "submitted",
+          "seconds": 36.99,
+          "cost_usd": ""
+        }
+      ]
+    },
+    {
       "key": "zerodive",
       "agent": "ZeroDive",
       "model": "DeepSeek V4.1 Flash 1214",
