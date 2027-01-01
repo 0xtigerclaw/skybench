@@ -9,7 +9,8 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-from cloud.community import FILE
+from cloud import skyindex
+from cloud.community import FILE, batches
 from cloud.shares import SITE, PAGES
 
 REPO = '0xtigerclaw/skybench'
@@ -140,7 +141,7 @@ def marker(number):
     return f'<!-- skybench-community-pr-{number} -->'
 
 
-def message(number, author, rows):
+def message(number, author, rows, repos=()):
     if not re.fullmatch(r'[a-zA-Z0-9-]+(?:\[bot\])?', author):
         raise ValueError('Invalid GitHub login')
     lines = [f'Hey @{author}, your results are live on SkyBench! Thanks for contributing.', '']
@@ -158,13 +159,19 @@ def message(number, author, rows):
         lines.append(f"- [{g['agent']} {setup} · {g['task']}]({SITE}{g['share']}.html) "
                      f"got {g['full']}/{g['n']} drafts right, with {g['fields']}/{g['of']} fields correct "
                      f"and a median time of {g['median']:.2f}s.")
+    if repos:
+        lines.append('')
+        for repo in dict.fromkeys(repos):
+            lines.append(f'You can also find [{repo} on SkyIndex]({skyindex.link(repo)}).')
+    else:
+        lines.extend(['', f'Browse other computer-use agents on [SkyIndex]({skyindex.SITE}).'])
     lines.extend(['', 'Each page has a leaderboard graphic for X and a badge for your GitHub README. '
                   'Would love it if you shared the results on X and tagged @0xsuperagent so I can repost!',
                   '', marker(number)])
     return '\n'.join(lines)
 
 
-def announce(number, rows):
+def announce(number, rows, repos=()):
     endpoint = f'issues/{number}/comments'
     def existing():
         return next((c for c in api(endpoint+'?per_page=100',paginate=True)
@@ -172,31 +179,58 @@ def announce(number, rows):
     if existing():
         print('Already announced')
         return
-    body = message(number, api(f'pulls/{number}')['user']['login'], rows)
+    body = message(number, api(f'pulls/{number}')['user']['login'], rows, repos)
     sent = api(endpoint, {'body':body})
     if sent['body']!=body or not existing():
         raise RuntimeError('Comment not confirmed. Inspect the PR before rerunning.')
     print(sent['html_url'])
 
 
-def notify(number, rows, attempts=45):
+def notify(number, rows, attempts=45, repos=()):
     wait_live([g['share'] for g in rows], attempts)
-    announce(number, rows)
+    skyindex.wait_live(repos, attempts=min(attempts, 30))
+    announce(number, rows, repos)
 
 
-def verify_submission(number):
+def verified_rows(number):
     path = manifest(number)
     if number <= 0 or number in HISTORICAL or not path.is_file():
         raise ValueError('Only published automatic submissions can be announced')
     if added(number) != json.loads(path.read_text()):
         raise ValueError('Published files differ from the merged PR')
-    notify(number, published(number))
+    return published(number)
+
+
+def verify_submission(number):
+    notify(number, verified_rows(number), repos=json.loads(os.environ.get('SKYINDEX_REPOS') or '[]'))
+
+
+def index_submission(number, directory, dry):
+    if dry:
+        # Replay a new project and an existing one without changing either repository.
+        number = 6
+        rows = list(batches(Path.cwd(), number, added(number), {'fasty':'Fasty'}, {}))
+    else:
+        rows = verified_rows(number)
+    path = directory/'projects.js'
+    repos = skyindex.sync(path, number, rows, skyindex.pr_body(number))
+    if dry:
+        print(message(number, 'example', rows, repos))
+        before = path.read_bytes()
+        atlas = skyindex.sync(path, 15, verified_rows(15), skyindex.pr_body(15))
+        if before != path.read_bytes() or atlas != ['xyrod6/atlas']:
+            raise ValueError('Atlas replay failed to reuse the existing listing')
+        skyindex.wait_live(atlas)
+    with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+        print('repos='+json.dumps(repos), file=output)
 
 
 if __name__ == '__main__':
     dry = os.environ['GITHUB_EVENT_NAME']=='workflow_dispatch'
     step = sys.argv[1]
-    if step=='notify':
+    if step=='index':
+        index_submission(int(os.environ['PR']), Path(sys.argv[2]), dry and not os.environ.get('RETRY_PR'))
+    elif step=='notify':
         verify_submission(int(os.environ['PR']))
     elif step=='prepare':
         prepare(6 if dry else identify(os.environ['GITHUB_SHA']), dry)

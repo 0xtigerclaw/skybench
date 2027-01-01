@@ -46,6 +46,10 @@ The checker regrades answers and the table command checks for complete seed sets
 
 ## After your results merge
 
+To link your agent on [SkyIndex](https://0xtigerclaw.github.io/skydive-alternatives/), include a line like `Agent repository: https://github.com/owner/project` in the PR description before merge. For multiple agents, give one line per agent using the exact ID from the run files, for example `Agent repository (my-agent): https://github.com/owner/project`. Use `private` if there is no public repository. Private projects can still contribute results.
+
+The bot reuses existing listings and adds missing public repositories to the full directory. New entries describe the tested setups. Model choice and other capabilities remain unknown until documented. The bot checks the live listing before linking it in the results comment.
+
 SkyBench checks the new community runs again and publishes a result page, a downloadable leaderboard graphic and a GitHub README badge for each setup. GitHub Actions posts one comment with the links on the merged PR after verifying the public files. You can share the result on X from your page. Nothing posts to X automatically.
 
 The CV graphic shows your setup and up to three other community agents, alongside OpenAI Skydive and two leading agents from SkyBench’s three-CV macOS study. Each agent appears once. Your submitted version is highlighted. We select the other setups by success rate, breaking ties by median time across all attempts. Each row lists its OS. Hardware and browsers vary. For the booking and Planted Line tasks, the three study results appear in a separate CV section. The badge links to the original submission’s page, even after a newer version appears.

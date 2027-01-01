@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       retry_pr:
-        description: 'Leave empty for a read-only replay. Enter a merged PR number to retry its missing announcement.'
+        description: 'Leave empty for a read-only replay. Enter a merged PR number to retry indexing and announcement.'
         required: false
         type: string
 
@@ -65,14 +65,71 @@ jobs:
           PR: ${{ steps.submission.outputs.pr }}
         run: python -m cloud.release release
 
-  announce:
+  index:
     needs: release
     if: >-
       ${{ !cancelled() && github.repository == '0xtigerclaw/skybench' && github.ref == 'refs/heads/main' &&
-          ((github.event_name == 'push' && needs.release.result == 'success' && needs.release.outputs.pr != '') ||
+          ((needs.release.result == 'success' && needs.release.outputs.pr != '') ||
            (github.event_name == 'workflow_dispatch' && inputs.retry_pr != '' && needs.release.result == 'skipped')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      repos: ${{ steps.catalog.outputs.repos }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Match accepted agents to public repositories
+        id: catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.release.outputs.pr || inputs.retry_pr }}
+          RETRY_PR: ${{ inputs.retry_pr }}
+        run: |
+          git clone --quiet --depth 1 --branch main https://github.com/0xtigerclaw/skydive-alternatives.git "$RUNNER_TEMP/skyindex"
+          python3 -m cloud.release index "$RUNNER_TEMP/skyindex"
+      - name: Regenerate SkyIndex and check filters
+        id: build
+        env:
+          PR: ${{ needs.release.outputs.pr || inputs.retry_pr }}
+        run: |
+          cd "$RUNNER_TEMP/skyindex"
+          if git diff --quiet -- projects.js; then exit 0; fi
+          node build-readme.mjs
+          node check-filters.mjs
+          git add -- projects.js index.html README.md
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Index agents from SkyBench PR #$PR"
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - name: Push only validated SkyIndex changes
+        if: steps.build.outputs.changed == 'yes' || (github.event_name == 'workflow_dispatch' && !inputs.retry_pr)
+        env:
+          SKYINDEX_DEPLOY_KEY: ${{ secrets.SKYINDEX_DEPLOY_KEY }}
+          PREVIEW: ${{ github.event_name == 'workflow_dispatch' && !inputs.retry_pr }}
+        run: |
+          cd "$RUNNER_TEMP/skyindex"
+          umask 077
+          key_dir=$(mktemp -d)
+          trap 'rm -f "$key_dir/key" "$key_dir/known_hosts"; rmdir "$key_dir"' EXIT
+          printf '%s\n' "$SKYINDEX_DEPLOY_KEY" > "$key_dir/key"
+          unset SKYINDEX_DEPLOY_KEY
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$key_dir/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $key_dir/key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$key_dir/known_hosts"
+          args=()
+          if [[ "$PREVIEW" == true ]]; then args+=(--dry-run); fi
+          git push "${args[@]}" git@github.com:0xtigerclaw/skydive-alternatives.git HEAD:refs/heads/main
+
+  announce:
+    needs: [release, index]
+    if: >-
+      ${{ !cancelled() && needs.index.result == 'success' &&
+          (github.event_name == 'push' || inputs.retry_pr != '') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     permissions:
       contents: read
       issues: read
@@ -86,4 +143,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ needs.release.outputs.pr || inputs.retry_pr }}
+          SKYINDEX_REPOS: ${{ needs.index.outputs.repos }}
         run: python3 -m cloud.release notify

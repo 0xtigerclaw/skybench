@@ -136,7 +136,7 @@ class CommunityRelease(unittest.TestCase):
                     notify.assert_not_called()
                     added.return_value = self.files
                     release.verify_submission(77)
-                    notify.assert_called_once_with(77, self.rows)
+                    notify.assert_called_once_with(77, self.rows, repos=[])
 
     def test_retries_post_just_once(self):
         comments=[]

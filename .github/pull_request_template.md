@@ -1,7 +1,9 @@
 <!-- Keep the sections that apply. See CONTRIBUTING.md for the three-run protocol. -->
 ## What did you test or change?
 
-- Agent repository and version or commit
+<!-- For automatic SkyIndex listing, put the public GitHub repository URL alone after the colon. Use "private" for unpublished projects. -->
+- Agent repository:
+- Agent version or commit
 - Model, settings and where inference ran
 - OS, browser and hardware
 - Your relationship to the project, if any
